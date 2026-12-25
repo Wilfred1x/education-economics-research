@@ -3,21 +3,28 @@
 @tailwind utilities;
 
 :root {
-  --color-navy: #0f294a;
-  --color-teal: #0f766e;
-  --color-bg: #f8fafc;
-  --color-surface: #ffffff;
-  --color-text: #0f172a;
-  --color-secondary: #475569;
-  --color-amber: #b45309;
-  --color-amber-bg: #fffbeb;
-  --color-amber-border: #fcd34d;
+  color-scheme: dark;
+  --color-bg: #14181f;
+  --color-surface: #1c222b;
+  --color-muted: #252c38;
+  --color-border: #2d3543;
+  --color-text: #e6e9ef;
+  --color-secondary: #a3b0c2;
+  --color-caption: #8b98ab;
+  --color-navy: #243b55;
+  --color-accent: #7aa2d4;
+  --color-teal: #2da89e;
+  --color-amber: #d99b26;
+  --color-amber-bg: #262116;
+  --color-amber-border: #5e471a;
 }
 
 @layer base {
   html {
+    color-scheme: dark;
     scroll-behavior: smooth;
     font-size: 16px;
+    background-color: var(--color-bg);
   }
 
   body {
@@ -29,8 +36,22 @@
   }
 
   h1,
+  h2,
   .font-serif-academic {
     font-family: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+  }
+
+  input,
+  select,
+  textarea {
+    color-scheme: dark;
+  }
+
+  code {
+    background-color: var(--color-muted);
+    color: #d6dde8;
+    border-radius: 0.25rem;
+    padding: 0.08rem 0.3rem;
   }
 
   :focus-visible {
