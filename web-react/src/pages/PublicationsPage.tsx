@@ -112,7 +112,7 @@ export function PublicationsPage() {
       summary:
         'Explores how state median household income rankings shift once adjusted for BEA 2024 Regional Price Parities, comparing high-cost states like Massachusetts against lower-cost peers.',
       abstract:
-        'Unadjusted income rankings can overstate purchasing power differences across states. Applying BEA 2024 Regional Price Parities (U.S. = 100) to U.S. Census CPS ASEC real median household income (MEHOINUS{ST}A672N, constant 2025 C-CPI-U dollars via FRED) across 51 jurisdictions clarifies where purchasing power differs after adjusting for local price levels. Note: External Drive PDFs for Working Paper v4.0 and Brief 1 reflect the v4.0 snapshot and will require separate regeneration to incorporate v5.1/v5.2 source-label clarifications.',
+        'Unadjusted income rankings can overstate purchasing power differences across states. Applying BEA 2024 Regional Price Parities (U.S. = 100) to U.S. Census CPS ASEC real median household income (MEHOINUS{ST}A672N, constant 2025 C-CPI-U dollars via FRED) across 51 jurisdictions clarifies where purchasing power differs after adjusting for local price levels. Note: Working Paper v4.0 and Research Brief 1 PDFs linked above are regenerated with all v5.2 disclosures (CPS ASEC/FRED 2025 C-CPI-U $, unweighted Logit MLE, $1,000 real wage cutoff, HC3 vs. SDR reconciliation, 3-state BH-FDR, and Retrospective Analysis Specification wording).',
       pdfUrl: null,
       pdfLabel: '',
       citation: `Wilfred (2026). "Cost of Living, RPP Adjustment, and Regional Wage Gaps Across 50 States + D.C." Unpublished research brief. https://wilfred1x.github.io/education-economics-research/`,
