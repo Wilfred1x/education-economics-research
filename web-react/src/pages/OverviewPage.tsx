@@ -171,7 +171,7 @@ export function OverviewPage({ onNavigate }: { onNavigate: (route: RouteId, sub?
         <div className="space-y-3 prose-measure">
           <h2 className="text-[24px] font-bold text-[#E6E9EF]">Executive Summary</h2>
           <p className="text-[16px] text-[#C0CAD8] leading-relaxed">
-            Many community college students leave school with college credits but no credential. This research asks a practical policy question: how strongly is finishing an associate degree linked to higher earnings and steadier employment compared with stopping at “some college, no degree” or a high school diploma? Analyzing 2024 Massachusetts microdata alongside five other New England states and a 51-jurisdiction cost-of-living atlas, the evidence points to a consistent earnings gap favoring degree completion—though the size of that gap varies sharply across occupations, industries, and regions.
+            Many community college students leave school with college credits but no credential. This research asks a practical policy question: how strongly is finishing an associate degree linked to higher earnings and higher probability of employment compared with stopping at “some college, no degree” or a high school diploma? Analyzing 2024 Massachusetts microdata alongside five other New England states and a 51-jurisdiction cost-of-living atlas, the evidence points to a consistent earnings gap favoring degree completion—though the size of that gap varies sharply across occupations, industries, and regions.
           </p>
         </div>
 
