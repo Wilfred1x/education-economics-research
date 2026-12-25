@@ -1,4 +1,6 @@
-# Prospective Analysis Plan (v3.0)
+# Retrospective Analysis Specification & Hypothesis Framework (v3.0 / v4.0)
+
+> **Preregistration Disclosure:** This document is a **retrospective (post-hoc) analysis specification** prepared alongside the v3.0/v4.0 research releases on December 25, 2026 to organize the study's hypotheses, inclusion rules, covariate rationale, and multiple-testing criteria transparently. It was **not externally preregistered** prior to inspecting the 2019–2024 ACS 1-Year PUMS data, and no hypotheses should be interpreted as preregistered confirmatory predictions.
 
 **Title:** Completing the Associate Degree: Earnings, Employment, and Regional Mobility in Massachusetts and New England (2019–2024)  
 **Author:** Wilfred  
