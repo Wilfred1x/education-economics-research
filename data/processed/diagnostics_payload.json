@@ -1,0 +1,1236 @@
+{
+  "base_model": "M3 (Unweighted OLS diagnostic equivalent of Extended Demographics & Region, 2024)",
+  "n_obs": 28508,
+  "resid_mean": 0.0,
+  "resid_sd": 0.6886,
+  "breusch_pagan_lm": 721.9,
+  "breusch_pagan_p": 5.1253e-140,
+  "breusch_pagan_f": 37.01,
+  "breusch_pagan_f_p": 6.3969e-142,
+  "jarque_bera_stat": 19462.45,
+  "jarque_bera_p": 0.0,
+  "vif_table": [
+    {
+      "term": "C(edu_cat)[T.Less than High School]",
+      "vif": 1.26
+    },
+    {
+      "term": "C(edu_cat)[T.Some College, No Degree]",
+      "vif": 1.53
+    },
+    {
+      "term": "C(edu_cat)[T.Associate Degree]",
+      "vif": 1.34
+    },
+    {
+      "term": "C(edu_cat)[T.Bachelor's Degree]",
+      "vif": 2.28
+    },
+    {
+      "term": "C(edu_cat)[T.Graduate / Professional]",
+      "vif": 2.39
+    },
+    {
+      "term": "C(race_cat)[T.Black (Non-Hispanic)]",
+      "vif": 1.11
+    },
+    {
+      "term": "C(race_cat)[T.Hispanic / Latino]",
+      "vif": 1.23
+    },
+    {
+      "term": "C(race_cat)[T.Asian (Non-Hispanic)]",
+      "vif": 1.41
+    },
+    {
+      "term": "C(race_cat)[T.Other / Multiracial (NH)]",
+      "vif": 1.06
+    },
+    {
+      "term": "C(reg_cat)[T.Middlesex / MetroWest]",
+      "vif": 2.54
+    },
+    {
+      "term": "C(reg_cat)[T.Essex / North Shore]",
+      "vif": 1.82
+    },
+    {
+      "term": "C(reg_cat)[T.Norfolk & Plymouth / South Shore]",
+      "vif": 2.26
+    },
+    {
+      "term": "C(reg_cat)[T.Bristol & Cape/Islands]",
+      "vif": 1.78
+    },
+    {
+      "term": "C(reg_cat)[T.Central & Western MA]",
+      "vif": 2.55
+    },
+    {
+      "term": "pot_exp",
+      "vif": 19.94
+    },
+    {
+      "term": "pot_exp_sq",
+      "vif": 19.39
+    },
+    {
+      "term": "female",
+      "vif": 1.05
+    },
+    {
+      "term": "married",
+      "vif": 1.2
+    },
+    {
+      "term": "native_born",
+      "vif": 1.53
+    },
+    {
+      "term": "ln_wkhp",
+      "vif": 1.04
+    }
+  ],
+  "scatter_sample": [
+    {
+      "fitted": 11.307,
+      "resid": 0.221
+    },
+    {
+      "fitted": 11.259,
+      "resid": -0.424
+    },
+    {
+      "fitted": 10.453,
+      "resid": 0.477
+    },
+    {
+      "fitted": 9.833,
+      "resid": -0.607
+    },
+    {
+      "fitted": 11.586,
+      "resid": 0.635
+    },
+    {
+      "fitted": 10.095,
+      "resid": -0.177
+    },
+    {
+      "fitted": 10.914,
+      "resid": -0.23
+    },
+    {
+      "fitted": 11.977,
+      "resid": -0.226
+    },
+    {
+      "fitted": 11.91,
+      "resid": -0.893
+    },
+    {
+      "fitted": 11.336,
+      "resid": 1.291
+    },
+    {
+      "fitted": 11.359,
+      "resid": -0.547
+    },
+    {
+      "fitted": 10.874,
+      "resid": 0.479
+    },
+    {
+      "fitted": 11.146,
+      "resid": -0.253
+    },
+    {
+      "fitted": 12.124,
+      "resid": -0.701
+    },
+    {
+      "fitted": 11.7,
+      "resid": 0.416
+    },
+    {
+      "fitted": 11.649,
+      "resid": 0.142
+    },
+    {
+      "fitted": 11.424,
+      "resid": -0.589
+    },
+    {
+      "fitted": 11.394,
+      "resid": 0.134
+    },
+    {
+      "fitted": 11.732,
+      "resid": 1.798
+    },
+    {
+      "fitted": 11.077,
+      "resid": 0.4
+    },
+    {
+      "fitted": 9.455,
+      "resid": -0.23
+    },
+    {
+      "fitted": 11.044,
+      "resid": 0.484
+    },
+    {
+      "fitted": 10.865,
+      "resid": 0.009
+    },
+    {
+      "fitted": 10.68,
+      "resid": 0.286
+    },
+    {
+      "fitted": 11.344,
+      "resid": -0.247
+    },
+    {
+      "fitted": 11.577,
+      "resid": -1.016
+    },
+    {
+      "fitted": 11.185,
+      "resid": 0.447
+    },
+    {
+      "fitted": 11.524,
+      "resid": -0.17
+    },
+    {
+      "fitted": 11.639,
+      "resid": -0.804
+    },
+    {
+      "fitted": 10.546,
+      "resid": -0.222
+    },
+    {
+      "fitted": 11.473,
+      "resid": 0.024
+    },
+    {
+      "fitted": 10.783,
+      "resid": -0.355
+    },
+    {
+      "fitted": 11.026,
+      "resid": 0.214
+    },
+    {
+      "fitted": 9.48,
+      "resid": 0.579
+    },
+    {
+      "fitted": 12.367,
+      "resid": -1.638
+    },
+    {
+      "fitted": 10.623,
+      "resid": 0.288
+    },
+    {
+      "fitted": 12.052,
+      "resid": -0.785
+    },
+    {
+      "fitted": 10.534,
+      "resid": 0.449
+    },
+    {
+      "fitted": 11.132,
+      "resid": -0.66
+    },
+    {
+      "fitted": 11.099,
+      "resid": 2.431
+    },
+    {
+      "fitted": 11.542,
+      "resid": 0.728
+    },
+    {
+      "fitted": 10.226,
+      "resid": -0.307
+    },
+    {
+      "fitted": 11.264,
+      "resid": 0.223
+    },
+    {
+      "fitted": 11.575,
+      "resid": 1.051
+    },
+    {
+      "fitted": 9.901,
+      "resid": 0.076
+    },
+    {
+      "fitted": 11.842,
+      "resid": -1.23
+    },
+    {
+      "fitted": 10.752,
+      "resid": 0.898
+    },
+    {
+      "fitted": 10.2,
+      "resid": -0.793
+    },
+    {
+      "fitted": 11.047,
+      "resid": 0.095
+    },
+    {
+      "fitted": 10.637,
+      "resid": -0.578
+    },
+    {
+      "fitted": 11.091,
+      "resid": 0.286
+    },
+    {
+      "fitted": 12.004,
+      "resid": 0.242
+    },
+    {
+      "fitted": 10.518,
+      "resid": 0.653
+    },
+    {
+      "fitted": 11.71,
+      "resid": 0.155
+    },
+    {
+      "fitted": 11.013,
+      "resid": 0.564
+    },
+    {
+      "fitted": 11.355,
+      "resid": -0.05
+    },
+    {
+      "fitted": 11.454,
+      "resid": -1.13
+    },
+    {
+      "fitted": 11.994,
+      "resid": -0.129
+    },
+    {
+      "fitted": 10.653,
+      "resid": 0.076
+    },
+    {
+      "fitted": 11.162,
+      "resid": -0.269
+    },
+    {
+      "fitted": 10.694,
+      "resid": 0.323
+    },
+    {
+      "fitted": 11.699,
+      "resid": 0.416
+    },
+    {
+      "fitted": 11.523,
+      "resid": -0.352
+    },
+    {
+      "fitted": 11.994,
+      "resid": -0.517
+    },
+    {
+      "fitted": 11.448,
+      "resid": -0.941
+    },
+    {
+      "fitted": 11.421,
+      "resid": 0.722
+    },
+    {
+      "fitted": 11.024,
+      "resid": 0.147
+    },
+    {
+      "fitted": 11.098,
+      "resid": 0.115
+    },
+    {
+      "fitted": 11.55,
+      "resid": -0.533
+    },
+    {
+      "fitted": 11.147,
+      "resid": 0.33
+    },
+    {
+      "fitted": 10.934,
+      "resid": -0.61
+    },
+    {
+      "fitted": 11.057,
+      "resid": -2.524
+    },
+    {
+      "fitted": 10.37,
+      "resid": -1.067
+    },
+    {
+      "fitted": 12.067,
+      "resid": 0.043
+    },
+    {
+      "fitted": 11.002,
+      "resid": 0.303
+    },
+    {
+      "fitted": 12.436,
+      "resid": 1.094
+    },
+    {
+      "fitted": 10.092,
+      "resid": 0.009
+    },
+    {
+      "fitted": 11.964,
+      "resid": -0.61
+    },
+    {
+      "fitted": 11.236,
+      "resid": 0.187
+    },
+    {
+      "fitted": 11.568,
+      "resid": -2.342
+    },
+    {
+      "fitted": 11.364,
+      "resid": 0.347
+    },
+    {
+      "fitted": 11.752,
+      "resid": 0.246
+    },
+    {
+      "fitted": 11.031,
+      "resid": -0.014
+    },
+    {
+      "fitted": 10.816,
+      "resid": -0.204
+    },
+    {
+      "fitted": 10.0,
+      "resid": -0.513
+    },
+    {
+      "fitted": 12.667,
+      "resid": -0.263
+    },
+    {
+      "fitted": 11.27,
+      "resid": 0.009
+    },
+    {
+      "fitted": 10.378,
+      "resid": 0.72
+    },
+    {
+      "fitted": 11.865,
+      "resid": -0.377
+    },
+    {
+      "fitted": 10.896,
+      "resid": 0.122
+    },
+    {
+      "fitted": 11.708,
+      "resid": 0.225
+    },
+    {
+      "fitted": 10.489,
+      "resid": -1.369
+    },
+    {
+      "fitted": 10.681,
+      "resid": -0.589
+    },
+    {
+      "fitted": 11.274,
+      "resid": 0.234
+    },
+    {
+      "fitted": 11.863,
+      "resid": 0.348
+    },
+    {
+      "fitted": 11.231,
+      "resid": 0.605
+    },
+    {
+      "fitted": 11.458,
+      "resid": -0.846
+    },
+    {
+      "fitted": 11.37,
+      "resid": 0.34
+    },
+    {
+      "fitted": 11.58,
+      "resid": 0.641
+    },
+    {
+      "fitted": 10.681,
+      "resid": 0.546
+    },
+    {
+      "fitted": 11.567,
+      "resid": 0.366
+    },
+    {
+      "fitted": 11.518,
+      "resid": -0.683
+    },
+    {
+      "fitted": 11.171,
+      "resid": -0.297
+    },
+    {
+      "fitted": 10.578,
+      "resid": -0.477
+    },
+    {
+      "fitted": 11.009,
+      "resid": 0.104
+    },
+    {
+      "fitted": 11.515,
+      "resid": -0.275
+    },
+    {
+      "fitted": 11.164,
+      "resid": 0.141
+    },
+    {
+      "fitted": 12.136,
+      "resid": -0.271
+    },
+    {
+      "fitted": 11.403,
+      "resid": 0.125
+    },
+    {
+      "fitted": 10.401,
+      "resid": -1.869
+    },
+    {
+      "fitted": 11.235,
+      "resid": 0.629
+    },
+    {
+      "fitted": 11.62,
+      "resid": -0.197
+    },
+    {
+      "fitted": 11.394,
+      "resid": -0.028
+    },
+    {
+      "fitted": 11.71,
+      "resid": 0.042
+    },
+    {
+      "fitted": 11.561,
+      "resid": 0.373
+    },
+    {
+      "fitted": 11.505,
+      "resid": 0.003
+    },
+    {
+      "fitted": 10.473,
+      "resid": 0.257
+    },
+    {
+      "fitted": 11.013,
+      "resid": 0.214
+    },
+    {
+      "fitted": 11.142,
+      "resid": 0.224
+    },
+    {
+      "fitted": 11.55,
+      "resid": -1.492
+    },
+    {
+      "fitted": 10.911,
+      "resid": 0.394
+    },
+    {
+      "fitted": 8.61,
+      "resid": 0.616
+    },
+    {
+      "fitted": 10.62,
+      "resid": -0.701
+    },
+    {
+      "fitted": 11.349,
+      "resid": 0.441
+    },
+    {
+      "fitted": 9.093,
+      "resid": -0.413
+    },
+    {
+      "fitted": 10.653,
+      "resid": 0.519
+    },
+    {
+      "fitted": 11.439,
+      "resid": -0.134
+    },
+    {
+      "fitted": 8.798,
+      "resid": -1.182
+    },
+    {
+      "fitted": 11.862,
+      "resid": -0.622
+    },
+    {
+      "fitted": 11.177,
+      "resid": 0.176
+    },
+    {
+      "fitted": 11.531,
+      "resid": -0.707
+    },
+    {
+      "fitted": 10.641,
+      "resid": -0.499
+    },
+    {
+      "fitted": 11.29,
+      "resid": 0.644
+    },
+    {
+      "fitted": 11.595,
+      "resid": 0.51
+    },
+    {
+      "fitted": 11.277,
+      "resid": 0.721
+    },
+    {
+      "fitted": 11.755,
+      "resid": 0.466
+    },
+    {
+      "fitted": 10.873,
+      "resid": 0.469
+    },
+    {
+      "fitted": 11.837,
+      "resid": -0.382
+    },
+    {
+      "fitted": 12.036,
+      "resid": -0.507
+    },
+    {
+      "fitted": 11.251,
+      "resid": 0.613
+    },
+    {
+      "fitted": 9.808,
+      "resid": 0.373
+    },
+    {
+      "fitted": 11.341,
+      "resid": 0.167
+    },
+    {
+      "fitted": 11.694,
+      "resid": -0.389
+    },
+    {
+      "fitted": 11.396,
+      "resid": 0.227
+    },
+    {
+      "fitted": 11.892,
+      "resid": -0.962
+    },
+    {
+      "fitted": 10.778,
+      "resid": -0.005
+    },
+    {
+      "fitted": 11.87,
+      "resid": -0.042
+    },
+    {
+      "fitted": 10.856,
+      "resid": 0.287
+    },
+    {
+      "fitted": 9.137,
+      "resid": 1.96
+    },
+    {
+      "fitted": 11.512,
+      "resid": -0.207
+    },
+    {
+      "fitted": 11.287,
+      "resid": 0.504
+    },
+    {
+      "fitted": 11.536,
+      "resid": 0.041
+    },
+    {
+      "fitted": 11.551,
+      "resid": -0.38
+    },
+    {
+      "fitted": 11.73,
+      "resid": 0.329
+    },
+    {
+      "fitted": 10.788,
+      "resid": -0.31
+    },
+    {
+      "fitted": 10.881,
+      "resid": -0.492
+    },
+    {
+      "fitted": 11.106,
+      "resid": 0.198
+    },
+    {
+      "fitted": 11.588,
+      "resid": -0.101
+    },
+    {
+      "fitted": 11.282,
+      "resid": 0.341
+    },
+    {
+      "fitted": 11.291,
+      "resid": -0.273
+    },
+    {
+      "fitted": 11.202,
+      "resid": 0.612
+    },
+    {
+      "fitted": 11.649,
+      "resid": -1.078
+    },
+    {
+      "fitted": 12.131,
+      "resid": -0.043
+    },
+    {
+      "fitted": 9.308,
+      "resid": 1.055
+    },
+    {
+      "fitted": 11.075,
+      "resid": 0.337
+    },
+    {
+      "fitted": 9.563,
+      "resid": 0.761
+    },
+    {
+      "fitted": 11.56,
+      "resid": -0.494
+    },
+    {
+      "fitted": 10.734,
+      "resid": 0.14
+    },
+    {
+      "fitted": 10.614,
+      "resid": 0.334
+    },
+    {
+      "fitted": 11.034,
+      "resid": -0.422
+    },
+    {
+      "fitted": 10.428,
+      "resid": 0.09
+    },
+    {
+      "fitted": 11.6,
+      "resid": 0.459
+    },
+    {
+      "fitted": 10.939,
+      "resid": 0.461
+    },
+    {
+      "fitted": 11.465,
+      "resid": -0.16
+    },
+    {
+      "fitted": 11.211,
+      "resid": 0.722
+    },
+    {
+      "fitted": 10.387,
+      "resid": -0.132
+    },
+    {
+      "fitted": 11.038,
+      "resid": 1.067
+    },
+    {
+      "fitted": 11.36,
+      "resid": 0.085
+    },
+    {
+      "fitted": 11.929,
+      "resid": 0.292
+    },
+    {
+      "fitted": 11.547,
+      "resid": 1.233
+    },
+    {
+      "fitted": 10.908,
+      "resid": 0.109
+    },
+    {
+      "fitted": 11.419,
+      "resid": -0.322
+    },
+    {
+      "fitted": 11.931,
+      "resid": 1.166
+    },
+    {
+      "fitted": 11.825,
+      "resid": 0.733
+    },
+    {
+      "fitted": 11.473,
+      "resid": -0.108
+    },
+    {
+      "fitted": 10.381,
+      "resid": -0.557
+    },
+    {
+      "fitted": 11.009,
+      "resid": 0.414
+    },
+    {
+      "fitted": 10.676,
+      "resid": 0.198
+    },
+    {
+      "fitted": 11.33,
+      "resid": 0.891
+    },
+    {
+      "fitted": 10.752,
+      "resid": 0.461
+    },
+    {
+      "fitted": 11.385,
+      "resid": 0.366
+    },
+    {
+      "fitted": 11.598,
+      "resid": 0.623
+    },
+    {
+      "fitted": 10.312,
+      "resid": 0.418
+    },
+    {
+      "fitted": 11.027,
+      "resid": -0.044
+    },
+    {
+      "fitted": 12.031,
+      "resid": 0.085
+    },
+    {
+      "fitted": 11.611,
+      "resid": 0.253
+    },
+    {
+      "fitted": 11.817,
+      "resid": 0.405
+    },
+    {
+      "fitted": 11.104,
+      "resid": -0.086
+    },
+    {
+      "fitted": 10.423,
+      "resid": -0.099
+    },
+    {
+      "fitted": 11.5,
+      "resid": 0.365
+    },
+    {
+      "fitted": 10.462,
+      "resid": 0.268
+    },
+    {
+      "fitted": 11.633,
+      "resid": -0.066
+    },
+    {
+      "fitted": 11.159,
+      "resid": 0.264
+    },
+    {
+      "fitted": 11.094,
+      "resid": 0.696
+    },
+    {
+      "fitted": 11.912,
+      "resid": 0.532
+    },
+    {
+      "fitted": 11.488,
+      "resid": 0.222
+    },
+    {
+      "fitted": 11.404,
+      "resid": -0.099
+    },
+    {
+      "fitted": 11.369,
+      "resid": 0.482
+    },
+    {
+      "fitted": 11.192,
+      "resid": -0.05
+    },
+    {
+      "fitted": 11.144,
+      "resid": -0.532
+    },
+    {
+      "fitted": 11.481,
+      "resid": 0.271
+    },
+    {
+      "fitted": 11.916,
+      "resid": 0.623
+    },
+    {
+      "fitted": 10.933,
+      "resid": 0.164
+    },
+    {
+      "fitted": 11.579,
+      "resid": -0.041
+    },
+    {
+      "fitted": 10.896,
+      "resid": 0.087
+    },
+    {
+      "fitted": 11.317,
+      "resid": 2.213
+    },
+    {
+      "fitted": 11.258,
+      "resid": 0.022
+    },
+    {
+      "fitted": 11.503,
+      "resid": 0.767
+    },
+    {
+      "fitted": 11.48,
+      "resid": 0.813
+    },
+    {
+      "fitted": 10.077,
+      "resid": -2.089
+    }
+  ],
+  "resid_histogram": [
+    {
+      "bin_mid": -2.88,
+      "count": 123
+    },
+    {
+      "bin_mid": -2.62,
+      "count": 81
+    },
+    {
+      "bin_mid": -2.38,
+      "count": 111
+    },
+    {
+      "bin_mid": -2.12,
+      "count": 127
+    },
+    {
+      "bin_mid": -1.88,
+      "count": 169
+    },
+    {
+      "bin_mid": -1.62,
+      "count": 223
+    },
+    {
+      "bin_mid": -1.38,
+      "count": 363
+    },
+    {
+      "bin_mid": -1.12,
+      "count": 592
+    },
+    {
+      "bin_mid": -0.88,
+      "count": 1049
+    },
+    {
+      "bin_mid": -0.62,
+      "count": 2002
+    },
+    {
+      "bin_mid": -0.38,
+      "count": 3461
+    },
+    {
+      "bin_mid": -0.12,
+      "count": 5115
+    },
+    {
+      "bin_mid": 0.12,
+      "count": 5410
+    },
+    {
+      "bin_mid": 0.38,
+      "count": 4353
+    },
+    {
+      "bin_mid": 0.62,
+      "count": 2631
+    },
+    {
+      "bin_mid": 0.88,
+      "count": 1275
+    },
+    {
+      "bin_mid": 1.12,
+      "count": 660
+    },
+    {
+      "bin_mid": 1.38,
+      "count": 321
+    },
+    {
+      "bin_mid": 1.62,
+      "count": 220
+    },
+    {
+      "bin_mid": 1.88,
+      "count": 105
+    },
+    {
+      "bin_mid": 2.12,
+      "count": 56
+    },
+    {
+      "bin_mid": 2.38,
+      "count": 29
+    },
+    {
+      "bin_mid": 2.62,
+      "count": 14
+    },
+    {
+      "bin_mid": 2.88,
+      "count": 18
+    }
+  ],
+  "qq_sample": [
+    {
+      "theoretical": -1.602,
+      "empirical": -2.322
+    },
+    {
+      "theoretical": -1.247,
+      "empirical": -1.375
+    },
+    {
+      "theoretical": -1.069,
+      "empirical": -1.024
+    },
+    {
+      "theoretical": -0.943,
+      "empirical": -0.83
+    },
+    {
+      "theoretical": -0.843,
+      "empirical": -0.701
+    },
+    {
+      "theoretical": -0.758,
+      "empirical": -0.6
+    },
+    {
+      "theoretical": -0.683,
+      "empirical": -0.522
+    },
+    {
+      "theoretical": -0.615,
+      "empirical": -0.459
+    },
+    {
+      "theoretical": -0.553,
+      "empirical": -0.397
+    },
+    {
+      "theoretical": -0.495,
+      "empirical": -0.347
+    },
+    {
+      "theoretical": -0.44,
+      "empirical": -0.299
+    },
+    {
+      "theoretical": -0.388,
+      "empirical": -0.257
+    },
+    {
+      "theoretical": -0.338,
+      "empirical": -0.219
+    },
+    {
+      "theoretical": -0.29,
+      "empirical": -0.182
+    },
+    {
+      "theoretical": -0.244,
+      "empirical": -0.144
+    },
+    {
+      "theoretical": -0.198,
+      "empirical": -0.11
+    },
+    {
+      "theoretical": -0.153,
+      "empirical": -0.077
+    },
+    {
+      "theoretical": -0.109,
+      "empirical": -0.043
+    },
+    {
+      "theoretical": -0.065,
+      "empirical": -0.011
+    },
+    {
+      "theoretical": -0.022,
+      "empirical": 0.02
+    },
+    {
+      "theoretical": 0.022,
+      "empirical": 0.053
+    },
+    {
+      "theoretical": 0.065,
+      "empirical": 0.086
+    },
+    {
+      "theoretical": 0.109,
+      "empirical": 0.121
+    },
+    {
+      "theoretical": 0.153,
+      "empirical": 0.152
+    },
+    {
+      "theoretical": 0.198,
+      "empirical": 0.187
+    },
+    {
+      "theoretical": 0.244,
+      "empirical": 0.221
+    },
+    {
+      "theoretical": 0.29,
+      "empirical": 0.254
+    },
+    {
+      "theoretical": 0.338,
+      "empirical": 0.29
+    },
+    {
+      "theoretical": 0.388,
+      "empirical": 0.326
+    },
+    {
+      "theoretical": 0.44,
+      "empirical": 0.368
+    },
+    {
+      "theoretical": 0.495,
+      "empirical": 0.41
+    },
+    {
+      "theoretical": 0.553,
+      "empirical": 0.452
+    },
+    {
+      "theoretical": 0.615,
+      "empirical": 0.502
+    },
+    {
+      "theoretical": 0.683,
+      "empirical": 0.557
+    },
+    {
+      "theoretical": 0.758,
+      "empirical": 0.619
+    },
+    {
+      "theoretical": 0.843,
+      "empirical": 0.693
+    },
+    {
+      "theoretical": 0.943,
+      "empirical": 0.788
+    },
+    {
+      "theoretical": 1.069,
+      "empirical": 0.926
+    },
+    {
+      "theoretical": 1.247,
+      "empirical": 1.146
+    },
+    {
+      "theoretical": 1.602,
+      "empirical": 1.659
+    }
+  ]
+}

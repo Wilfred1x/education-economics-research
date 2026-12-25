@@ -1,0 +1,44 @@
+{
+  "generated_utc": "2026-12-25T04:06:32.592269+00:00",
+  "datasets": [
+    {
+      "file": "data/raw/ma_college_scorecard_raw.json",
+      "source": "U.S. Dept. of Education College Scorecard API (IPEDS/NCES)",
+      "url": "https://api.data.gov/ed/collegescorecard/v1/schools.json?school.state=MA",
+      "records": 140,
+      "bytes": 114888,
+      "sha256": "24156369c569b6d12dfab7d2509a57ff0271be03871944d998d4bbe285748221",
+      "retrieved_utc": "2026-12-25T04:06:17.844593+00:00"
+    },
+    {
+      "file": "data/raw/ma_qcew_2024_state.csv",
+      "source": "BLS / MA EOLWD QCEW (ES-202) 2024 Annual Averages \u2014 Massachusetts Statewide",
+      "url": "https://data.bls.gov/cew/data/api/2024/a/area/25000.csv",
+      "bytes": 488216,
+      "sha256": "a36b85ba6a663da6921c22e6c0bcdc4b259b3dc56093dd8bde639c450225e539",
+      "retrieved_utc": "2026-12-25T04:06:19.764073+00:00"
+    },
+    {
+      "file": "data/raw/ma_qcew_2024_counties.json",
+      "source": "BLS / MA EOLWD QCEW (ES-202) 2024 Annual Averages \u2014 14 MA Counties",
+      "url": "https://data.bls.gov/cew/data/api/2024/a/area/{25001..25027}.csv",
+      "records": 14,
+      "bytes": 4788,
+      "sha256": "a042364030857b8903f378790854c2c89098490ffd6cf4f6cab91f80c56ec517",
+      "retrieved_utc": "2026-12-25T04:06:32.589427+00:00"
+    }
+  ],
+  "html_transcribed_benchmarks": [
+    {
+      "file": "bls_cps_2024_html_benchmarks",
+      "source": "U.S. Bureau of Labor Statistics \u2014 CPS Table 37b (2024 Annual Averages) & Education Pays (2024)",
+      "acquisition_method": "transcribed_from_official_html_table",
+      "urls": [
+        "https://www.bls.gov/cps/cpsaat37b.htm",
+        "https://www.bls.gov/careeroutlook/2025/data-on-display/education-pays.htm"
+      ],
+      "verified_utc": "2026-12-25T04:40:00Z",
+      "notes": "Not a raw CSV/API file. Verbatim weekly medians from BLS Table 37b: LTHS $738, HS $930, Some College $1,020, Associate $1,099, Bachelor's $1,543, Advanced degree (combined) $1,901 (19,911k workers; Master's $1,840, Professional $2,363, Doctoral $2,278)."
+    }
+  ]
+}

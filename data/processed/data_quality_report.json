@@ -1,0 +1,157 @@
+{
+  "waves": [
+    {
+      "year": 2019,
+      "raw_rows": 70579,
+      "duplicates_removed": 0,
+      "weighted_population": 6892503,
+      "adults_25_plus_unweighted": 50963,
+      "prime_workers_unweighted": 27572,
+      "prime_workers_weighted": 2798703,
+      "ftfy_workers_unweighted": 21638,
+      "missing_counts": {
+        "AGEP": 0,
+        "SEX": 0,
+        "SCHL": 1818,
+        "WAGP": 9925,
+        "PINCP": 9925,
+        "WKHP": 29592,
+        "WKWN": 29592,
+        "ESR": 10684,
+        "PWGTP": 0
+      },
+      "wage_p005_real2024": 743.7,
+      "wage_p995_real2024": 777164.68,
+      "outlier_high_count": 0,
+      "cpi_deflator_to_2024": 1.22705,
+      "puma_vintage": "2010"
+    },
+    {
+      "year": 2021,
+      "raw_rows": 73108,
+      "duplicates_removed": 0,
+      "weighted_population": 6984723,
+      "adults_25_plus_unweighted": 52727,
+      "prime_workers_unweighted": 27300,
+      "prime_workers_weighted": 2753949,
+      "ftfy_workers_unweighted": 21107,
+      "missing_counts": {
+        "AGEP": 0,
+        "SEX": 0,
+        "SCHL": 1858,
+        "WAGP": 10276,
+        "PINCP": 10276,
+        "WKHP": 32368,
+        "WKWN": 32368,
+        "ESR": 11074,
+        "PWGTP": 0
+      },
+      "wage_p005_real2024": 476.93,
+      "wage_p995_real2024": 748775.8,
+      "outlier_high_count": 0,
+      "cpi_deflator_to_2024": 1.15767,
+      "puma_vintage": "2010"
+    },
+    {
+      "year": 2022,
+      "raw_rows": 73077,
+      "duplicates_removed": 0,
+      "weighted_population": 6981974,
+      "adults_25_plus_unweighted": 53194,
+      "prime_workers_unweighted": 28063,
+      "prime_workers_weighted": 2800711,
+      "ftfy_workers_unweighted": 22244,
+      "missing_counts": {
+        "AGEP": 0,
+        "SEX": 0,
+        "SCHL": 1789,
+        "WAGP": 10011,
+        "PINCP": 10011,
+        "WKHP": 31452,
+        "WKWN": 31452,
+        "ESR": 10835,
+        "PWGTP": 0
+      },
+      "wage_p005_real2024": 782.16,
+      "wage_p995_real2024": 849198.79,
+      "outlier_high_count": 0,
+      "cpi_deflator_to_2024": 1.07201,
+      "puma_vintage": "2020"
+    },
+    {
+      "year": 2023,
+      "raw_rows": 73126,
+      "duplicates_removed": 0,
+      "weighted_population": 7001399,
+      "adults_25_plus_unweighted": 53499,
+      "prime_workers_unweighted": 28126,
+      "prime_workers_weighted": 2826336,
+      "ftfy_workers_unweighted": 22452,
+      "missing_counts": {
+        "AGEP": 0,
+        "SEX": 0,
+        "SCHL": 1794,
+        "WAGP": 9888,
+        "PINCP": 9888,
+        "WKHP": 31251,
+        "WKWN": 31251,
+        "ESR": 10673,
+        "PWGTP": 0
+      },
+      "wage_p005_real2024": 734.73,
+      "wage_p995_real2024": 750474.93,
+      "outlier_high_count": 0,
+      "cpi_deflator_to_2024": 1.02952,
+      "puma_vintage": "2020"
+    },
+    {
+      "year": 2024,
+      "raw_rows": 74617,
+      "duplicates_removed": 0,
+      "weighted_population": 7136171,
+      "adults_25_plus_unweighted": 54592,
+      "prime_workers_unweighted": 28508,
+      "prime_workers_weighted": 2892638,
+      "ftfy_workers_unweighted": 22821,
+      "missing_counts": {
+        "AGEP": 0,
+        "SEX": 0,
+        "SCHL": 1745,
+        "WAGP": 9838,
+        "PINCP": 9838,
+        "WKHP": 31665,
+        "WKWN": 31665,
+        "ESR": 10609,
+        "PWGTP": 0
+      },
+      "wage_p005_real2024": 682.76,
+      "wage_p995_real2024": 751285.0,
+      "outlier_high_count": 0,
+      "cpi_deflator_to_2024": 1.0,
+      "puma_vintage": "2020"
+    }
+  ],
+  "totals": {
+    "total_person_rows": 364507,
+    "total_prime_workers": 139569,
+    "years_covered": [
+      2019,
+      2021,
+      2022,
+      2023,
+      2024
+    ],
+    "missing_year_note": "2020 omitted due to non-release of standard ACS 1-Year PUMS (COVID-19)."
+  },
+  "cpi_deflators_to_2024": {
+    "2018": 1.2492982529501917,
+    "2019": 1.2270486868409636,
+    "2020": 1.2118647805454068,
+    "2021": 1.1576713705926258,
+    "2022": 1.0720090490804972,
+    "2023": 1.0295210964994328,
+    "2024": 1.0,
+    "2025": 0.9743331673999079,
+    "2026": 0.9424973644862485
+  }
+}

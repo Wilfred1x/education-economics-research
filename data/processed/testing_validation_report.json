@@ -1,0 +1,92 @@
+{
+  "run_utc": "2026-12-25T04:45:04.600530+00:00",
+  "total_checks": 12,
+  "passed": 12,
+  "failed": 0,
+  "results": [
+    {
+      "test_id": "T01",
+      "category": "Pipeline Integrity",
+      "check": "Pooled PUMS row count equals 364,507",
+      "status": "PASS",
+      "detail": "Observed rows: 364,507"
+    },
+    {
+      "test_id": "T02",
+      "category": "Pipeline Integrity",
+      "check": "ACS waves match [2019, 2021, 2022, 2023, 2024] (2020 omitted)",
+      "status": "PASS",
+      "detail": "Waves: [2019, 2021, 2022, 2023, 2024]"
+    },
+    {
+      "test_id": "T03",
+      "category": "Data Quality",
+      "check": "Zero duplicate (ACS_YEAR, SERIALNO, SPORDER) keys",
+      "status": "PASS",
+      "detail": "Duplicate rows: 0"
+    },
+    {
+      "test_id": "T04",
+      "category": "Data Quality",
+      "check": "Zero missing values in 2024 prime-age analytic core columns",
+      "status": "PASS",
+      "detail": "Null counts: {'PWGTP': 0, 'AGEP': 0, 'SEX': 0, 'edu_tier': 0, 'edu_years': 0, 'pot_exp': 0, 'wagp_real2024': 0, 'WKHP': 0, 'WKWN': 0}"
+    },
+    {
+      "test_id": "T05",
+      "category": "Cross-CSV Reconciliation",
+      "check": "2024 prime-age N reconciles across microdata, education CSV, and region CSV",
+      "status": "PASS",
+      "detail": "micro=28,508, edu_csv=28,508, region_csv=28,508"
+    },
+    {
+      "test_id": "T06",
+      "category": "Cross-CSV Reconciliation",
+      "check": "2024 FTFY N reconciles across microdata and education CSV",
+      "status": "PASS",
+      "detail": "micro_ftfy=22,821, edu_ftfy=22,821"
+    },
+    {
+      "test_id": "T07",
+      "category": "Geographic Integrity",
+      "check": "Official 2020-vintage PUMA count equals 54",
+      "status": "PASS",
+      "detail": "puma_csv=54, sum(region.n_pumas)=54"
+    },
+    {
+      "test_id": "T08",
+      "category": "Econometric Replication",
+      "check": "M1 WLS R\u00b2 replicates stored model comparison CSV within 0.0005",
+      "status": "PASS",
+      "detail": "replicated_R2=0.1490, csv_R2=0.1490, abs_diff=0.000026"
+    },
+    {
+      "test_id": "T09",
+      "category": "Provenance & Checksums",
+      "check": "NCES Scorecard & MA QCEW raw files pass SHA-256 verification",
+      "status": "PASS",
+      "detail": "ma_college_scorecard_raw.json:OK, ma_qcew_2024_state.csv:OK, ma_qcew_2024_counties.json:OK"
+    },
+    {
+      "test_id": "T10",
+      "category": "Supplementary Data",
+      "check": "MA College Scorecard has 140 institutions & QCEW has 14 counties",
+      "status": "PASS",
+      "detail": "scorecard=140, qcew_counties=14"
+    },
+    {
+      "test_id": "T11",
+      "category": "Web Platform",
+      "check": "Standalone HTML contains core sections, quiz/education component & CSV download",
+      "status": "PASS",
+      "detail": "size=213,050 bytes, sections=True, edu=True, dl=True"
+    },
+    {
+      "test_id": "T12",
+      "category": "Academic Figures",
+      "check": "All 8 publication-grade figures generated in paper/figures/",
+      "status": "PASS",
+      "detail": "Found 8: fig1_ma_vs_us_earnings.png, fig2_earnings_distributions.png, fig3_historical_trends_2019_2024.png, fig4_regression_forest_plot.png, fig5_quantile_regression.png, fig6_diagnostics_residuals_qq.png, fig7_ma_regions_pumas.png, fig8_nces_scorecard_qcew.png"
+    }
+  ]
+}

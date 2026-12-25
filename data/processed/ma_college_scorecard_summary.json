@@ -1,0 +1,223 @@
+{
+  "total_ma_institutions": 140,
+  "institutions_with_10yr_earnings": 126,
+  "sector_summary": [
+    {
+      "sector_group": "Public \u2014 Associate",
+      "n_institutions": 16,
+      "median_of_10yr_earnings": 49012.0,
+      "mean_of_10yr_earnings": 49455.0,
+      "median_6yr_earnings": 43887.0,
+      "median_completion_pct": 23.4,
+      "median_pell_pct": 43.9,
+      "median_tuition_in_state": 6105.0,
+      "total_enrollment": 64054
+    },
+    {
+      "sector_group": "Public \u2014 Bachelor's",
+      "n_institutions": 13,
+      "median_of_10yr_earnings": 63428.0,
+      "mean_of_10yr_earnings": 68248.0,
+      "median_6yr_earnings": 54506.0,
+      "median_completion_pct": 52.7,
+      "median_pell_pct": 39.2,
+      "median_tuition_in_state": 12748.0,
+      "total_enrollment": 80760
+    },
+    {
+      "sector_group": "Private Nonprofit \u2014 Bachelor's",
+      "n_institutions": 54,
+      "median_of_10yr_earnings": 72840.0,
+      "mean_of_10yr_earnings": 78576.0,
+      "median_6yr_earnings": 59256.0,
+      "median_completion_pct": 72.5,
+      "median_pell_pct": 26.0,
+      "median_tuition_in_state": 53420.0,
+      "total_enrollment": 159575
+    },
+    {
+      "sector_group": "Private Nonprofit \u2014 Associate",
+      "n_institutions": 3,
+      "median_of_10yr_earnings": 84123.0,
+      "mean_of_10yr_earnings": 69719.0,
+      "median_6yr_earnings": 75175.0,
+      "median_completion_pct": null,
+      "median_pell_pct": 38.5,
+      "median_tuition_in_state": 28783.0,
+      "total_enrollment": 1137
+    },
+    {
+      "sector_group": "Private For-Profit \u2014 Certificate",
+      "n_institutions": 19,
+      "median_of_10yr_earnings": 34472.0,
+      "mean_of_10yr_earnings": 37194.0,
+      "median_6yr_earnings": 34371.0,
+      "median_completion_pct": 79.2,
+      "median_pell_pct": 51.8,
+      "median_tuition_in_state": null,
+      "total_enrollment": 2525
+    }
+  ],
+  "public_community_colleges": [
+    {
+      "name": "Quincy College",
+      "city": "Quincy",
+      "student_size": 2300.0,
+      "pell_grant_rate": 0.3842,
+      "completion_rate_150pct": 0.1585,
+      "tuition_in_state": 9186.0,
+      "earnings_6yr_median": 49859.0,
+      "earnings_10yr_median": 55527.0
+    },
+    {
+      "name": "Massachusetts Bay Community College",
+      "city": "Wellesley Hills",
+      "student_size": 3837.0,
+      "pell_grant_rate": 0.3556,
+      "completion_rate_150pct": 0.2144,
+      "tuition_in_state": 5976.0,
+      "earnings_6yr_median": 48165.0,
+      "earnings_10yr_median": 55472.0
+    },
+    {
+      "name": "Middlesex Community College",
+      "city": "Bedford",
+      "student_size": 5412.0,
+      "pell_grant_rate": 0.2461,
+      "completion_rate_150pct": 0.244,
+      "tuition_in_state": 6168.0,
+      "earnings_6yr_median": 47241.0,
+      "earnings_10yr_median": 54021.0
+    },
+    {
+      "name": "North Shore Community College",
+      "city": "Danvers",
+      "student_size": 4393.0,
+      "pell_grant_rate": 0.3827,
+      "completion_rate_150pct": 0.2089,
+      "tuition_in_state": 5448.0,
+      "earnings_6yr_median": 46305.0,
+      "earnings_10yr_median": 51866.0
+    },
+    {
+      "name": "Bunker Hill Community College",
+      "city": "Boston",
+      "student_size": 8612.0,
+      "pell_grant_rate": 0.4259,
+      "completion_rate_150pct": 0.176,
+      "tuition_in_state": 6288.0,
+      "earnings_6yr_median": 45330.0,
+      "earnings_10yr_median": 51734.0
+    },
+    {
+      "name": "Quinsigamond Community College",
+      "city": "Worcester",
+      "student_size": 6447.0,
+      "pell_grant_rate": 0.4519,
+      "completion_rate_150pct": 0.2238,
+      "tuition_in_state": 6376.0,
+      "earnings_6yr_median": 44885.0,
+      "earnings_10yr_median": 51435.0
+    },
+    {
+      "name": "Massasoit Community College",
+      "city": "Brockton",
+      "student_size": 4235.0,
+      "pell_grant_rate": 0.3402,
+      "completion_rate_150pct": 0.2199,
+      "tuition_in_state": 5472.0,
+      "earnings_6yr_median": 43755.0,
+      "earnings_10yr_median": 50480.0
+    },
+    {
+      "name": "Northern Essex Community College",
+      "city": "Haverhill",
+      "student_size": 3685.0,
+      "pell_grant_rate": 0.4308,
+      "completion_rate_150pct": 0.2359,
+      "tuition_in_state": 7452.0,
+      "earnings_6yr_median": 44019.0,
+      "earnings_10yr_median": 49727.0
+    },
+    {
+      "name": "Cape Cod Community College",
+      "city": "West Barnstable",
+      "student_size": 2911.0,
+      "pell_grant_rate": 0.4301,
+      "completion_rate_150pct": 0.2312,
+      "tuition_in_state": 6120.0,
+      "earnings_6yr_median": 43436.0,
+      "earnings_10yr_median": 48297.0
+    },
+    {
+      "name": "Bristol Community College",
+      "city": "Fall River",
+      "student_size": 6083.0,
+      "pell_grant_rate": 0.5434,
+      "completion_rate_150pct": 0.2287,
+      "tuition_in_state": 5952.0,
+      "earnings_6yr_median": 41632.0,
+      "earnings_10yr_median": 47512.0
+    },
+    {
+      "name": "Greenfield Community College",
+      "city": "Greenfield",
+      "student_size": 1395.0,
+      "pell_grant_rate": 0.447,
+      "completion_rate_150pct": 0.3722,
+      "tuition_in_state": 5906.0,
+      "earnings_6yr_median": 41076.0,
+      "earnings_10yr_median": 47015.0
+    },
+    {
+      "name": "Mount Wachusett Community College",
+      "city": "Gardner",
+      "student_size": 3059.0,
+      "pell_grant_rate": 0.4997,
+      "completion_rate_150pct": 0.2802,
+      "tuition_in_state": 6350.0,
+      "earnings_6yr_median": 43730.0,
+      "earnings_10yr_median": 46748.0
+    },
+    {
+      "name": "Roxbury Community College",
+      "city": "Roxbury Crossing",
+      "student_size": 1977.0,
+      "pell_grant_rate": 0.5978,
+      "completion_rate_150pct": 0.3155,
+      "tuition_in_state": 7755.0,
+      "earnings_6yr_median": 44473.0,
+      "earnings_10yr_median": 46578.0
+    },
+    {
+      "name": "Springfield Technical Community College",
+      "city": "Springfield",
+      "student_size": 4759.0,
+      "pell_grant_rate": 0.5776,
+      "completion_rate_150pct": 0.3407,
+      "tuition_in_state": 6004.0,
+      "earnings_6yr_median": 41085.0,
+      "earnings_10yr_median": 45410.0
+    },
+    {
+      "name": "Berkshire Community College",
+      "city": "Pittsfield",
+      "student_size": 1358.0,
+      "pell_grant_rate": 0.4484,
+      "completion_rate_150pct": 0.2544,
+      "tuition_in_state": 5972.0,
+      "earnings_6yr_median": 41205.0,
+      "earnings_10yr_median": 44851.0
+    },
+    {
+      "name": "Holyoke Community College",
+      "city": "Holyoke",
+      "student_size": 3591.0,
+      "pell_grant_rate": 0.4833,
+      "completion_rate_150pct": 0.3196,
+      "tuition_in_state": 6090.0,
+      "earnings_6yr_median": 39076.0,
+      "earnings_10yr_median": 44609.0
+    }
+  ]
+}
