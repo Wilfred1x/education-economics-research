@@ -26,7 +26,7 @@ We analyze five ACS 1-Year PUMS waves for Massachusetts (2019, 2021--2024; 2020 
 \begin{equation}
 W_{i,t}^{\text{real 2024}} = W_{i,t}^{\text{nominal}} \times \left(\frac{\text{ADJINC}_{i,t}}{1{,}000{,}000}\right) \times \left(\frac{\overline{\text{CPI-U}}_{2024}}{\overline{\text{CPI-U}}_{t}}\right).
 \end{equation}
-Our baseline Mincer equation (M1) and categorical sheepskin equation (M2) are:
+Our baseline Mincer equation (M1) and categorical credential equation (M2) are:
 \begin{align}
 \ln(W_i) &= \beta_0 + \beta_1 S_i + \beta_2 E_i + \beta_3 E_i^2 + \varepsilon_i, \\
 \ln(W_i) &= \beta_0 + \sum_{k} \gamma_k D_{ik} + \beta_2 E_i + \beta_3 E_i^2 + \mathbf{X}_i'\boldsymbol{\theta} + \varepsilon_i,
@@ -59,7 +59,7 @@ Graduate / Professional & 7,065 & \$111,678 & $+92.98$\% & \$98,852 & $+12.97$\%
 ID & Specification & $N$ & $R^2$ & Adj.\ $R^2$ & AIC & RMSE \\
 \midrule
 M1 & Baseline Mincer (Linear Schooling) & 28,508 & 0.1490 & 0.1489 & 77,219.3 & 0.8395 \\
-M2 & Categorical Education (Sheepskin) & 28,508 & 0.1606 & 0.1604 & 76,837.1 & 0.8338 \\
+M2 & Categorical Education (Credential Indicators) & 28,508 & 0.1606 & 0.1604 & 76,837.1 & 0.8338 \\
 M3 & Extended Demographics \& Region & 28,508 & 0.4285 & 0.4281 & 65,904.7 & 0.6881 \\
 M4 & Full Controls (+ Occ \& Ind FE) & 28,508 & 0.4904 & 0.4897 & 62,678.3 & 0.6501 \\
 M5 & Interactions (Edu$\times$Sex, Edu$\times$Exp) & 28,508 & 0.4291 & 0.4285 & 65,891.4 & 0.6879 \\
