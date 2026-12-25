@@ -135,7 +135,7 @@ const DEFAULT_SIM = {
   tuitionAa: v4.simulator_defaults.public_aa_median_tuition,
   tuitionBa: v4.simulator_defaults.public_ba_median_tuition,
   annualGrant: 2500,
-  wageGrowth: 1.5,
+  wageGrowth: 3.5,
   inflation: 2.5,
   discountRate: 4.0,
   horizon: 35,
@@ -282,23 +282,26 @@ export function ExplorerPage({ initialSub }: { initialSub?: string }) {
     }
   }
 
-  const { simScenarios, cumulativeSeries } = useMemo(() => {
+  const { simScenarios, cumulativeSeries, realDiscountPct, realWageGrowthPct } = useMemo(() => {
     const bw = v4.simulator_defaults.baseline_wages_ftfy_2024
-    const realG = (sim.wageGrowth - sim.inflation) / 100
-    const realR = Math.max(0.001, (sim.discountRate - sim.inflation) / 100)
+    const infl = sim.inflation / 100
+    const realG = (1 + sim.wageGrowth / 100) / (1 + infl) - 1
+    const realR = (1 + sim.discountRate / 100) / (1 + infl) - 1
     const sigma = sim.volatility / 100
+    const aaNet = Math.max(0, sim.tuitionAa - sim.annualGrant)
+    const baNet = Math.max(0, sim.tuitionBa - sim.annualGrant)
 
     const specs = [
-      { id: 'HS', label: 'High school diploma', short: 'HS', yrsSchool: 0, annualCost: 0, baseWage: bw['High School / GED'], color: '#8B98AB' },
-      { id: 'AA', label: 'Associate degree', short: 'AA', yrsSchool: 2, annualCost: Math.max(0, sim.tuitionAa - sim.annualGrant), baseWage: bw['Associate Degree'], color: '#2DA89E' },
-      { id: 'CC_BA', label: 'Community college → BA', short: 'CC→BA', yrsSchool: 4, annualCost: Math.max(0, (sim.tuitionAa + sim.tuitionBa) / 2 - sim.annualGrant), baseWage: bw["Bachelor's Degree"], color: '#7AA2D4' },
-      { id: 'BA', label: "Bachelor's degree (4-yr)", short: 'BA', yrsSchool: 4, annualCost: Math.max(0, sim.tuitionBa - sim.annualGrant), baseWage: bw["Bachelor's Degree"], color: '#D99B26' },
+      { id: 'HS', label: 'High school diploma', short: 'HS', yrsSchool: 0, costAt: () => 0, baseWage: bw['High School / GED'], color: '#8B98AB' },
+      { id: 'AA', label: 'Associate degree', short: 'AA', yrsSchool: 2, costAt: () => aaNet, baseWage: bw['Associate Degree'], color: '#2DA89E' },
+      { id: 'CC_BA', label: 'Community college → BA', short: 'CC→BA', yrsSchool: 4, costAt: (t: number) => (t < 2 ? aaNet : baNet), baseWage: bw["Bachelor's Degree"], color: '#7AA2D4' },
+      { id: 'BA', label: "Bachelor's degree (4-yr)", short: 'BA', yrsSchool: 4, costAt: () => baNet, baseWage: bw["Bachelor's Degree"], color: '#D99B26' },
     ]
 
     const calcNpv = (sp: typeof specs[number], shock = 0) => {
       let npv = 0
       for (let t = 0; t < sim.horizon; t++) {
-        const cf = t < sp.yrsSchool ? -sp.annualCost : sp.baseWage * Math.pow(1 + realG + shock, t - sp.yrsSchool)
+        const cf = t < sp.yrsSchool ? -sp.costAt(t) : sp.baseWage * Math.pow(1 + realG + shock, t - sp.yrsSchool)
         npv += cf / Math.pow(1 + realR, t + 1)
       }
       return npv
@@ -318,7 +321,7 @@ export function ExplorerPage({ initialSub }: { initialSub?: string }) {
       let cumSelf = 0
       let cumHs = 0
       for (let t = 0; t < sim.horizon; t++) {
-        cumSelf += (t < sp.yrsSchool ? -sp.annualCost : sp.baseWage * Math.pow(1 + realG, t - sp.yrsSchool)) / Math.pow(1 + realR, t + 1)
+        cumSelf += (t < sp.yrsSchool ? -sp.costAt(t) : sp.baseWage * Math.pow(1 + realG, t - sp.yrsSchool)) / Math.pow(1 + realR, t + 1)
         cumHs += (specs[0].baseWage * Math.pow(1 + realG, t)) / Math.pow(1 + realR, t + 1)
         if (sp.id !== 'HS' && breakEven === null && cumSelf > cumHs) breakEven = t + 1
       }
@@ -336,7 +339,7 @@ export function ExplorerPage({ initialSub }: { initialSub?: string }) {
     const cum: Record<string, number> = { HS: 0, AA: 0, CC_BA: 0, BA: 0 }
     for (let t = 0; t < sim.horizon; t++) {
       for (const sp of specs) {
-        const cf = t < sp.yrsSchool ? -sp.annualCost : sp.baseWage * Math.pow(1 + realG, t - sp.yrsSchool)
+        const cf = t < sp.yrsSchool ? -sp.costAt(t) : sp.baseWage * Math.pow(1 + realG, t - sp.yrsSchool)
         cum[sp.id] += cf / Math.pow(1 + realR, t + 1)
       }
       series.push({
@@ -348,7 +351,7 @@ export function ExplorerPage({ initialSub }: { initialSub?: string }) {
       })
     }
 
-    return { simScenarios: scenarioRows, cumulativeSeries: series }
+    return { simScenarios: scenarioRows, cumulativeSeries: series, realDiscountPct: realR * 100, realWageGrowthPct: realG * 100 }
   }, [sim])
 
   const filteredGlossary = useMemo(() => {
@@ -400,8 +403,8 @@ export function ExplorerPage({ initialSub }: { initialSub?: string }) {
                 onChange={(e) => setAtlasMetric(e.target.value as AtlasMetric)}
                 className="rounded-lg border border-[#2D3543] bg-[#14181F] px-3 py-1.5 text-[14px] text-[#E6E9EF]"
               >
-                <option value="rpp_income">Cost-of-living-adjusted household income (RPP)</option>
-                <option value="nom_income">Nominal household income (2024)</option>
+                <option value="rpp_income">RPP-adjusted household income (2025 C-CPI-U $)</option>
+                <option value="nom_income">Unadjusted household income (2025 C-CPI-U $)</option>
                 <option value="unemp">Unemployment rate (2024)</option>
                 <option value="ba_plus">Bachelor’s degree or higher, ages 25+ (2024)</option>
               </select>
@@ -532,7 +535,7 @@ export function ExplorerPage({ initialSub }: { initialSub?: string }) {
               </ResponsiveContainer>
             </div>
             <p className="text-[13px] text-[#A3B0C2]">
-              Source: 2024 ACS 1-Year (median household income—distinct from the individual-level earnings analyzed in the Massachusetts regression models—bachelor’s attainment for adults 25+, and unemployment) and BEA 2024 Regional Price Parities (RPP, U.S. = 100). Covers all 50 states and the District of Columbia.
+              Sources (all via FRED, 50 states + D.C.): Median household income from U.S. Census CPS ASEC (MEHOINUS{'{ST}'}A672N, constant 2025 C-CPI-U dollars—distinct from individual wages in the MA regression models and from ACS 1-Year income); unemployment rate from BLS LAUS ({'{ST}'}UR, 2024 annual average); BA+ attainment (25+) from Census ACS 1-Year (GCT1502{'{ST}'}); Regional Price Parities from BEA ({'{ST}'}RPPALL, 2024, U.S. = 100).
             </p>
           </div>
 
@@ -556,8 +559,8 @@ export function ExplorerPage({ initialSub }: { initialSub?: string }) {
                   <tr>
                     <th className="text-left p-2.5 cursor-pointer" onClick={() => { setAtlasSort('name'); setAtlasAsc(!atlasAsc) }}>Jurisdiction</th>
                     <th className="text-right p-2.5 cursor-pointer" onClick={() => { setAtlasSort('rpp'); setAtlasAsc(!atlasAsc) }}>RPP 2024</th>
-                    <th className="text-right p-2.5 cursor-pointer" onClick={() => { setAtlasSort('metric'); setAtlasAsc(!atlasAsc) }}>RPP Income</th>
-                    <th className="text-right p-2.5">Nominal Income</th>
+                    <th className="text-right p-2.5 cursor-pointer" onClick={() => { setAtlasSort('metric'); setAtlasAsc(!atlasAsc) }}>RPP Income (2025$)</th>
+                    <th className="text-right p-2.5">HH Income (2025$)</th>
                     <th className="text-right p-2.5">Unemp.</th>
                     <th className="text-right p-2.5">BA+ (25+)</th>
                   </tr>
@@ -587,7 +590,7 @@ export function ExplorerPage({ initialSub }: { initialSub?: string }) {
       {sub === 'simulator' && (
         <section className="space-y-6">
           <Callout tone="amber" title="Hypothetical Simulated Projections — Not Empirical Findings">
-            This interactive tool calculates illustrative lifetime cash flows using 2024 Massachusetts full-time median wages as a starting point. Your actual outcomes depend on major, institution, aid, career path, and economic conditions.
+            Illustrative browser-side cash flows anchored to 2024 MA FTFY median wages. Transfer pathway (CC→BA) applies community college net tuition in Years 1–2 and 4-year net tuition in Years 3–4 using exact Fisher real discounting. Monte Carlo bands use 200 seeded deterministic draws (<code>seed = 4219</code>) with a single permanent growth-rate shock (<code>N(0, σ × 0.25)</code>) per draw—omitting annual wage shocks, unemployment spells, debt-interest amortization, and taxes/transfers.
           </Callout>
 
           <div className="grid lg:grid-cols-12 gap-5">
@@ -613,7 +616,11 @@ export function ExplorerPage({ initialSub }: { initialSub?: string }) {
 
               <div className="space-y-4">
                 <h3 className="text-[14px] font-semibold text-[#A3B0C2] border-b border-[#2D3543] pb-1">Career Assumptions</h3>
-                <PairedSlider label="Annual wage growth" value={sim.wageGrowth} min={0} max={4} step={0.1} suffix="%" onChange={(v) => setSim({ ...sim, wageGrowth: v })} />
+                <PairedSlider label="Nominal annual wage growth" value={sim.wageGrowth} min={0} max={6} step={0.1} suffix="%" onChange={(v) => setSim({ ...sim, wageGrowth: v })} />
+                <p className="text-[12px] text-[#A3B0C2] tabular-nums">
+                  Fisher real rates: wage growth <strong className="text-[#E6E9EF]">{realWageGrowthPct >= 0 ? '+' : ''}{realWageGrowthPct.toFixed(2)}%/yr</strong> · discount rate <strong className={realDiscountPct <= 0 ? 'text-[#E8B855]' : 'text-[#E6E9EF]'}>{realDiscountPct >= 0 ? '+' : ''}{realDiscountPct.toFixed(2)}%/yr</strong>
+                  {realDiscountPct <= 0 ? ' (non-positive real discount rate: future cash flows are not penalized relative to present)' : ''}
+                </p>
                 <PairedSlider label="Career horizon" value={sim.horizon} min={15} max={42} step={1} suffix=" yrs" onChange={(v) => setSim({ ...sim, horizon: v })} />
               </div>
 
