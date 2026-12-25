@@ -25,8 +25,8 @@ export interface AtlasStateRow {
   source_years: string
 }
 
-const COLOR_RAMP_HIGH_GOOD = ['#E2F1EF', '#A7DBD6', '#5FB3AC', '#1E8279', '#0F294A']
-const COLOR_RAMP_LOW_GOOD = ['#0F294A', '#1E8279', '#5FB3AC', '#A7DBD6', '#E2F1EF']
+const COLOR_RAMP_HIGH_GOOD = ['#242C38', '#224149', '#215B60', '#247E7A', '#2DA89E']
+const COLOR_RAMP_LOW_GOOD = ['#2DA89E', '#247E7A', '#215B60', '#224149', '#242C38']
 
 function getMetricValue(row: AtlasStateRow, metric: AtlasMetric): number {
   switch (metric) {
@@ -115,19 +115,19 @@ export function UsChoroplethMap({
       <div
         role="status"
         aria-live="polite"
-        className="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-slate-50 border border-slate-200 px-3.5 py-2 text-[14px]"
+        className="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-[#252C38] border border-[#2D3543] px-3.5 py-2 text-[14px]"
       >
         <div>
-          <span className="font-semibold text-[#0F294A]">{activeRow.name} ({activeRow.abbr})</span>
-          <span className="text-[#475569]"> · {metricLabel}: </span>
-          <strong className="text-[#0F766E] tabular-nums">
+          <span className="font-semibold text-[#E6E9EF]">{activeRow.name} ({activeRow.abbr})</span>
+          <span className="text-[#A3B0C2]"> · {metricLabel}: </span>
+          <strong className="text-[#4FC3B9] tabular-nums">
             {formatMetricValue(getMetricValue(activeRow, metric), metric)}
           </strong>
         </div>
-        <span className="text-[13px] text-[#475569]">Click any state (or D.C. button) to compare</span>
+        <span className="text-[13px] text-[#A3B0C2]">Click any state (or D.C. button) to compare</span>
       </div>
 
-      <div className="relative rounded-xl border border-slate-200 bg-white p-2 sm:p-4">
+      <div className="relative rounded-xl border border-[#2D3543] bg-[#1C222B] p-2 sm:p-4">
         <svg
           viewBox="0 0 960 560"
           className="w-full h-auto max-h-[460px] select-none"
@@ -152,8 +152,8 @@ export function UsChoroplethMap({
                   key={abbr}
                   d={d}
                   fill={getColor(val)}
-                  stroke={isA ? '#B45309' : isB ? '#0F294A' : isHover ? '#0F294A' : '#FFFFFF'}
-                  strokeWidth={isA || isB ? 2.6 : isHover ? 1.8 : 0.9}
+                  stroke={isA ? '#D99B26' : isB ? '#7AA2D4' : isHover ? '#E6E9EF' : '#14181F'}
+                  strokeWidth={isA || isB ? 2.6 : isHover ? 1.8 : 1.0}
                   className="cursor-pointer transition-opacity focus:outline-none"
                   tabIndex={0}
                   role="button"
@@ -176,17 +176,17 @@ export function UsChoroplethMap({
           </g>
         </svg>
 
-        <div className="mt-3 pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3 text-[13px]">
+        <div className="mt-3 pt-3 border-t border-[#252C38] flex flex-wrap items-center justify-between gap-3 text-[13px]">
           <div className="flex items-center gap-2">
-            <span className="text-[#475569] tabular-nums">{formatMetricValue(minVal, metric)}</span>
-            <div className="flex h-3 w-36 sm:w-48 rounded overflow-hidden border border-slate-300" aria-hidden="true">
+            <span className="text-[#A3B0C2] tabular-nums">{formatMetricValue(minVal, metric)}</span>
+            <div className="flex h-3 w-36 sm:w-48 rounded overflow-hidden border border-[#3A4454]" aria-hidden="true">
               {ramp.map((c) => (
                 <span key={c} className="flex-1" style={{ backgroundColor: c }} />
               ))}
             </div>
-            <span className="text-[#475569] tabular-nums">{formatMetricValue(maxVal, metric)}</span>
+            <span className="text-[#A3B0C2] tabular-nums">{formatMetricValue(maxVal, metric)}</span>
             {metric === 'unemp' && (
-              <span className="text-[12px] text-[#475569] ml-1">(darker = lower unemployment)</span>
+              <span className="text-[12px] text-[#A3B0C2] ml-1">(darker = lower unemployment)</span>
             )}
           </div>
 
@@ -199,16 +199,16 @@ export function UsChoroplethMap({
                 onMouseLeave={() => setHoveredAbbr(null)}
                 className={`px-2.5 py-1 rounded-md border text-[13px] font-medium tabular-nums transition-colors ${
                   selectedA === 'DC' || selectedB === 'DC'
-                    ? 'border-[#B45309] bg-amber-50 text-[#0F294A]'
-                    : 'border-slate-300 bg-white hover:bg-slate-50 text-slate-800'
+                    ? 'border-[#D99B26] bg-[#262116] text-[#E6E9EF]'
+                    : 'border-[#3A4454] bg-[#1C222B] hover:bg-[#252C38] text-[#D4DBE6]'
                 }`}
               >
                 D.C.: {formatMetricValue(getMetricValue(dcRow, metric), metric)}
               </button>
             )}
-            <span className="text-[12px] text-[#475569] inline-flex items-center gap-1.5">
-              <span className="w-3 h-0.5 bg-[#B45309] inline-block" aria-hidden="true" /> State A
-              <span className="w-3 h-0.5 bg-[#0F294A] inline-block ml-2" aria-hidden="true" /> State B
+            <span className="text-[12px] text-[#A3B0C2] inline-flex items-center gap-1.5">
+              <span className="w-3 h-0.5 bg-[#D99B26] inline-block" aria-hidden="true" /> State A
+              <span className="w-3 h-0.5 bg-[#7AA2D4] inline-block ml-2" aria-hidden="true" /> State B
             </span>
           </div>
         </div>
