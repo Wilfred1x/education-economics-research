@@ -1,0 +1,30 @@
+{
+  "generated_utc": "2026-12-25T08:11:44.529034+00:00",
+  "endpoint_notes": "api.census.gov/data/2024/acs/acs1 returned a 'Missing Key' HTML page without a Census API key; substituted with keyless official FRED public CSV endpoints (51/51 states + D.C., 0 errors).",
+  "datasets": [
+    {
+      "file": "data/raw/v4/fred_bea_rpp_51_states.csv",
+      "description": "BEA Regional Price Parities (All Items) via FRED ({ST}RPPALL) for 50 states + D.C. (2019, 2024, 2025)",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id={ST}RPPALL",
+      "bytes": 2466,
+      "sha256": "bc4a518dd71dcf05dce60c5fbfe1e37d7b5bace8f942cd00e69c53a8ec9f0455",
+      "retrieved_utc": "2026-12-25T08:11:44.529034+00:00"
+    },
+    {
+      "file": "data/raw/v4/fred_51_states_econ_2024.csv",
+      "description": "FRED public CSV series for 50 states + D.C.: MEHOINUS{ST}A672N (median HH income), {ST}UR (unemployment), LBSSA{FIPS} (LFP), GCT1502{ST} (BA+ share)",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv",
+      "bytes": 3174,
+      "sha256": "04e399b266592e020ff76770bb5a92d09c4c5b24176c0b91307670acab2617f8",
+      "retrieved_utc": "2026-12-25T08:11:44.529034+00:00"
+    },
+    {
+      "file": "data/raw/v4/ma_college_scorecard_debt_v4.json",
+      "description": "U.S. Dept. of Education College Scorecard API: 140 MA institutions incl. median debt & in-state tuition",
+      "url": "https://api.data.gov/ed/collegescorecard/v1/schools.json?school.state=MA",
+      "bytes": 59342,
+      "sha256": "9e67aab4012dfd97e033ebd47b7e19594a2e6dd811c45071bbc422f419eb5acd",
+      "retrieved_utc": "2026-12-25T08:11:44.529034+00:00"
+    }
+  ]
+}
