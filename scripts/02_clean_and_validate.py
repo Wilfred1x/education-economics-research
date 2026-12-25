@@ -303,7 +303,7 @@ def main() -> None:
         worker_mask = (df["AGEP"].between(25, 64)) & (df["wagp_real2024"] > 0)
         p995 = float(df.loc[worker_mask, "wagp_real2024"].quantile(0.995))
         p005 = float(df.loc[worker_mask, "wagp_real2024"].quantile(0.005))
-        df["wage_outlier_high"] = (df["wagp_real2024"] > p995).astype(int)
+        df["wage_outlier_high"] = (worker_mask & (df["wagp_real2024"] > p995)).astype(int)
         df["wage_outlier_low"] = (worker_mask & (df["wagp_real2024"] < p005)).astype(int)
 
         # Analytic sample flag: prime-age (25-64) employed with positive wage earnings
