@@ -40,25 +40,25 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F8FAFC] text-slate-900">
+    <div className="min-h-screen flex flex-col bg-[#14181F] text-[#E6E9EF]">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-lg focus:bg-[#0F294A] focus:px-4 focus:py-2 focus:text-white focus:text-sm"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-lg focus:bg-[#243B55] focus:px-4 focus:py-2 focus:text-[#E6E9EF] focus:text-sm"
       >
         Skip to main content
       </a>
 
-      <header className="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200">
+      <header className="sticky top-0 z-40 bg-[#181D26]/95 backdrop-blur border-b border-[#2D3543]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 sm:h-[72px] flex items-center justify-between gap-4">
           <button
             type="button"
             onClick={() => navigate('overview')}
-            className="text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0F766E] rounded-md px-1 -ml-1 shrink-0"
+            className="text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2DA89E] rounded-md px-1 -ml-1 shrink-0"
           >
-            <span className="block font-serif-academic text-[18px] sm:text-[20px] font-bold text-[#0F294A] leading-tight">
+            <span className="block font-serif-academic text-[18px] sm:text-[20px] font-bold text-[#E6E9EF] leading-tight">
               Education Economics Research
             </span>
-            <span className="block text-[13px] text-[#475569] italic leading-tight">
+            <span className="block text-[13px] text-[#A3B0C2] italic leading-tight">
               Independent research by Wilfred
             </span>
           </button>
@@ -77,8 +77,8 @@ export default function App() {
                   aria-current={active ? 'page' : undefined}
                   className={`px-3.5 py-2 rounded-lg text-[14.5px] font-medium transition-colors ${
                     active
-                      ? 'bg-[#0F294A] text-white'
-                      : 'text-[#475569] hover:text-[#0F294A] hover:bg-slate-100'
+                      ? 'bg-[#243B55] text-[#E6E9EF]'
+                      : 'text-[#A3B0C2] hover:text-[#E6E9EF] hover:bg-[#252C38]'
                   }`}
                 >
                   {item.label}
@@ -93,7 +93,7 @@ export default function App() {
             aria-expanded={menuOpen}
             aria-controls="mobile-nav"
             aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            className="lg:hidden inline-flex items-center justify-center p-2 rounded-lg border border-slate-200 text-[#0F294A] hover:bg-slate-100"
+            className="lg:hidden inline-flex items-center justify-center p-2 rounded-lg border border-[#2D3543] text-[#E6E9EF] hover:bg-[#252C38]"
           >
             {menuOpen ? <X className="w-5 h-5" aria-hidden="true" /> : <Menu className="w-5 h-5" aria-hidden="true" />}
           </button>
@@ -103,7 +103,7 @@ export default function App() {
           <nav
             id="mobile-nav"
             aria-label="Mobile navigation"
-            className="lg:hidden border-t border-slate-200 bg-white px-4 py-3 space-y-1 shadow-md"
+            className="lg:hidden border-t border-[#2D3543] bg-[#1C222B] px-4 py-3 space-y-1 shadow-md"
           >
             {ROUTES.map((item) => {
               const active = route === item.id
@@ -118,12 +118,12 @@ export default function App() {
                   aria-current={active ? 'page' : undefined}
                   className={`block px-3.5 py-2.5 rounded-lg text-[15px] font-medium transition-colors ${
                     active
-                      ? 'bg-[#0F294A] text-white'
-                      : 'text-slate-800 hover:bg-slate-100'
+                      ? 'bg-[#243B55] text-[#E6E9EF]'
+                      : 'text-[#D4DBE6] hover:bg-[#252C38]'
                   }`}
                 >
                   <span className="block">{item.label}</span>
-                  <span className={`block text-[12px] font-normal ${active ? 'text-slate-200' : 'text-[#475569]'}`}>
+                  <span className={`block text-[12px] font-normal ${active ? 'text-slate-200' : 'text-[#A3B0C2]'}`}>
                     {item.description}
                   </span>
                 </a>
@@ -142,8 +142,8 @@ export default function App() {
         {route === 'about' && <AboutPage />}
       </main>
 
-      <footer className="border-t border-slate-200 bg-white mt-8">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-6 flex flex-wrap items-center justify-between gap-3 text-[13px] text-[#475569]">
+      <footer className="border-t border-[#2D3543] bg-[#1C222B] mt-8">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-6 flex flex-wrap items-center justify-between gap-3 text-[13px] text-[#A3B0C2]">
           <p>
             © 2026 Wilfred · Unpublished working paper · 2024 ACS 1-Year PUMS (80 SDR replicates) &amp; BEA 2024 RPP
           </p>
@@ -151,7 +151,7 @@ export default function App() {
             href={REPO_URL}
             target="_blank"
             rel="noreferrer"
-            className="text-[#0F766E] hover:underline font-medium"
+            className="text-[#4FC3B9] hover:underline font-medium"
           >
             GitHub: Wilfred1x/education-economics-research
           </a>
