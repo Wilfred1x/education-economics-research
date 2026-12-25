@@ -164,9 +164,9 @@ function PairedSlider({
   return (
     <div className="space-y-1.5">
       <div className="flex items-center justify-between gap-2">
-        <label className="text-[14px] font-medium text-[#0F294A]">{label}</label>
-        <div className="inline-flex items-center rounded-md border border-slate-300 bg-white overflow-hidden">
-          {prefix && <span className="pl-2 text-[13px] text-[#475569]">{prefix}</span>}
+        <label className="text-[14px] font-medium text-[#E6E9EF]">{label}</label>
+        <div className="inline-flex items-center rounded-md border border-[#2D3543] bg-[#14181F] overflow-hidden">
+          {prefix && <span className="pl-2 text-[13px] text-[#A3B0C2]">{prefix}</span>}
           <input
             type="number"
             min={min}
@@ -178,9 +178,9 @@ function PairedSlider({
               if (!Number.isNaN(num)) onChange(Math.max(min, Math.min(max, num)))
             }}
             aria-label={label}
-            className="w-20 px-2 py-1 text-right text-[13px] font-semibold tabular-nums text-[#0F294A] focus:outline-none"
+            className="w-20 px-2 py-1 text-right text-[13px] font-semibold tabular-nums bg-transparent text-[#E6E9EF] focus:outline-none"
           />
-          {suffix && <span className="pr-2 text-[13px] text-[#475569]">{suffix}</span>}
+          {suffix && <span className="pr-2 text-[13px] text-[#A3B0C2]">{suffix}</span>}
         </div>
       </div>
       <input
@@ -191,7 +191,7 @@ function PairedSlider({
         value={value}
         onChange={(e) => onChange(Number(e.target.value))}
         aria-label={`${label} slider`}
-        className="w-full accent-[#0F766E]"
+        className="w-full accent-[#2DA89E]"
       />
     </div>
   )
@@ -289,10 +289,10 @@ export function ExplorerPage({ initialSub }: { initialSub?: string }) {
     const sigma = sim.volatility / 100
 
     const specs = [
-      { id: 'HS', label: 'High school diploma', short: 'HS', yrsSchool: 0, annualCost: 0, baseWage: bw['High School / GED'], color: '#64748B' },
-      { id: 'AA', label: 'Associate degree', short: 'AA', yrsSchool: 2, annualCost: Math.max(0, sim.tuitionAa - sim.annualGrant), baseWage: bw['Associate Degree'], color: '#0F766E' },
-      { id: 'CC_BA', label: 'Community college → BA', short: 'CC→BA', yrsSchool: 4, annualCost: Math.max(0, (sim.tuitionAa + sim.tuitionBa) / 2 - sim.annualGrant), baseWage: bw["Bachelor's Degree"], color: '#0F294A' },
-      { id: 'BA', label: "Bachelor's degree (4-yr)", short: 'BA', yrsSchool: 4, annualCost: Math.max(0, sim.tuitionBa - sim.annualGrant), baseWage: bw["Bachelor's Degree"], color: '#B45309' },
+      { id: 'HS', label: 'High school diploma', short: 'HS', yrsSchool: 0, annualCost: 0, baseWage: bw['High School / GED'], color: '#8B98AB' },
+      { id: 'AA', label: 'Associate degree', short: 'AA', yrsSchool: 2, annualCost: Math.max(0, sim.tuitionAa - sim.annualGrant), baseWage: bw['Associate Degree'], color: '#2DA89E' },
+      { id: 'CC_BA', label: 'Community college → BA', short: 'CC→BA', yrsSchool: 4, annualCost: Math.max(0, (sim.tuitionAa + sim.tuitionBa) / 2 - sim.annualGrant), baseWage: bw["Bachelor's Degree"], color: '#7AA2D4' },
+      { id: 'BA', label: "Bachelor's degree (4-yr)", short: 'BA', yrsSchool: 4, annualCost: Math.max(0, sim.tuitionBa - sim.annualGrant), baseWage: bw["Bachelor's Degree"], color: '#D99B26' },
     ]
 
     const calcNpv = (sp: typeof specs[number], shock = 0) => {
@@ -363,15 +363,15 @@ export function ExplorerPage({ initialSub }: { initialSub?: string }) {
   return (
     <div className="space-y-6">
       <div className="space-y-2">
-        <h1 className="text-[30px] sm:text-[36px] font-bold text-[#0F294A] leading-tight">
+        <h1 className="text-[30px] sm:text-[36px] font-bold text-[#E6E9EF] leading-tight">
           Data Explorer
         </h1>
-        <p className="text-[16px] text-[#475569] prose-measure">
+        <p className="text-[16px] text-[#A3B0C2] prose-measure">
           Compare states in the 51-jurisdiction National Atlas, simulate hypothetical education pathways, or build statistical intuition in the Learning Lab.
         </p>
       </div>
 
-      <div className="flex flex-wrap gap-2 border-b border-slate-200 pb-3" role="tablist" aria-label="Explorer sections">
+      <div className="flex flex-wrap gap-2 border-b border-[#2D3543] pb-3" role="tablist" aria-label="Explorer sections">
         {SUB_TABS.map((t) => (
           <button
             key={t.id}
@@ -381,8 +381,8 @@ export function ExplorerPage({ initialSub }: { initialSub?: string }) {
             onClick={() => setSub(t.id)}
             className={`px-4 py-2 rounded-lg text-[14px] font-medium transition-colors ${
               sub === t.id
-                ? 'bg-[#0F294A] text-white'
-                : 'bg-white border border-slate-200 text-slate-700 hover:bg-slate-50'
+                ? 'bg-[#243B55] text-[#E6E9EF]'
+                : 'bg-[#1C222B] border border-[#2D3543] text-[#C0CAD8] hover:bg-[#252C38]'
             }`}
           >
             {t.label}
@@ -392,13 +392,13 @@ export function ExplorerPage({ initialSub }: { initialSub?: string }) {
 
       {sub === 'atlas' && (
         <section className="space-y-6">
-          <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-white border border-slate-200 p-4">
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-[#1C222B] border border-[#2D3543] p-4">
             <label className="text-[14px] flex flex-wrap items-center gap-2">
-              <span className="font-semibold text-[#0F294A]">Map metric:</span>
+              <span className="font-semibold text-[#E6E9EF]">Map metric:</span>
               <select
                 value={atlasMetric}
                 onChange={(e) => setAtlasMetric(e.target.value as AtlasMetric)}
-                className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-[14px] text-slate-900"
+                className="rounded-lg border border-[#2D3543] bg-[#14181F] px-3 py-1.5 text-[14px] text-[#E6E9EF]"
               >
                 <option value="rpp_income">Cost-of-living-adjusted household income (RPP)</option>
                 <option value="nom_income">Nominal household income (2024)</option>
@@ -407,13 +407,13 @@ export function ExplorerPage({ initialSub }: { initialSub?: string }) {
               </select>
             </label>
             <div className="flex flex-wrap items-center gap-3 text-[14px]">
-              <span className="text-[#475569] tabular-nums">
-                51-jurisdiction mean: <strong className="text-[#0F294A]">{formatMetricValue(nationalAvg, atlasMetric)}</strong>
+              <span className="text-[#A3B0C2] tabular-nums">
+                51-jurisdiction mean: <strong className="text-[#E6E9EF]">{formatMetricValue(nationalAvg, atlasMetric)}</strong>
               </span>
               <button
                 type="button"
                 onClick={() => downloadCsv('national_atlas_51_jurisdictions_2024.csv', v4.national_atlas)}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#0F294A] hover:bg-[#193b68] text-white text-[13px] font-medium"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#243B55] hover:bg-[#2F4B6C] text-[#E6E9EF] text-[13px] font-medium"
               >
                 <Download className="w-4 h-4" aria-hidden="true" />
                 Export CSV
@@ -429,26 +429,26 @@ export function ExplorerPage({ initialSub }: { initialSub?: string }) {
             onSelectState={handleMapSelect}
           />
 
-          <div className="rounded-xl bg-white border border-slate-200 p-5 shadow-sm space-y-4">
+          <div className="rounded-xl bg-[#1C222B] border border-[#2D3543] p-5 shadow-none space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <h2 className="text-[20px] font-bold text-[#0F294A]">Side-by-Side State Comparison</h2>
+              <h2 className="text-[20px] font-bold text-[#E6E9EF]">Side-by-Side State Comparison</h2>
               <div className="flex flex-wrap items-center gap-2 text-[14px]">
                 <select
                   value={compareA}
                   onChange={(e) => setCompareA(e.target.value)}
                   aria-label="Select first state"
-                  className="rounded-lg border border-[#B45309] bg-white px-2.5 py-1.5 font-medium text-[#0F294A]"
+                  className="rounded-lg border border-[#D99B26] bg-[#14181F] px-2.5 py-1.5 font-medium text-[#E6E9EF]"
                 >
                   {v4.national_atlas.map((s) => (
                     <option key={s.abbr} value={s.abbr}>{s.name} ({s.abbr})</option>
                   ))}
                 </select>
-                <span className="text-[#475569]">vs.</span>
+                <span className="text-[#A3B0C2]">vs.</span>
                 <select
                   value={compareB}
                   onChange={(e) => setCompareB(e.target.value)}
                   aria-label="Select second state"
-                  className="rounded-lg border border-[#0F294A] bg-white px-2.5 py-1.5 font-medium text-[#0F294A]"
+                  className="rounded-lg border border-[#7AA2D4] bg-[#14181F] px-2.5 py-1.5 font-medium text-[#E6E9EF]"
                 >
                   {v4.national_atlas.map((s) => (
                     <option key={s.abbr} value={s.abbr}>{s.name} ({s.abbr})</option>
@@ -459,20 +459,20 @@ export function ExplorerPage({ initialSub }: { initialSub?: string }) {
 
             <div className="overflow-x-auto">
               <table className="w-full text-[14px] tabular-nums">
-                <thead className="bg-slate-50 border-y border-slate-200 text-[#475569]">
+                <thead className="bg-[#252C38] border-y border-[#2D3543] text-[#A3B0C2]">
                   <tr>
                     <th className="text-left p-2.5 font-semibold">Indicator (2024)</th>
-                    <th className="text-right p-2.5 font-semibold text-[#92400E]">{stateA.name}</th>
-                    <th className="text-right p-2.5 font-semibold text-[#0F294A]">{stateB.name}</th>
+                    <th className="text-right p-2.5 font-semibold text-[#E8B856]">{stateA.name}</th>
+                    <th className="text-right p-2.5 font-semibold text-[#E6E9EF]">{stateB.name}</th>
                     <th className="text-right p-2.5 font-semibold">Difference ({stateA.abbr} − {stateB.abbr})</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100">
+                <tbody className="divide-y divide-[#2D3543] text-[#C0CAD8]">
                   <tr>
                     <td className="p-2.5 font-medium">Adjusted median household income (<TermTip term="RPP" label="RPP" />)</td>
                     <td className="p-2.5 text-right font-semibold">{fmtUsd(stateA.median_hh_income_rpp_2024)}</td>
                     <td className="p-2.5 text-right font-semibold">{fmtUsd(stateB.median_hh_income_rpp_2024)}</td>
-                    <td className="p-2.5 text-right text-[#0F766E] font-semibold">
+                    <td className="p-2.5 text-right text-[#4FC3B9] font-semibold">
                       {stateA.median_hh_income_rpp_2024 - stateB.median_hh_income_rpp_2024 >= 0 ? '+' : ''}
                       {fmtUsd(stateA.median_hh_income_rpp_2024 - stateB.median_hh_income_rpp_2024)}
                     </td>
@@ -509,50 +509,50 @@ export function ExplorerPage({ initialSub }: { initialSub?: string }) {
             </div>
           </div>
 
-          <div className="rounded-xl bg-white border border-slate-200 p-5 shadow-sm space-y-3">
-            <h2 className="text-[20px] font-bold text-[#0F294A]">
+          <div className="rounded-xl bg-[#1C222B] border border-[#2D3543] p-5 shadow-none space-y-3">
+            <h2 className="text-[20px] font-bold text-[#E6E9EF]">
               Top 12 States{atlasMetric === 'unemp' ? ' (Lowest Unemployment Rate)' : ''}
             </h2>
             <div className="h-64 w-full" role="img" aria-label="Bar chart showing top 12 jurisdictions for selected metric.">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={top12Data} margin={{ top: 10, right: 16, left: 8, bottom: 8 }}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" vertical={false} />
-                  <XAxis dataKey="abbr" tick={{ fontSize: 13, fill: '#0F294A' }} />
+                  <CartesianGrid strokeDasharray="3 3" stroke="#2D3543" vertical={false} />
+                  <XAxis dataKey="abbr" tick={{ fontSize: 13, fill: '#C0CAD8' }} />
                   <YAxis
                     tickFormatter={(v) => (atlasMetric === 'rpp_income' || atlasMetric === 'nom_income' ? `$${Math.round(v / 1000)}k` : `${v}%`)}
-                    tick={{ fontSize: 12, fill: '#475569' }}
+                    tick={{ fontSize: 12, fill: '#A3B0C2' }}
                   />
-                  <Tooltip formatter={(v: number) => formatMetricValue(v, atlasMetric)} />
+                  <Tooltip formatter={(v: number) => formatMetricValue(v, atlasMetric)} contentStyle={{ backgroundColor: '#1C222B', borderColor: '#2D3543', color: '#E6E9EF', borderRadius: 8, fontSize: 14 }} itemStyle={{ color: '#E6E9EF' }} labelStyle={{ color: '#A3B0C2' }} />
                   <Bar dataKey="value" isAnimationActive={false} radius={[4, 4, 0, 0]}>
                     {top12Data.map((r) => (
-                      <Cell key={r.abbr} fill={r.abbr === 'MA' ? '#0F294A' : '#0F766E'} />
+                      <Cell key={r.abbr} fill={r.abbr === 'MA' ? '#7AA2D4' : '#2DA89E'} />
                     ))}
                   </Bar>
                 </BarChart>
               </ResponsiveContainer>
             </div>
-            <p className="text-[13px] text-[#475569]">
-              Source: 2024 ACS 1-Year (household income, bachelor’s attainment for adults 25+, unemployment) and BEA 2024 Regional Price Parities (RPP, U.S. = 100). Covers all 50 states and the District of Columbia.
+            <p className="text-[13px] text-[#A3B0C2]">
+              Source: 2024 ACS 1-Year (median household income—distinct from the individual-level earnings analyzed in the Massachusetts regression models—bachelor’s attainment for adults 25+, and unemployment) and BEA 2024 Regional Price Parities (RPP, U.S. = 100). Covers all 50 states and the District of Columbia.
             </p>
           </div>
 
-          <div className="rounded-xl bg-white border border-slate-200 p-5 shadow-sm space-y-3">
+          <div className="rounded-xl bg-[#1C222B] border border-[#2D3543] p-5 shadow-none space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <h2 className="text-[20px] font-bold text-[#0F294A]">All 51 Jurisdictions</h2>
+              <h2 className="text-[20px] font-bold text-[#E6E9EF]">All 51 Jurisdictions</h2>
               <div className="relative">
-                <Search className="w-4 h-4 text-slate-400 absolute left-3 top-2.5" aria-hidden="true" />
+                <Search className="w-4 h-4 text-[#8B98AB] absolute left-3 top-2.5" aria-hidden="true" />
                 <input
                   value={atlasSearch}
                   onChange={(e) => setAtlasSearch(e.target.value)}
                   placeholder="Search state..."
                   aria-label="Search states in table"
-                  className="pl-9 pr-3 py-1.5 rounded-lg border border-slate-300 text-[14px] w-48"
+                  className="pl-9 pr-3 py-1.5 rounded-lg border border-[#2D3543] bg-[#14181F] text-[#E6E9EF] placeholder:text-[#8B98AB] text-[14px] w-48"
                 />
               </div>
             </div>
-            <div className="overflow-x-auto max-h-96 rounded-lg border border-slate-200">
+            <div className="overflow-x-auto max-h-96 rounded-lg border border-[#2D3543]">
               <table className="w-full text-[14px] tabular-nums">
-                <thead className="bg-slate-50 border-b border-slate-200 sticky top-0 text-[#475569]">
+                <thead className="bg-[#252C38] border-b border-[#2D3543] sticky top-0 text-[#A3B0C2]">
                   <tr>
                     <th className="text-left p-2.5 cursor-pointer" onClick={() => { setAtlasSort('name'); setAtlasAsc(!atlasAsc) }}>Jurisdiction</th>
                     <th className="text-right p-2.5 cursor-pointer" onClick={() => { setAtlasSort('rpp'); setAtlasAsc(!atlasAsc) }}>RPP 2024</th>
@@ -562,14 +562,14 @@ export function ExplorerPage({ initialSub }: { initialSub?: string }) {
                     <th className="text-right p-2.5">BA+ (25+)</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100">
+                <tbody className="divide-y divide-[#2D3543] text-[#C0CAD8]">
                   {atlasSorted.map((s) => (
                     <tr
                       key={s.abbr}
                       onClick={() => handleMapSelect(s.abbr)}
-                      className={`cursor-pointer ${s.abbr === 'MA' ? 'bg-teal-50/50 font-semibold' : 'hover:bg-slate-50'}`}
+                      className={`cursor-pointer ${s.abbr === 'MA' ? 'bg-[#1D2D31] font-semibold' : 'hover:bg-[#252C38]'}`}
                     >
-                      <td className="p-2.5 text-[#0F294A]">{s.name} ({s.abbr})</td>
+                      <td className="p-2.5 text-[#E6E9EF]">{s.name} ({s.abbr})</td>
                       <td className="p-2.5 text-right">{s.rpp_2024.toFixed(1)}</td>
                       <td className="p-2.5 text-right">{fmtUsd(s.median_hh_income_rpp_2024)}</td>
                       <td className="p-2.5 text-right">{fmtUsd(s.median_hh_income_nom_2024)}</td>
@@ -591,13 +591,13 @@ export function ExplorerPage({ initialSub }: { initialSub?: string }) {
           </Callout>
 
           <div className="grid lg:grid-cols-12 gap-5">
-            <div className="lg:col-span-5 rounded-xl bg-white border border-slate-200 p-5 shadow-sm space-y-5">
+            <div className="lg:col-span-5 rounded-xl bg-[#1C222B] border border-[#2D3543] p-5 shadow-none space-y-5">
               <div className="flex items-center justify-between gap-2">
-                <h2 className="text-[20px] font-bold text-[#0F294A]">Scenario Assumptions</h2>
+                <h2 className="text-[20px] font-bold text-[#E6E9EF]">Scenario Assumptions</h2>
                 <button
                   type="button"
                   onClick={() => setSim(DEFAULT_SIM)}
-                  className="inline-flex items-center gap-1.5 text-[13px] font-medium text-[#0F766E] hover:underline"
+                  className="inline-flex items-center gap-1.5 text-[13px] font-medium text-[#4FC3B9] hover:underline"
                 >
                   <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
                   Reset to Defaults
@@ -605,14 +605,14 @@ export function ExplorerPage({ initialSub }: { initialSub?: string }) {
               </div>
 
               <div className="space-y-4">
-                <h3 className="text-[14px] font-semibold text-[#475569] border-b border-slate-100 pb-1">Tuition &amp; Aid</h3>
+                <h3 className="text-[14px] font-semibold text-[#A3B0C2] border-b border-[#2D3543] pb-1">Tuition &amp; Aid</h3>
                 <PairedSlider label="AA annual tuition" value={sim.tuitionAa} min={0} max={20000} step={250} prefix="$" onChange={(v) => setSim({ ...sim, tuitionAa: v })} />
                 <PairedSlider label="BA annual tuition" value={sim.tuitionBa} min={2000} max={50000} step={500} prefix="$" onChange={(v) => setSim({ ...sim, tuitionBa: v })} />
                 <PairedSlider label="Annual grants / aid" value={sim.annualGrant} min={0} max={15000} step={250} prefix="$" onChange={(v) => setSim({ ...sim, annualGrant: v })} />
               </div>
 
               <div className="space-y-4">
-                <h3 className="text-[14px] font-semibold text-[#475569] border-b border-slate-100 pb-1">Career Assumptions</h3>
+                <h3 className="text-[14px] font-semibold text-[#A3B0C2] border-b border-[#2D3543] pb-1">Career Assumptions</h3>
                 <PairedSlider label="Annual wage growth" value={sim.wageGrowth} min={0} max={4} step={0.1} suffix="%" onChange={(v) => setSim({ ...sim, wageGrowth: v })} />
                 <PairedSlider label="Career horizon" value={sim.horizon} min={15} max={42} step={1} suffix=" yrs" onChange={(v) => setSim({ ...sim, horizon: v })} />
               </div>
@@ -625,19 +625,19 @@ export function ExplorerPage({ initialSub }: { initialSub?: string }) {
                 </div>
               </Collapsible>
 
-              <p className="text-[13px] text-[#475569] leading-relaxed">
+              <p className="text-[13px] text-[#A3B0C2] leading-relaxed">
                 <strong><TermTip term="Opportunity cost" label="Opportunity cost" /></strong> counts years spent in school instead of earning wages. <strong><TermTip term="NPV" label="Net Present Value (NPV)" /></strong> discounts future dollars back to today.
               </p>
             </div>
 
             <div className="lg:col-span-7 space-y-5">
-              <div className="rounded-xl bg-white border border-slate-200 p-5 shadow-sm space-y-3">
+              <div className="rounded-xl bg-[#1C222B] border border-[#2D3543] p-5 shadow-none space-y-3">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <h2 className="text-[20px] font-bold text-[#0F294A]">Cumulative Discounted Earnings Over Time</h2>
+                  <h2 className="text-[20px] font-bold text-[#E6E9EF]">Cumulative Discounted Earnings Over Time</h2>
                   <button
                     type="button"
                     onClick={() => downloadCsv('education_simulator_scenarios.csv', simScenarios)}
-                    className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg border border-slate-300 text-[13px] font-medium text-[#0F294A] hover:bg-slate-50"
+                    className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg border border-[#2D3543] bg-[#252C38] text-[13px] font-medium text-[#E6E9EF] hover:bg-[#2F3847] transition-colors"
                   >
                     <Download className="w-3.5 h-3.5" aria-hidden="true" />
                     CSV
@@ -646,27 +646,27 @@ export function ExplorerPage({ initialSub }: { initialSub?: string }) {
                 <div className="h-72 w-full" role="img" aria-label="Line chart of cumulative discounted earnings across four education pathways over the chosen career horizon.">
                   <ResponsiveContainer width="100%" height="100%">
                     <LineChart data={cumulativeSeries} margin={{ top: 10, right: 16, left: 8, bottom: 8 }}>
-                      <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" />
-                      <XAxis dataKey="year" tickFormatter={(v) => `Yr ${v}`} tick={{ fontSize: 12, fill: '#475569' }} />
-                      <YAxis tickFormatter={(v) => `$${Math.round(v / 1000)}k`} tick={{ fontSize: 12, fill: '#475569' }} />
-                      <ReferenceLine y={0} stroke="#0F294A" strokeDasharray="3 3" />
-                      <Tooltip formatter={(v: number) => fmtUsd(v)} labelFormatter={(l) => `Year ${l}`} />
-                      <Legend wrapperStyle={{ fontSize: 13 }} />
-                      <Line type="monotone" dataKey="HS" name="High school" stroke="#64748B" strokeWidth={2} dot={false} isAnimationActive={false} />
-                      <Line type="monotone" dataKey="AA" name="Associate degree" stroke="#0F766E" strokeWidth={2.5} dot={false} isAnimationActive={false} />
-                      <Line type="monotone" dataKey="CC_BA" name="CC → Transfer BA" stroke="#0F294A" strokeWidth={2.5} dot={false} isAnimationActive={false} />
-                      <Line type="monotone" dataKey="BA" name="Bachelor’s (4-yr)" stroke="#B45309" strokeWidth={2} dot={false} isAnimationActive={false} />
+                      <CartesianGrid strokeDasharray="3 3" stroke="#2D3543" />
+                      <XAxis dataKey="year" tickFormatter={(v) => `Yr ${v}`} tick={{ fontSize: 12, fill: '#A3B0C2' }} />
+                      <YAxis tickFormatter={(v) => `$${Math.round(v / 1000)}k`} tick={{ fontSize: 12, fill: '#A3B0C2' }} />
+                      <ReferenceLine y={0} stroke="#7AA2D4" strokeDasharray="3 3" />
+                      <Tooltip formatter={(v: number) => fmtUsd(v)} labelFormatter={(l) => `Year ${l}`} contentStyle={{ backgroundColor: '#1C222B', borderColor: '#2D3543', color: '#E6E9EF', borderRadius: 8, fontSize: 14 }} itemStyle={{ color: '#E6E9EF' }} labelStyle={{ color: '#A3B0C2' }} />
+                      <Legend wrapperStyle={{ fontSize: 13, color: '#C0CAD8' }} />
+                      <Line type="monotone" dataKey="HS" name="High school" stroke="#8B98AB" strokeWidth={2} dot={false} isAnimationActive={false} />
+                      <Line type="monotone" dataKey="AA" name="Associate degree" stroke="#2DA89E" strokeWidth={2.5} dot={false} isAnimationActive={false} />
+                      <Line type="monotone" dataKey="CC_BA" name="CC → Transfer BA" stroke="#7AA2D4" strokeWidth={2.5} dot={false} isAnimationActive={false} />
+                      <Line type="monotone" dataKey="BA" name="Bachelor’s (4-yr)" stroke="#D99B26" strokeWidth={2} dot={false} isAnimationActive={false} />
                     </LineChart>
                   </ResponsiveContainer>
                 </div>
-                <p className="text-[13px] text-[#475569]">
-                  Break-even marks the first year cumulative discounted earnings (minus net tuition) surpass the high school diploma pathway. Baselines use 2024 Massachusetts full-time, full-year weighted median wages.
+                <p className="text-[13px] text-[#A3B0C2]">
+                  Break-even marks the first year cumulative discounted earnings (minus net tuition) surpass the high school diploma pathway. Baselines use 2024 Massachusetts full-time, full-year weighted median wages; real growth and real discount rates use a linear Fisher approximation (nominal minus inflation), and P10–P90 bands come from 200 seeded Monte Carlo draws.
                 </p>
               </div>
 
-              <div className="rounded-xl bg-white border border-slate-200 overflow-x-auto shadow-sm">
+              <div className="rounded-xl bg-[#1C222B] border border-[#2D3543] overflow-x-auto shadow-none">
                 <table className="w-full text-[14px] tabular-nums">
-                  <thead className="bg-slate-50 border-b border-slate-200 text-[#475569]">
+                  <thead className="bg-[#252C38] border-b border-[#2D3543] text-[#A3B0C2]">
                     <tr>
                       <th className="text-left p-3 font-semibold">Pathway</th>
                       <th className="text-right p-3 font-semibold">Total NPV</th>
@@ -675,15 +675,15 @@ export function ExplorerPage({ initialSub }: { initialSub?: string }) {
                       <th className="text-right p-3 font-semibold">Break-even</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-100">
+                  <tbody className="divide-y divide-[#2D3543] text-[#C0CAD8]">
                     {simScenarios.map((s) => (
-                      <tr key={s.id} className="hover:bg-slate-50">
-                        <td className="p-3 font-medium text-[#0F294A]">{s.label}</td>
+                      <tr key={s.id} className="hover:bg-[#252C38] transition-colors">
+                        <td className="p-3 font-medium text-[#E6E9EF]">{s.label}</td>
                         <td className="p-3 text-right">{fmtUsd(s.npv)}</td>
-                        <td className={`p-3 text-right font-semibold ${s.netVsHs >= 0 ? 'text-[#0F766E]' : 'text-[#B45309]'}`}>
+                        <td className={`p-3 text-right font-semibold ${s.netVsHs >= 0 ? 'text-[#4FC3B9]' : 'text-[#E8B856]'}`}>
                           {s.netVsHs >= 0 ? '+' : ''}{fmtUsd(s.netVsHs)}
                         </td>
-                        <td className="p-3 text-right text-[13px] text-[#475569]">{fmtUsd(s.mcP10)} – {fmtUsd(s.mcP90)}</td>
+                        <td className="p-3 text-right text-[13px] text-[#A3B0C2]">{fmtUsd(s.mcP10)} – {fmtUsd(s.mcP90)}</td>
                         <td className="p-3 text-right">{s.breakEven ? `Year ${s.breakEven}` : '—'}</td>
                       </tr>
                     ))}
@@ -697,12 +697,12 @@ export function ExplorerPage({ initialSub }: { initialSub?: string }) {
 
       {sub === 'lab' && (
         <section className="space-y-6">
-          <div className="rounded-xl bg-white border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
+          <div className="rounded-xl bg-[#1C222B] border border-[#2D3543] p-5 sm:p-6 shadow-none space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
-                <h2 className="text-[24px] font-bold text-[#0F294A]">Guided Learning Lab</h2>
-                <p className="text-[14px] text-[#475569]">
-                  Quiz progress saved locally: <strong className="text-[#0F766E] tabular-nums">{correctCount} of {QUIZ_ITEMS.length}</strong> answered correctly.
+                <h2 className="text-[24px] font-bold text-[#E6E9EF]">Guided Learning Lab</h2>
+                <p className="text-[14px] text-[#A3B0C2]">
+                  Quiz progress saved locally: <strong className="text-[#4FC3B9] tabular-nums">{correctCount} of {QUIZ_ITEMS.length}</strong> answered correctly.
                 </p>
               </div>
               <div className="flex flex-wrap gap-2">
@@ -713,8 +713,8 @@ export function ExplorerPage({ initialSub }: { initialSub?: string }) {
                     onClick={() => setLabLevel(lvl)}
                     className={`px-3.5 py-1.5 rounded-lg text-[14px] font-medium ${
                       labLevel === lvl
-                        ? 'bg-[#0F294A] text-white'
-                        : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                        ? 'bg-[#243B55] text-[#E6E9EF]'
+                        : 'bg-[#252C38] text-[#C0CAD8] hover:bg-[#2F3847]'
                     }`}
                   >
                     {LAB_CONTENT[lvl].label}
@@ -724,17 +724,17 @@ export function ExplorerPage({ initialSub }: { initialSub?: string }) {
             </div>
 
             <div className="space-y-3 prose-measure pt-2">
-              <h3 className="text-[20px] font-semibold text-[#0F766E]">{LAB_CONTENT[labLevel].title}</h3>
-              <p className="text-[16px] text-slate-700 leading-relaxed">{LAB_CONTENT[labLevel].intuition}</p>
-              <div className="rounded-lg bg-slate-50 border border-slate-200 p-4 text-[15px] text-slate-800">
-                <strong className="text-[#0F294A]">Worked Example from This Study: </strong>
+              <h3 className="text-[20px] font-semibold text-[#4FC3B9]">{LAB_CONTENT[labLevel].title}</h3>
+              <p className="text-[16px] text-[#C0CAD8] leading-relaxed">{LAB_CONTENT[labLevel].intuition}</p>
+              <div className="rounded-lg bg-[#252C38] border border-[#2D3543] p-4 text-[15px] text-[#E6E9EF]">
+                <strong className="text-[#E6E9EF]">Worked Example from This Study: </strong>
                 {LAB_CONTENT[labLevel].example}
               </div>
             </div>
 
             {labLevel === 'advanced' && (
               <Collapsible title="Python Walkthrough: Official Census SDR & BH-FDR" subtitle="Reference formulas used in the reproducibility pipeline">
-                <pre className="bg-slate-900 text-slate-100 rounded-lg p-4 text-[13px] overflow-x-auto leading-relaxed">
+                <pre className="bg-[#14181F] border border-[#2D3543] text-[#D6DDE8] rounded-lg p-4 text-[13px] overflow-x-auto leading-relaxed">
 {`import numpy as np
 
 # 1. Halvorsen-Palmquist exact percentage effect
@@ -754,17 +754,17 @@ q_bh = np.minimum.accumulate((p_vals[order][::-1] * m / np.arange(m, 0, -1)))[::
           </div>
 
           <div className="space-y-4">
-            <h3 className="text-[20px] font-bold text-[#0F294A]">Check Your Understanding</h3>
+            <h3 className="text-[20px] font-bold text-[#E6E9EF]">Check Your Understanding</h3>
             {QUIZ_ITEMS.map((q, idx) => {
               const chosen = answers[q.id]
               const isCorrect = chosen === q.correct
               return (
-                <div key={q.id} className="rounded-xl bg-white border border-slate-200 p-5 shadow-sm space-y-3">
+                <div key={q.id} className="rounded-xl bg-[#1C222B] border border-[#2D3543] p-5 shadow-none space-y-3">
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <p className="text-[16px] font-semibold text-[#0F294A]">
+                    <p className="text-[16px] font-semibold text-[#E6E9EF]">
                       {idx + 1}. {q.prompt}
                     </p>
-                    <span className="text-[12px] px-2 py-0.5 rounded bg-slate-100 text-[#475569] font-medium">
+                    <span className="text-[12px] px-2 py-0.5 rounded bg-[#252C38] text-[#A3B0C2] font-medium">
                       {q.level}
                     </span>
                   </div>
@@ -777,9 +777,9 @@ q_bh = np.minimum.accumulate((p_vals[order][::-1] * m / np.arange(m, 0, -1)))[::
                         className={`text-left text-[14px] px-3.5 py-2.5 rounded-lg border transition-colors ${
                           chosen === oi
                             ? oi === q.correct
-                              ? 'border-[#0F766E] bg-teal-50 font-semibold text-[#0F294A]'
-                              : 'border-[#B45309] bg-amber-50 font-medium text-[#92400E]'
-                            : 'border-slate-200 hover:bg-slate-50 text-slate-800'
+                              ? 'border-[#2DA89E] bg-[#142624] font-semibold text-[#E6E9EF]'
+                              : 'border-[#D99B26] bg-[#262116] font-medium text-[#E8B856]'
+                            : 'border-[#2D3543] bg-[#14181F] hover:bg-[#252C38] text-[#C0CAD8]'
                         }`}
                       >
                         {opt}
@@ -787,11 +787,11 @@ q_bh = np.minimum.accumulate((p_vals[order][::-1] * m / np.arange(m, 0, -1)))[::
                     ))}
                   </div>
                   {chosen !== undefined && (
-                    <div className={`text-[14px] p-3 rounded-lg flex items-start gap-2 ${isCorrect ? 'bg-teal-50 text-teal-950' : 'bg-amber-50 text-amber-950'}`}>
+                    <div className={`text-[14px] p-3 rounded-lg flex items-start gap-2 ${isCorrect ? 'bg-[#142624] border border-[#1D4441] text-[#D8EDE9]' : 'bg-[#262116] border border-[#5E471A] text-[#F1D89F]'}`}>
                       {isCorrect ? (
-                        <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5 text-[#0F766E]" aria-hidden="true" />
+                        <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5 text-[#4FC3B9]" aria-hidden="true" />
                       ) : (
-                        <XCircle className="w-4 h-4 shrink-0 mt-0.5 text-[#B45309]" aria-hidden="true" />
+                        <XCircle className="w-4 h-4 shrink-0 mt-0.5 text-[#E8B856]" aria-hidden="true" />
                       )}
                       <span>
                         {isCorrect ? q.explanation : q.wrongReasons[chosen]}
@@ -803,25 +803,25 @@ q_bh = np.minimum.accumulate((p_vals[order][::-1] * m / np.arange(m, 0, -1)))[::
             })}
           </div>
 
-          <div className="rounded-xl bg-white border border-slate-200 p-5 shadow-sm space-y-4">
+          <div className="rounded-xl bg-[#1C222B] border border-[#2D3543] p-5 shadow-none space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <h3 className="text-[20px] font-bold text-[#0F294A]">Searchable Glossary</h3>
+              <h3 className="text-[20px] font-bold text-[#E6E9EF]">Searchable Glossary</h3>
               <input
                 value={glossarySearch}
                 onChange={(e) => setGlossarySearch(e.target.value)}
                 placeholder="Search terms..."
                 aria-label="Search glossary terms"
-                className="rounded-lg border border-slate-300 px-3 py-1.5 text-[14px] w-52"
+                className="rounded-lg border border-[#2D3543] bg-[#14181F] text-[#E6E9EF] placeholder:text-[#8B98AB] px-3 py-1.5 text-[14px] w-52"
               />
             </div>
             <div className="grid md:grid-cols-2 gap-3">
               {filteredGlossary.map(([term, info]) => (
-                <div key={term} className="rounded-lg border border-slate-200 bg-slate-50/70 p-3.5 space-y-1">
+                <div key={term} className="rounded-lg border border-[#2D3543] bg-[#252C38] p-3.5 space-y-1">
                   <div className="flex items-center justify-between gap-2">
-                    <strong className="text-[15px] text-[#0F294A]">{term}</strong>
-                    <span className="text-[12px] text-[#475569]">{info.category}</span>
+                    <strong className="text-[15px] text-[#E6E9EF]">{term}</strong>
+                    <span className="text-[12px] text-[#A3B0C2]">{info.category}</span>
                   </div>
-                  <p className="text-[14px] text-slate-700 leading-relaxed">{info.detail}</p>
+                  <p className="text-[14px] text-[#C0CAD8] leading-relaxed">{info.detail}</p>
                 </div>
               ))}
             </div>
