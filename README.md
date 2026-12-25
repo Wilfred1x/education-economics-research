@@ -1,45 +1,54 @@
-# The Economic Value of Completing an Associate Degree (v5.1.0)
+# The Economic Value of Completing an Associate Degree (v5.2.0)
 
 **Author:** Wilfred  
-**Platform Version:** 5.1.0 (December 25, 2026) · **Data & Model Integrity:** v4.0.0 (unchanged) · **Status:** Unpublished Working Paper  
+**Platform Version:** 5.2.0 (December 25, 2026) · **Working Paper / Model Version:** v4.0 (v5.2 Disclosures) · **Status:** Unpublished Working Paper  
 **License:** MIT (`Copyright (c) 2026 Wilfred`)  
 **Live Platform:** https://wilfred1x.github.io/education-economics-research/  
-**Final Manuscript v4.0 (PDF):** https://drive.google.com/file/d/1eGjchLYF5JC_AW270L4RI996EmBBjSH1/view?usp=drivesdk  
-**Research Brief 1 (PDF):** https://drive.google.com/file/d/1_YEwv0_dkPTCvkrn8Nnvb2C3jKPF0WTm/view?usp=drivesdk
+**Working Paper PDF (v4.2, v5.2 disclosures):** https://drive.google.com/file/d/1I3bmBHKlpW4YteNvFhGIuHJFM00oS4Pt/view?usp=drivesdk  
+**Research Brief 1 PDF (v5.2 disclosures):** https://drive.google.com/file/d/1aV80WAGuzXUkZu5jM47PF6diA7qKhAuK/view?usp=drivesdk
 
 Reproducible applied economics research project, working paper, policy brief, and public-facing React/TypeScript/Vite static research platform deployed via GitHub Pages.
 
-## What's New in v5.1.0
+## What's New in v5.2.0
 
-Version 5.1.0 preserves 100% of verified **v4.0** empirical data (`web-react/src/data/platform_data_v4.json` and `platform_data.json` untouched—zero new models or datasets) while finalizing statistical transparency, literature coverage, links, and the default academic dark-mode theme:
+Version 5.2.0 synchronizes all website disclosures, regenerated Google Drive PDFs, test invariants, and repository documentation without altering the underlying verified **v4.0** empirical estimates:
 
-- **Statistical & Multiple-Testing Clarity:** Explicitly labels both Massachusetts `+9.52%` confidence intervals (`[+4.99%, +14.25%]` SDR-80 in Methodology & Model R4 vs. `[+4.27%, +15.03%]` in the harmonized New England table, `se_type` not stored in table JSON, implied `SE ≈ 0.02505`), and distinguishes `p_raw < 0.05` (15 of 27 subgroups) from Benjamini-Hochberg FDR `q_BH < 0.05` (12 of 27 subgroups).
-- **Expanded Verified Literature Review:** Adds six verified citations (Scott-Clayton & Wen 2019; Minaya & Scott-Clayton 2022; Minaya, Scott-Clayton & Thomas 2026; Weiss et al. 2026; Minaya & Scott-Clayton 2016; Scott-Clayton et al. 2024) to `web-react/src/data/literature_v51.json` and `paper/references.bib`, with a comparative methodology note separating cross-sectional ACS PUMS associations from quasi-experimental, administrative panel, and RCT designs.
-- **Distinct Publication Links & Version Clarity:** Separates Working Paper Manuscript v4.0 PDF and Research Brief 1 PDF links, clearly distinguishes Platform **v5.1.0** from Manuscript **v4.0.0** (both *Unpublished*), and notes Google Drive sign-in behavior.
-- **National Atlas & Simulator Clarity:** Explicitly distinguishes **median household income** (descriptive 51-jurisdiction overview) from **individual worker earnings** (MA/NE regressions), and documents nominal-vs-real Fisher rates and 200-draw Monte Carlo settings (`N(0, 0.25 × volatility)`, P10–P90 range).
-- **Academic Dark Mode Default:** Soft charcoal backgrounds (`#14181F` / `#1C222B` / `#252C38`), off-white text (`#E6E9EF` / `#A3B0C2`), subtle borders (`#2D3543`), serif headings, calm teal (`#2DA89E`) and amber (`#D99B26`) accents, dark charts/forest plots/U.S. choropleth map, and `color-scheme: dark`.
-
+- **National Atlas & FRED Source Accuracy:** Clarifies that `MEHOINUS{ST}A672N` is U.S. Census **CPS ASEC** real median household income in **constant 2025 C-CPI-U dollars** via FRED (not nominal 2024 USD and not ACS), distinct from **individual worker earnings** in the MA/NE regressions.
+- **Statistical & Model Disclosures:** Reconciles Massachusetts `+9.52%` (`[+4.99%, +14.25%]` SDR-80, `SE = 0.02157` vs. `[+4.27%, +15.03%]` HC3, implied `SE ≈ 0.02505`), documents that the employment Logit (`OR = 1.993`) is **unweighted MLE** (`smf.logit`, no `weights=`) while the LPM (`+11.11 pp`, SDR SE `0.96 pp`) uses `PWGTP` + 80-rep SDR, specifies the exact `wagp_real2024 >= $1,000` cutoff, and uses **3-state BH-FDR** subgroup labeling (`12` Significant, `3` Nominal only where `p < 0.05` and CI excludes zero but fails BH-FDR, `12` Inconclusive).
+- **Wording & Retrospective Spec:** Replaces `"steadier employment"` / `"employment stability"` with `"higher probability of employment"`, updates `docs/pre_analysis_plan.md` to **Retrospective Analysis Specification** (explicitly not externally preregistered), and updates the Education Simulator to **exact Fisher real discounting**.
+- **Expanded Tests & Restored Scripts:** Restores `scripts/09`–`13` and `scripts/verify_independent.py` on `main`, adds `data/raw/v4/` and `data/processed/v3/`–`v4/` outputs, and expands `tests/test_outputs.py` to **14 automated invariant & privacy checks**.
+- **Academic Dark Mode Default:** Soft charcoal backgrounds (`#14181F` / `#1C222B` / `#252C38`), off-white text (`#E6E9EF` / `#A3B0C2`), subtle borders (`#2D3543`), serif headings, calm teal (`#2DA89E`) and amber (`#D99B26`) accents, and `color-scheme: dark`.
 
 ## Repository Layout
 
-- `web-react/src/App.tsx` — Header, 6-item hash router, mobile menu, footer
-- `web-react/src/constants.ts` — Routes, descriptive `R1`–`R9` metadata, glossary, v5.0 changelog
-- `web-react/src/utils.ts` — Integer/USD/percentage/percentile formatters, CSV/BibTeX download, clipboard helper
-- `web-react/src/components/` — `ui.tsx` (`TermTip`, `Callout`, `Collapsible`, `ForestPlot`) and `UsChoroplethMap.tsx`
-- `web-react/src/pages/` — `OverviewPage.tsx`, `FindingsPage.tsx`, `ExplorerPage.tsx`, `MethodologyPage.tsx`, `PublicationsPage.tsx`, `AboutPage.tsx`
-- `web-react/src/data/` — Verified v4.0 JSON datasets (`platform_data_v4.json`, `platform_data.json`, `literature_v51.json`)
-- `scripts/`, `tests/`, `docs/`, `paper/` — Reproducible Python pipeline, tests, methodology docs, and manuscript sources
+- `web-react/src/` — React/TypeScript/Vite platform (`App.tsx`, `constants.ts`, `utils.ts`, `components/`, `pages/`, `data/`)
+- `scripts/` — Full pipeline scripts (`01`–`13`, `verify_independent.py`, `test_pipeline.py`)
+- `tests/test_outputs.py` — 14 pytest invariant, statistical, missingness, and privacy checks
+- `docs/` — Methodology & Retrospective Analysis Specification (`docs/pre_analysis_plan.md`)
+- `paper/` — Archival & current manuscript sources and bibliography (`references.bib`)
+- `data/raw/v4/` — Committed FRED/BEA state series and College Scorecard debt/tuition JSON snapshot
+- `data/processed/v3/`, `data/processed/v4/` — Committed verified regression, subgroup, robustness, and atlas outputs
 
+## Quickstart & Reproducibility
 
-## Quickstart & Local Reproduction
+**Verify saved outputs, lint, tests, and website build (works out of the box after cloning):**
 
 ```bash
 git clone https://github.com/Wilfred1x/education-economics-research.git
 cd education-economics-research
-make all
-cd web-react && npm install && npm run build
+make all   # runs ruff lint, 14/14 pytest checks on saved outputs, and Vite production build
+```
+
+**Full regeneration from raw Census ACS 1-Year PUMS microdata:**
+
+Multi-MB raw Census PUMS `.csv.gz` files (including 80 replicate weights `PWGTP1`–`PWGTP80` for Massachusetts) are omitted from git due to file size limits. `make all` verifies the **committed saved outputs** rather than re-downloading or re-estimating from raw microdata. To regenerate from scratch:
+
+```bash
+make acquire    # lists exact required PUMS filenames, paths, and Census download URL
+# place the downloaded .csv.gz files into data/raw/pums_v3/ and data/processed/
+make reproduce  # runs scripts 09 -> 12 -> verify_independent -> figures -> pytest
 ```
 
 ## Methodological Disclosure
 
-All regression estimates reflect observational cross-sectional associations adjusted for observed covariates—not causal treatment effects or measures of intergenerational economic mobility.
+All regression estimates reflect observational cross-sectional associations adjusted for observed covariates—not causal treatment effects, employment stability over time, or measures of intergenerational economic mobility.
