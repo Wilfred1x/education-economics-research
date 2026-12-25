@@ -1,17 +1,45 @@
+export function fmtInt(v: number | null | undefined): string {
+  if (v === null || v === undefined || Number.isNaN(v)) return '—'
+  return Math.round(v).toLocaleString('en-US')
+}
+
 export function fmtUsd(v: number | null | undefined): string {
   if (v === null || v === undefined || Number.isNaN(v)) return '—'
-  return `$${Math.round(v).toLocaleString('en-US')}`
+  const sign = v < 0 ? '-' : ''
+  return `${sign}$${Math.round(Math.abs(v)).toLocaleString('en-US')}`
 }
 
-export function fmtNum(v: number | null | undefined, digits = 2): string {
+export function fmtNum(v: number | null | undefined, digits = 0): string {
   if (v === null || v === undefined || Number.isNaN(v)) return '—'
-  return v.toLocaleString('en-US', { minimumFractionDigits: digits, maximumFractionDigits: digits })
+  return v.toLocaleString('en-US', {
+    minimumFractionDigits: digits,
+    maximumFractionDigits: digits,
+  })
 }
 
-export function fmtPct(v: number | null | undefined, digits = 1, plus = false): string {
+export function fmtPct(v: number | null | undefined, digits = 2, plus = false): string {
   if (v === null || v === undefined || Number.isNaN(v)) return '—'
   const sign = plus && v > 0 ? '+' : ''
   return `${sign}${v.toFixed(digits)}%`
+}
+
+export function fmtPp(v: number | null | undefined, digits = 2, plus = false): string {
+  if (v === null || v === undefined || Number.isNaN(v)) return '—'
+  const sign = plus && v > 0 ? '+' : ''
+  return `${sign}${v.toFixed(digits)} percentage points`
+}
+
+export function fmtPercentile(q: number): string {
+  const pct = Math.round(q * 100)
+  if (pct === 50) return '50th percentile (median)'
+  const suffix = pct % 10 === 1 && pct % 100 !== 11
+    ? 'st'
+    : pct % 10 === 2 && pct % 100 !== 12
+      ? 'nd'
+      : pct % 10 === 3 && pct % 100 !== 13
+        ? 'rd'
+        : 'th'
+  return `${pct}${suffix} percentile`
 }
 
 export function fmtP(p: number | null | undefined): string {
@@ -35,7 +63,11 @@ export function downloadCsv(filename: string, rows: Record<string, unknown>[]) {
     headers.join(','),
     ...rows.map((r) => headers.map((h) => escape(r[h])).join(',')),
   ].join('\n')
-  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' })
+  downloadBlob(csv, filename, 'text/csv;charset=utf-8;')
+}
+
+export function downloadBlob(content: string, filename: string, mime: string) {
+  const blob = new Blob([content], { type: mime })
   const url = URL.createObjectURL(blob)
   const a = document.createElement('a')
   a.href = url
@@ -44,4 +76,13 @@ export function downloadCsv(filename: string, rows: Record<string, unknown>[]) {
   a.click()
   document.body.removeChild(a)
   URL.revokeObjectURL(url)
+}
+
+export async function copyToClipboard(text: string): Promise<boolean> {
+  try {
+    await navigator.clipboard.writeText(text)
+    return true
+  } catch {
+    return false
+  }
 }
