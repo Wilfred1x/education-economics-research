@@ -33,7 +33,7 @@ export function OverviewPage({ onNavigate }: { onNavigate: (route: RouteId, sub?
           The Economic Value of Completing an Associate Degree
         </h1>
         <p className="mt-4 text-[17px] text-[#A3B0C2] leading-relaxed prose-measure">
-          How much more do adults with an associate degree earn compared to those who attended college without finishing—or stopped after high school? This study examines Massachusetts, New England, and all 50 states plus D.C. using 2019–2024 U.S. Census data.
+          How strongly is associate degree completion associated with better labor-market outcomes compared with some college but no degree? This observational study analyzes 2019–2024 U.S. Census ACS data for Massachusetts alongside supplementary New England and national comparisons.
         </p>
         <div className="mt-6 flex flex-wrap gap-3">
           <button
@@ -60,28 +60,49 @@ export function OverviewPage({ onNavigate }: { onNavigate: (route: RouteId, sub?
         <h2 id="key-findings-heading" className="text-[24px] sm:text-[26px] font-bold text-[#E6E9EF]">
           Key Findings at a Glance
         </h2>
-        <div className="grid md:grid-cols-2 gap-4">
+        <div className="grid md:grid-cols-3 gap-4">
           <div className="rounded-xl bg-[#1C222B] border border-[#2D3543] p-6 shadow-none">
+            <p className="text-[12px] font-semibold uppercase tracking-wide text-[#4FC3B9] mb-1">
+              Empirical · Earnings
+            </p>
             <p className="text-[14px] font-medium text-[#A3B0C2]">
               Associate degree vs. some college, no degree
             </p>
-            <p className="mt-2 text-[36px] sm:text-[42px] font-bold text-[#4FC3B9] leading-none tabular-nums">
+            <p className="mt-2 text-[34px] sm:text-[38px] font-bold text-[#4FC3B9] leading-none tabular-nums">
               +{v4.meta.reconciled_headline.ma_m3_aa_vs_sc_hp_pct.toFixed(2)}%
             </p>
-            <p className="mt-2 text-[14px] text-[#A3B0C2] tabular-nums">
-              Adjusted earnings difference · 95% CI: +{v4.reconciliation_994_vs_952.m3_with_region_fe.aa_vs_sc_ci95_lo.toFixed(2)}% to +{v4.reconciliation_994_vs_952.m3_with_region_fe.aa_vs_sc_ci95_hi.toFixed(2)}%
+            <p className="mt-2 text-[13px] text-[#A3B0C2] tabular-nums leading-relaxed">
+              Adjusted annual earnings (95% CI: +5.35% to +14.74%). Vs. high school/GED: +17.69%.
             </p>
           </div>
 
           <div className="rounded-xl bg-[#1C222B] border border-[#2D3543] p-6 shadow-none">
+            <p className="text-[12px] font-semibold uppercase tracking-wide text-[#4FC3B9] mb-1">
+              Empirical · Employment
+            </p>
             <p className="text-[14px] font-medium text-[#A3B0C2]">
-              Associate degree vs. high school diploma or GED
+              Associate degree vs. high school or GED
             </p>
-            <p className="mt-2 text-[36px] sm:text-[42px] font-bold text-[#E6E9EF] leading-none tabular-nums">
-              +{v4.meta.reconciled_headline.ma_m3_aa_vs_hs_hp_pct.toFixed(2)}%
+            <p className="mt-2 text-[34px] sm:text-[38px] font-bold text-[#E6E9EF] leading-none tabular-nums">
+              +{v4.employment_model_verified.lpm_aa_vs_hs_pp.toFixed(2)} pp
             </p>
-            <p className="mt-2 text-[14px] text-[#A3B0C2] tabular-nums">
-              Adjusted earnings difference · 95% CI: +12.12% to +23.53%
+            <p className="mt-2 text-[13px] text-[#A3B0C2] tabular-nums leading-relaxed">
+              Higher probability of employment (SDR SE: 0.96 pp, N = 37,349; unweighted Logit OR = 1.993).
+            </p>
+          </div>
+
+          <div className="rounded-xl bg-[#1C222B] border border-[#2D3543] p-6 shadow-none">
+            <p className="text-[12px] font-semibold uppercase tracking-wide text-[#E8B856] mb-1">
+              Simulated · Net Economic Value
+            </p>
+            <p className="text-[14px] font-medium text-[#A3B0C2]">
+              Illustrative NPV vs. high school (Baseline)
+            </p>
+            <p className="mt-2 text-[34px] sm:text-[38px] font-bold text-[#E8B856] leading-none tabular-nums">
+              +$172,916
+            </p>
+            <p className="mt-2 text-[13px] text-[#A3B0C2] tabular-nums leading-relaxed">
+              Simulated 35-year projection, not empirical (+$89,521 conservative to +$245,741 optimistic; no debt double-counting).
             </p>
           </div>
         </div>
@@ -171,7 +192,7 @@ export function OverviewPage({ onNavigate }: { onNavigate: (route: RouteId, sub?
         <div className="space-y-3 prose-measure">
           <h2 className="text-[24px] font-bold text-[#E6E9EF]">Executive Summary</h2>
           <p className="text-[16px] text-[#C0CAD8] leading-relaxed">
-            Many community college students leave school with college credits but no credential. This research asks a practical policy question: how strongly is finishing an associate degree linked to higher earnings and higher probability of employment compared with stopping at “some college, no degree” or a high school diploma? Analyzing 2024 Massachusetts microdata alongside five other New England states and a 51-jurisdiction cost-of-living atlas, the evidence points to a consistent earnings gap favoring degree completion—though the size of that gap varies sharply across occupations, industries, and regions.
+            Many community college students leave school with college credits but no credential. This research evaluates how strongly finishing an associate degree is linked to higher earnings and higher probability of employment compared with stopping at “some college, no degree” or a high school diploma. Across Massachusetts microdata, New England comparisons, and a national cost-of-living atlas, completion aligns with consistent labor-market advantages—though magnitudes vary across occupations, industries, and regions.
           </p>
         </div>
 
@@ -179,26 +200,26 @@ export function OverviewPage({ onNavigate }: { onNavigate: (route: RouteId, sub?
           <div className="space-y-1.5">
             <h3 className="text-[16px] font-semibold text-[#E6E9EF]">1. Clear Earnings Gap</h3>
             <p className="text-[15px] text-[#A3B0C2] leading-relaxed">
-              Associate degree holders earn +9.94% more than similar workers with some college and no degree, and +17.69% more than high school graduates in Massachusetts.
+              Adjusted earnings models indicate a substantial advantage for associate degree holders over both non-completers and high school graduates in Massachusetts.
             </p>
           </div>
           <div className="space-y-1.5">
-            <h3 className="text-[16px] font-semibold text-[#E6E9EF]">2. Higher Employment Likelihood</h3>
+            <h3 className="text-[16px] font-semibold text-[#E6E9EF]">2. Higher Probability of Employment</h3>
             <p className="text-[15px] text-[#A3B0C2] leading-relaxed">
-              Completing an associate degree is associated with an +11.11 percentage point higher probability of employment relative to high school graduates (adjusted model, n = {fmtInt(v4.employment_model_verified.n_obs)}).
+              Completing an associate degree is associated with a meaningfully higher probability of employment relative to high school graduates in adjusted survey models.
             </p>
           </div>
           <div className="space-y-1.5">
             <h3 className="text-[16px] font-semibold text-[#E6E9EF]">3. Field of Work Matters</h3>
             <p className="text-[15px] text-[#A3B0C2] leading-relaxed">
-              Across 27 subgroup tests, the largest earnings differences appear in healthcare (+34.7%) and trades/production (+14.7%), while differences in several white-collar roles are inconclusive.
+              Across 27 subgroup tests, the largest earnings differences appear in healthcare and trades/production, while differences in several white-collar roles are inconclusive.
             </p>
           </div>
         </div>
 
         <div className="border-t border-[#2D3543] pt-5 flex flex-wrap items-center justify-between gap-3 text-[15px]">
           <p className="text-[#A3B0C2] prose-measure">
-            Want to see how the headline <strong>+9.94%</strong> compares to the harmonized New England figure of <strong>+9.52%</strong>? Both use the exact same sample and weights.
+            Want to see how the Massachusetts headline compares to the harmonized New England figure? Both use the exact same sample and weights.
           </p>
           <button
             type="button"
