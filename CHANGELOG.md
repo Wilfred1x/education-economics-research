@@ -1,7 +1,14 @@
 # Changelog
 
 All notable changes to this applied economics research project are documented here.
-
+## [5.2.0] - 2026-12-25
+### Changed & Fixed (Final Checklist Release)
+- **Homepage Structure:** Centered Overview on the single research question and 3 headline findings (earnings, employment probability, simulated net economic value); labeled 27 subgroups as Appendix and secondary models/New England as Supplementary.
+- **NPV Simulator Presets:** Added Conservative/Baseline/Optimistic presets with no debt double-counting.
+- **Earnings Specifications & BLS Context:** Presented annual, hourly, and FTFY earnings side by side with contextual BLS labeling.
+- **Terminology & Data Hygiene:** Replaced sheepskin phrasing with observed credential-completion premium terminology across active docs, scripts, tests, and processed outputs; fixed legacy `wage_outlier_high` flag scoping to `worker_mask` in `scripts/02_clean_and_validate.py`; updated MEHOINUS series labels in `scripts/01_acquire_data.py` to constant 2025 C-CPI-U dollars via FRED.
+- **Archive & Version Sync:** Archived v1.0 `paper/manuscript.md` to `paper/archive/manuscript_v1.0.md` with updated `paper/README.md`, and synchronized version `5.2.0` across `web-react/package.json`, `pyproject.toml`, `CITATION.cff`, `CHANGELOG.md`, and `web-react/src/constants.ts`.
+- 
 ## [5.1.0] - 2026-12-25
 
 ### Fixed & Clarified (Final Corrections Release — No New Models or Datasets)
