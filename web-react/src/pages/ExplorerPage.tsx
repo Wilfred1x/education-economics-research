@@ -667,7 +667,7 @@ export function ExplorerPage({ initialSub }: { initialSub?: string }) {
                   </ResponsiveContainer>
                 </div>
                 <p className="text-[13px] text-[#A3B0C2]">
-                  Break-even marks the first year cumulative discounted earnings (minus net tuition) surpass the high school diploma pathway. Baselines use 2024 Massachusetts full-time, full-year weighted median wages; real growth and real discount rates use a linear Fisher approximation (nominal minus inflation), and P10–P90 bands come from 200 seeded Monte Carlo draws.
+                  Break-even marks the first year cumulative discounted earnings (minus net tuition) surpass the high school diploma pathway. Baselines use 2024 Massachusetts full-time, full-year weighted median wages; real growth and real discount rates use exact Fisher real discounting, and P10–P90 bands come from 200 seeded Monte Carlo draws.
                 </p>
               </div>
 
