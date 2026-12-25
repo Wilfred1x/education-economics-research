@@ -42,6 +42,13 @@ export function AboutPage() {
           </p>
         </div>
 
+        <div className="space-y-2">
+          <h3 className="text-[18px] font-semibold text-[#E6E9EF]">AI Tools Disclosure</h3>
+          <p className="text-[15px]">
+            AI tools were used to assist with code, documentation, and editorial revisions. Wilfred remains responsible for the research question, statistical verification, interpretation, and published findings.
+          </p>
+        </div>
+
         <div className="pt-2 border-t border-[#2D3543] flex flex-wrap items-center gap-4 text-[14px]">
           <a
             href="https://github.com/Wilfred1x"

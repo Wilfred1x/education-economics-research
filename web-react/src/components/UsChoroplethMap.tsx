@@ -105,7 +105,7 @@ export function UsChoroplethMap({
 
   const metricLabel = {
     rpp_income: 'Cost-of-living-adjusted median household income (BEA 2024 RPP)',
-    nom_income: 'Nominal median household income (2024)',
+    nom_income: 'Real median household income in constant 2025 dollars, before regional price adjustment',
     unemp: 'Unemployment rate (2024)',
     ba_plus: 'Adults 25+ with bachelor’s degree or higher (2024)',
   }[metric]

@@ -16,14 +16,14 @@ Version 5.2.0 synchronizes all website disclosures, regenerated Google Drive PDF
 - **National Atlas & FRED Source Accuracy:** Clarifies that `MEHOINUS{ST}A672N` is U.S. Census **CPS ASEC** real median household income in **constant 2025 C-CPI-U dollars** via FRED (not nominal 2024 USD and not ACS), distinct from **individual worker earnings** in the MA/NE regressions.
 - **Statistical & Model Disclosures:** Reconciles Massachusetts `+9.52%` (`[+4.99%, +14.25%]` SDR-80, `SE = 0.02157` vs. `[+4.27%, +15.03%]` HC3, implied `SE ≈ 0.02505`), documents that the employment Logit (`OR = 1.993`) is **unweighted MLE** (`smf.logit`, no `weights=`) while the LPM (`+11.11 pp`, SDR SE `0.96 pp`) uses `PWGTP` + 80-rep SDR, specifies the exact `wagp_real2024 >= $1,000` cutoff, and uses **3-state BH-FDR** subgroup labeling (`12` Significant, `3` Nominal only where `p < 0.05` and CI excludes zero but fails BH-FDR, `12` Inconclusive).
 - **Wording & Retrospective Spec:** Replaces `"steadier employment"` / `"employment stability"` with `"higher probability of employment"`, updates `docs/pre_analysis_plan.md` to **Retrospective Analysis Specification** (explicitly not externally preregistered), and updates the Education Simulator to **exact Fisher real discounting**.
-- **Expanded Tests & Restored Scripts:** Restores `scripts/09`–`13` and `scripts/verify_independent.py` on `main`, adds `data/raw/v4/` and `data/processed/v3/`–`v4/` outputs, and expands `tests/test_outputs.py` to **14 automated invariant & privacy checks**.
+- **Expanded Tests & Restored Scripts:** Restores `scripts/09`–`13` and `scripts/verify_independent.py` on `main`, adds `data/raw/v4/` and `data/processed/v3/`–`v4/` outputs, and expands `tests/test_outputs.py` to **16 automated invariant & privacy checks**.
 - **Academic Dark Mode Default:** Soft charcoal backgrounds (`#14181F` / `#1C222B` / `#252C38`), off-white text (`#E6E9EF` / `#A3B0C2`), subtle borders (`#2D3543`), serif headings, calm teal (`#2DA89E`) and amber (`#D99B26`) accents, and `color-scheme: dark`.
 
 ## Repository Layout
 
 - `web-react/src/` — React/TypeScript/Vite platform (`App.tsx`, `constants.ts`, `utils.ts`, `components/`, `pages/`, `data/`)
 - `scripts/` — Full pipeline scripts (`01`–`13`, `verify_independent.py`, `test_pipeline.py`)
-- `tests/test_outputs.py` — 14 pytest invariant, statistical, missingness, and privacy checks
+- `tests/test_outputs.py` — 16 pytest invariant, statistical, missingness, and privacy checks
 - `docs/` — Methodology & Retrospective Analysis Specification (`docs/pre_analysis_plan.md`)
 - `paper/` — Archival & current manuscript sources and bibliography (`references.bib`)
 - `data/raw/v4/` — Committed FRED/BEA state series and College Scorecard debt/tuition JSON snapshot
@@ -36,16 +36,19 @@ Version 5.2.0 synchronizes all website disclosures, regenerated Google Drive PDF
 ```bash
 git clone https://github.com/Wilfred1x/education-economics-research.git
 cd education-economics-research
-make all   # runs ruff lint, 14/14 pytest checks on saved outputs, and Vite production build
+make all   # runs ruff lint, 16/16 pytest checks on saved outputs, and Vite production build
 ```
 
 **Full regeneration from raw Census ACS 1-Year PUMS microdata:**
 
-Multi-MB raw Census PUMS `.csv.gz` files (including 80 replicate weights `PWGTP1`–`PWGTP80` for Massachusetts) are omitted from git due to file size limits. `make all` verifies the **committed saved outputs** rather than re-downloading or re-estimating from raw microdata. To regenerate from scratch:
+Multi-MB raw Census PUMS `.csv.gz` files (including 80 replicate weights `PWGTP1`–`PWGTP80` for Massachusetts) are omitted from git due to file size limits. `make all` verifies the **committed saved outputs** rather than re-downloading or re-estimating from raw microdata. Download, preparation, pinned Python versions, regeneration commands, and the independent NumPy verification log are in [`docs/reproducibility.md`](docs/reproducibility.md). To regenerate from scratch:
 
 ```bash
 make acquire    # lists exact required PUMS filenames, paths, and Census download URL
-# place the downloaded .csv.gz files into data/raw/pums_v3/ and data/processed/
+# download and prepare the files listed in docs/reproducibility.md
+python3 scripts/02_clean_and_validate.py
+python3 scripts/03_descriptive_stats.py
+python3 scripts/04_econometric_models.py
 make reproduce  # runs scripts 09 -> 12 -> verify_independent -> figures -> pytest
 ```
 

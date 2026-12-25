@@ -2,6 +2,12 @@
 
 All notable changes to this applied economics research project are documented here.
 ## [5.2.0] - 2026-12-25
+### Changed & Fixed (Final Remaining Corrections)
+- **Weeks-worked specification:** Added `ln(WKWN)` to the existing M3 regression with 80-replicate SDR standard errors. Reproduced `N = 28,508`, associate vs. some college `+9.79%` `[+5.59%, +14.17%]`, associate vs. high school `+16.98%` `[+11.94%, +22.24%]`, and `R² = 0.4906`. The earnings association remains positive and similar after controlling for weeks worked.
+- **Legacy trimming:** `scripts/04_econometric_models.py` now computes 0.5th/99.5th percentile thresholds from the final 2024 regression sample. The trimmed model reproduces `N = 28,365` and `+17.63%` associate versus high school.
+- **Interpretation, labeling, and transparency:** Results are described as conditional earnings associations; simulated NPV scenarios are kept separate from empirical findings and are not treated as confidence intervals; National Atlas income labels use real median household income in constant 2025 dollars, before regional price adjustment; the current manuscript and statistical release are identified; author contributions and AI-tool use are disclosed.
+- **Reproducibility:** Documented Census download/preparation, pinned Python versions, regeneration commands, and independent NumPy verification in `docs/reproducibility.md`.
+
 ### Changed & Fixed (Final Checklist Release)
 - **Homepage Structure:** Centered Overview on the single research question and 3 headline findings (earnings, employment probability, simulated net economic value); labeled 27 subgroups as Appendix and secondary models/New England as Supplementary.
 - **NPV Simulator Presets:** Added Conservative/Baseline/Optimistic presets with no debt double-counting.

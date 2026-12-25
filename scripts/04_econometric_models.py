@@ -243,13 +243,20 @@ def main() -> None:
     (PROC_DIR / "diagnostics_payload.json").write_text(json.dumps(diagnostics, indent=2), encoding="utf-8")
 
     # Robustness Checks (comparing Associate & Bachelor's coefficients across specifications)
+    # Trim 0.5th/99.5th percentiles on the final 2024 regression sample, not precomputed flags
+    # from a broader wage-earner universe.
+    trim_p005 = float(df24["wagp_real2024"].quantile(0.005))
+    trim_p995 = float(df24["wagp_real2024"].quantile(0.995))
+    df24_trimmed = df24[
+        (df24["wagp_real2024"] >= trim_p005) & (df24["wagp_real2024"] <= trim_p995)
+    ].copy()
     rob_specs = [
         ("Main M3 (WLS, Prime-Age 25-64)", df24, True, "ln_wage", f3),
         ("Unweighted OLS (Prime-Age 25-64)", df24, False, "ln_wage", f3),
         ("FTFY Only (WKHP>=35, WKWN>=50)", df24[df24["ftfy"] == 1].copy(), True, "ln_wage", f3),
         (
             "Trimmed Outliers (0.5%-99.5%)",
-            df24[(df24["wage_outlier_low"] == 0) & (df24["wage_outlier_high"] == 0)].copy(),
+            df24_trimmed,
             True,
             "ln_wage",
             f3,

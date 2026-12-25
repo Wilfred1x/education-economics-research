@@ -13,6 +13,7 @@ $$\bar{x}_w = \frac{\sum_{i=1}^n w_i x_i}{\sum_{i=1}^n w_i}, \qquad s_w^2 = \fra
 ## 3. Mincer & Categorical Log-Linear Specifications
 
 - **Baseline Mincer (M1):** $\ln(W_i) = \beta_0 + \beta_1 S_i + \beta_2 E_i + \beta_3 E_i^2 + \varepsilon_i$
+- **M3 weeks-worked companion:** the existing M3 specification plus $\ln(\mathrm{WKWN}_i)$. Reported estimates are conditional earnings associations with 80-replicate SDR standard errors.
 - **Peak Experience:** Setting $\frac{\partial \ln(W)}{\partial E} = \beta_2 + 2\beta_3 E = 0 \implies E^* = -\frac{\beta_2}{2\beta_3}$ (yielding $E^* \approx 31.7$ years in M1).
 - **Halvorsen–Palmquist Exact % Effect:** $\%\Delta_k = (\exp(\hat{\gamma}_k) - 1) \times 100\%$ for any binary indicator coefficient $\hat{\gamma}_k$.
 
