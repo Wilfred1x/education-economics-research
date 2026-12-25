@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this software, data pipeline, or manuscript, please cite it as below."
+title: "Completing the Associate Degree: Earnings, Employment, and Regional Mobility in Massachusetts and New England (2019-2024)"
+version: 3.0.0
+date-released: 2026-12-25
+license: MIT
+authors:
+  - given-names: Wilfred
+keywords:
+  - applied economics
+  - educational attainment
+  - associate degree
+  - Massachusetts
+  - New England
+  - ACS PUMS
+  - successive difference replication
+  - labor economics
+  - community college completion
