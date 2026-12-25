@@ -2,6 +2,17 @@
 
 All notable changes to this applied economics research project are documented here.
 
+## [5.1.0] - 2026-12-25
+
+### Fixed & Clarified (Final Corrections Release — No New Models or Datasets)
+- **Statistical Accuracy:** Explicitly labeled the standard error basis for both Massachusetts `+9.52%` confidence intervals (`[+4.99%, +14.25%]` using 80-replicate Census SDR `SE = 0.021569` in Methodology & Model R4 vs. `[+4.27%, +15.03%]` in the harmonized New England comparison table, `se_type` not stored in table JSON, implied `SE ≈ 0.02505`).
+- **Multiple-Testing Clarity:** Distinguished `p_raw < 0.05` (15 of 27 subgroups) from Benjamini-Hochberg FDR `q_BH < 0.05` (12 of 27 subgroups) in Findings, explicitly noting the three subgroups crossing from unadjusted significance to inconclusive (`Hispanic / Latino`, `Construction & Manufacturing`, `Trade, Transport & Utilities`).
+- **National Atlas Scope:** Added an explicit note distinguishing **median household income** (descriptive 51-jurisdiction overview) from **individual worker earnings** (Massachusetts and New England regressions).
+- **Literature Database & BibTeX:** Added six verified citations (Scott-Clayton & Wen 2019; Minaya & Scott-Clayton 2022; Minaya, Scott-Clayton & Thomas 2026; Weiss et al. 2026; Minaya & Scott-Clayton 2016; Scott-Clayton et al. 2024) to `web-react/src/data/literature_v51.json` and `paper/references.bib`, with a comparative methodology note separating cross-sectional ACS PUMS associations from quasi-experimental, administrative panel, and RCT designs.
+- **Publication Links & Version Clarity:** Separated Working Paper Manuscript v4.0 PDF and Research Brief 1 PDF links in `web-react/src/constants.ts`, clearly distinguished Platform **v5.1.0** from Manuscript **v4.0.0** (both *Unpublished*), and noted Google Drive sign-in behavior.
+- **Education Simulator Labeling:** Labeled **Nominal annual wage growth** and **Nominal discount rate**, documented the Fisher real-rate approximation (`real ≈ nominal − inflation`), and stated the 200-draw seeded Monte Carlo setup (`N(0, 0.25 × volatility)`, P10–P90 range).
+- **Academic Dark Mode Default:** Switched the default theme across all 6 pages, charts, forest plots, U.S. choropleth map, tables, tooltips, sliders, and dropdowns to soft charcoal (`#14181F` / `#1C222B` / `#252C38`), off-white text (`#E6E9EF` / `#A3B0C2`), subtle borders (`#2D3543`), serif headings, calm teal (`#2DA89E`) and amber (`#D99B26`) accents, and `color-scheme: dark`.
+
 ## [5.0.0] - 2026-12-25
 ### Changed
 - **Presentation & Usability Redesign (Zero Data/Model Changes):** Rebuilt the public-facing web platform while preserving 100% of verified v4.0 empirical data (`platform_data_v4.json` and `platform_data.json` untouched).
