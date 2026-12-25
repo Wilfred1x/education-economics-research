@@ -1,7 +1,7 @@
-# The Economic Value of Completing an Associate Degree (v5.0.0)
+# The Economic Value of Completing an Associate Degree (v5.1.0)
 
 **Author:** Wilfred  
-**Platform Version:** 5.0.0 (December 25, 2026) · **Data & Model Integrity:** v4.0.0 (unchanged) · **Status:** Unpublished Working Paper  
+**Platform Version:** 5.1.0 (December 25, 2026) · **Data & Model Integrity:** v4.0.0 (unchanged) · **Status:** Unpublished Working Paper  
 **License:** MIT (`Copyright (c) 2026 Wilfred`)  
 **Live Platform:** https://wilfred1x.github.io/education-economics-research/  
 **Final Manuscript v4.0 (PDF):** https://drive.google.com/file/d/1eGjchLYF5JC_AW270L4RI996EmBBjSH1/view?usp=drivesdk  
@@ -9,16 +9,16 @@
 
 Reproducible applied economics research project, working paper, policy brief, and public-facing React/TypeScript/Vite static research platform deployed via GitHub Pages.
 
-## What's New in v5.0.0 (Presentation & Usability Redesign)
+## What's New in v5.1.0
 
-Version 5.0.0 preserves 100% of verified **v4.0** empirical data (`web-react/src/data/platform_data_v4.json` and `platform_data.json` untouched—zero new models or datasets) while rebuilding the presentation layer as a clear, accessible academic publication:
+Version 5.1.0 preserves 100% of verified **v4.0** empirical data (`web-react/src/data/platform_data_v4.json` and `platform_data.json` untouched—zero new models or datasets) while finalizing statistical transparency, literature coverage, links, and the default academic dark-mode theme:
 
-- **Design System & Clean Navigation:** Academic navy (`#0F294A`), research teal (`#0F766E`), `#F8FAFC` background, amber limitation callouts (`#B45309`), `tabular-nums` alignment, and **6 shareable hash-routed tabs** (`#overview`, `#findings`, `#explorer`, `#methodology`, `#publications`, `#about`) with browser Back/Forward support and a responsive mobile hamburger menu.
-- **60-Second Overview (`#overview`):** Leads with the headline adjusted earnings differences (**+9.94%** vs. some college, no degree; **+17.69%** vs. high school diploma/GED), a plain-English callout, a descriptive 2024 weighted median earnings chart (`$53,808` vs. `$60,915`, clearly distinguished from adjusted regression estimates), an integer-formatted research scope strip (`364,507` pooled raw observations · `28,508` main regression sample · `51` jurisdictions), and an amber observational/non-causal disclaimer.
-- **Empirical Findings (`#findings`):** Four focused sub-views—**Earnings & Employment** (`10th–90th percentile` labels, `%` vs. `percentage points`), **Population Groups** (27-subgroup horizontal SVG forest plot with 95% CIs, zero-reference line, sample sizes, shape+text significance markers, age-group takeaway, and expandable `q_BH`/Wald Advanced View), **Model Stability** (forest plot with descriptive names for `R1`–`R9`, side-by-side 2-model comparator, SDR vs. HC3 labels, and explicit *Precomputed model explorer* label), and **New England Comparison** (6-state harmonized results).
-- **Data Explorer (`#explorer`):** True **interactive U.S. choropleth map** (`us-atlas` + `topojson-client` + `d3-geo`) covering all 50 states + D.C. with clickable D.C. button, metric selector, side-by-side state comparison (default MA vs. TX), **Top 12 States** bar chart, and searchable 51-row table; **Compare Education Pathways** simulator with paired sliders + numeric inputs, Reset to Defaults, cumulative earnings line chart with break-even markers, and amber hypothetical disclaimer; and a 3-level **Learning Lab** (Beginner, Intermediate, Advanced) with intuition-first explanations, `localStorage` quiz tracking, searchable glossary, and Advanced Python walkthroughs.
-- **Methodology, Publications & About (`#methodology`, `#publications`, `#about`):** Houses the **`+9.94%` vs. `+9.52%` reconciliation** (moved off the homepage hero), sample/top-coding/CV-5 tables, individual publication cards with abstracts and copy-citation buttons, searchable Literature DB with `.bib` export, public revision history (`v1.0.0` → `v5.0.0`), and sole-author About page for Wilfred (Bunker Hill Community College student, GitHub `Wilfred1x`).
-- **Formatting & Accessibility:** Integers formatted without `.00` (`28,508`), percentiles spelled out (`10th percentile`), disabled chart entry animations (`isAnimationActive={false}`), keyboard focus rings, and non-hover accessible readouts.
+- **Statistical & Multiple-Testing Clarity:** Explicitly labels both Massachusetts `+9.52%` confidence intervals (`[+4.99%, +14.25%]` SDR-80 in Methodology & Model R4 vs. `[+4.27%, +15.03%]` in the harmonized New England table, `se_type` not stored in table JSON, implied `SE ≈ 0.02505`), and distinguishes `p_raw < 0.05` (15 of 27 subgroups) from Benjamini-Hochberg FDR `q_BH < 0.05` (12 of 27 subgroups).
+- **Expanded Verified Literature Review:** Adds six verified citations (Scott-Clayton & Wen 2019; Minaya & Scott-Clayton 2022; Minaya, Scott-Clayton & Thomas 2026; Weiss et al. 2026; Minaya & Scott-Clayton 2016; Scott-Clayton et al. 2024) to `web-react/src/data/literature_v51.json` and `paper/references.bib`, with a comparative methodology note separating cross-sectional ACS PUMS associations from quasi-experimental, administrative panel, and RCT designs.
+- **Distinct Publication Links & Version Clarity:** Separates Working Paper Manuscript v4.0 PDF and Research Brief 1 PDF links, clearly distinguishes Platform **v5.1.0** from Manuscript **v4.0.0** (both *Unpublished*), and notes Google Drive sign-in behavior.
+- **National Atlas & Simulator Clarity:** Explicitly distinguishes **median household income** (descriptive 51-jurisdiction overview) from **individual worker earnings** (MA/NE regressions), and documents nominal-vs-real Fisher rates and 200-draw Monte Carlo settings (`N(0, 0.25 × volatility)`, P10–P90 range).
+- **Academic Dark Mode Default:** Soft charcoal backgrounds (`#14181F` / `#1C222B` / `#252C38`), off-white text (`#E6E9EF` / `#A3B0C2`), subtle borders (`#2D3543`), serif headings, calm teal (`#2DA89E`) and amber (`#D99B26`) accents, dark charts/forest plots/U.S. choropleth map, and `color-scheme: dark`.
+
 
 ## Repository Layout
 
@@ -27,7 +27,7 @@ Version 5.0.0 preserves 100% of verified **v4.0** empirical data (`web-react/src
 - `web-react/src/utils.ts` — Integer/USD/percentage/percentile formatters, CSV/BibTeX download, clipboard helper
 - `web-react/src/components/` — `ui.tsx` (`TermTip`, `Callout`, `Collapsible`, `ForestPlot`) and `UsChoroplethMap.tsx`
 - `web-react/src/pages/` — `OverviewPage.tsx`, `FindingsPage.tsx`, `ExplorerPage.tsx`, `MethodologyPage.tsx`, `PublicationsPage.tsx`, `AboutPage.tsx`
-- `web-react/src/data/` — Verified v4.0 JSON datasets (`platform_data_v4.json`, `platform_data.json`)
+- `web-react/src/data/` — Verified v4.0 JSON datasets (`platform_data_v4.json`, `platform_data.json`, `literature_v51.json`)
 - `scripts/`, `tests/`, `docs/`, `paper/` — Reproducible Python pipeline, tests, methodology docs, and manuscript sources
 
 
