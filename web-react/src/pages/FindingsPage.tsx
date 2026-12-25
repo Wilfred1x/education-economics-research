@@ -20,7 +20,7 @@ export function FindingsPage({ initialSub }: { initialSub?: string }) {
   const [sub, setSub] = useState<FindingsSub>(validInitial)
 
   const [subDim, setSubDim] = useState('All')
-  const [statusFilter, setStatusFilter] = useState<'all' | 'sig' | 'null'>('all')
+  const [statusFilter, setStatusFilter] = useState<'all' | 'fdr_sig' | 'nominal_only' | 'inconclusive'>('all')
 
   const [selectedSpecId, setSelectedSpecId] = useState('R1')
   const [compareSpecId, setCompareSpecId] = useState('R4')
@@ -33,12 +33,25 @@ export function FindingsPage({ initialSub }: { initialSub?: string }) {
     [],
   )
 
+  const classifySubgroup = (r: { q_bh_fdr: number; p_raw: number }) =>
+    r.q_bh_fdr < 0.05 ? 'fdr_sig' : r.p_raw < 0.05 ? 'nominal_only' : 'inconclusive'
+
+  const subgroupCounts = useMemo(() => {
+    const all = v4.ma_sdr_subgroups.subgroups
+    return {
+      total: all.length,
+      fdr_sig: all.filter((r) => classifySubgroup(r) === 'fdr_sig').length,
+      nominal_only: all.filter((r) => classifySubgroup(r) === 'nominal_only').length,
+      inconclusive: all.filter((r) => classifySubgroup(r) === 'inconclusive').length,
+    }
+  }, [])
+
   const filteredSubgroups = useMemo(
     () =>
       v4.ma_sdr_subgroups.subgroups.filter((r) => {
         const dimOk = subDim === 'All' || r.dimension === subDim
-        const sig = r.q_bh_fdr < 0.05
-        const statusOk = statusFilter === 'all' || (statusFilter === 'sig' ? sig : !sig)
+        const st = classifySubgroup(r)
+        const statusOk = statusFilter === 'all' || st === statusFilter
         return dimOk && statusOk
       }),
     [subDim, statusFilter],
@@ -46,17 +59,22 @@ export function FindingsPage({ initialSub }: { initialSub?: string }) {
 
   const subgroupForestRows: ForestRow[] = useMemo(
     () =>
-      filteredSubgroups.map((r) => ({
-        id: `${r.dimension}-${r.subgroup}`,
-        label: r.subgroup,
-        sublabel: r.dimension,
-        n: r.n_aa_sc,
-        estimate: r.hp_pct,
-        ciLow: r.hp_ci95_lo,
-        ciHigh: r.hp_ci95_hi,
-        significant: r.q_bh_fdr < 0.05,
-        extra: `q_BH = ${r.q_bh_fmt}`,
-      })),
+      filteredSubgroups.map((r) => {
+        const st = classifySubgroup(r)
+        return {
+          id: `${r.dimension}-${r.subgroup}`,
+          label: r.subgroup,
+          sublabel: r.dimension,
+          n: r.n_aa_sc,
+          estimate: r.hp_pct,
+          ciLow: r.hp_ci95_lo,
+          ciHigh: r.hp_ci95_hi,
+          significant: st === 'fdr_sig',
+          status: st,
+          badge: st === 'nominal_only' ? 'Nominal only' : undefined,
+          extra: `p = ${r.p_raw_fmt} · q_BH = ${r.q_bh_fmt}`,
+        }
+      }),
     [filteredSubgroups],
   )
 
@@ -166,7 +184,7 @@ export function FindingsPage({ initialSub }: { initialSub?: string }) {
                 {v4.employment_model_verified.logit_or_aa_vs_hs.toFixed(3)}×
               </p>
               <p className="text-[13px] text-[#A3B0C2] mt-1 tabular-nums">
-                Adjusted adult sample: n = {fmtInt(v4.employment_model_verified.n_obs)} (ages 25–64)
+                Unweighted MLE (no survey/replicate weights) · n = {fmtInt(v4.employment_model_verified.n_obs)} (ages 25–64)
               </p>
             </div>
           </div>
@@ -265,9 +283,10 @@ export function FindingsPage({ initialSub }: { initialSub?: string }) {
                   onChange={(e) => setStatusFilter(e.target.value as typeof statusFilter)}
                   className="rounded-lg border border-[#3A4454] bg-[#1C222B] px-3 py-1.5 text-[14px] text-[#E6E9EF]"
                 >
-                  <option value="all">All 27 subgroups</option>
-                  <option value="sig">Statistically distinct only ({v4.ma_sdr_subgroups.significant_count_fdr05})</option>
-                  <option value="null">Inconclusive / overlaps 0 ({v4.ma_sdr_subgroups.total_tests - v4.ma_sdr_subgroups.significant_count_fdr05})</option>
+                  <option value="all">All {subgroupCounts.total} subgroups</option>
+                  <option value="fdr_sig">Significant — BH-FDR q &lt; 0.05 ({subgroupCounts.fdr_sig})</option>
+                  <option value="nominal_only">Nominal only — p &lt; 0.05; fails BH-FDR ({subgroupCounts.nominal_only})</option>
+                  <option value="inconclusive">Inconclusive — 95% CI crosses 0 ({subgroupCounts.inconclusive})</option>
                 </select>
               </label>
             </div>
@@ -285,7 +304,8 @@ export function FindingsPage({ initialSub }: { initialSub?: string }) {
           <ForestPlot
             rows={subgroupForestRows}
             title={`Associate Degree vs. Some College, No Degree (${filteredSubgroups.length} shown)`}
-            caption="Source: 2024 ACS 1-Year PUMS (Massachusetts workers aged 25–64, PWGTP-weighted, 80 official Census SDR replicate weights). Error bars show 95% confidence intervals around the adjusted Halvorsen-Palmquist percentage difference. Filled teal circles indicate statistical significance after Benjamini-Hochberg FDR adjustment (q_BH < 0.05); hollow diamonds indicate inconclusive estimates."
+            showThreeStateLegend
+            caption="Source: 2024 ACS 1-Year PUMS (Massachusetts workers aged 25–64, PWGTP-weighted, 80 official Census SDR replicate weights). Filled teal circles = Significant (BH-FDR q < 0.05, 12 groups). Amber squares = Nominal only (p < 0.05 and 95% CI excludes zero, but fails BH-FDR q ≥ 0.05, 3 groups). Hollow slate diamonds = Inconclusive (95% CI crosses zero, p ≥ 0.05, 12 groups)."
           />
 
           <Collapsible
@@ -313,10 +333,13 @@ export function FindingsPage({ initialSub }: { initialSub?: string }) {
                       <th className="text-right p-2.5">95% SDR CI</th>
                       <th className="text-right p-2.5">p (raw)</th>
                       <th className="text-right p-2.5">q<sub>BH</sub></th>
+                      <th className="text-left p-2.5">Status</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-[#252C38]">
-                    {filteredSubgroups.map((r) => (
+                    {filteredSubgroups.map((r) => {
+                      const st = classifySubgroup(r)
+                      return (
                       <tr key={`${r.dimension}-${r.subgroup}`} className="hover:bg-[#252C38]">
                         <td className="p-2.5 text-[#A3B0C2]">{r.dimension}</td>
                         <td className="p-2.5 font-medium text-[#E6E9EF]">{r.subgroup}</td>
@@ -325,8 +348,18 @@ export function FindingsPage({ initialSub }: { initialSub?: string }) {
                         <td className="p-2.5 text-right">[{r.hp_ci95_lo > 0 ? '+' : ''}{r.hp_ci95_lo.toFixed(2)}%, {r.hp_ci95_hi > 0 ? '+' : ''}{r.hp_ci95_hi.toFixed(2)}%]</td>
                         <td className="p-2.5 text-right font-mono">{r.p_raw_fmt}</td>
                         <td className="p-2.5 text-right font-mono">{r.q_bh_fmt}</td>
+                        <td className="p-2.5 text-left whitespace-nowrap">
+                          {st === 'fdr_sig' ? (
+                            <span className="inline-flex items-center rounded-full bg-teal-500/15 px-2 py-0.5 text-[11px] font-medium text-teal-300 border border-teal-500/30">Significant (FDR)</span>
+                          ) : st === 'nominal_only' ? (
+                            <span className="inline-flex items-center rounded-full bg-amber-500/15 px-2 py-0.5 text-[11px] font-medium text-amber-300 border border-amber-500/30">Nominal only</span>
+                          ) : (
+                            <span className="inline-flex items-center rounded-full bg-slate-500/15 px-2 py-0.5 text-[11px] font-medium text-slate-300 border border-slate-500/30">Inconclusive</span>
+                          )}
+                        </td>
                       </tr>
-                    ))}
+                      )
+                    })}
                   </tbody>
                 </table>
               </div>
@@ -482,7 +515,7 @@ export function FindingsPage({ initialSub }: { initialSub?: string }) {
                 ? 'Harmonized Associate Degree vs. Some College (6 New England States)'
                 : 'Harmonized Associate Degree vs. High School Diploma (6 New England States)'
             }
-            caption="Source: 2024 ACS 1-Year PUMS for CT, ME, MA, NH, RI, and VT (workers aged 25–64, PWGTP-weighted, harmonized specification without MA sub-state region dummies). Massachusetts shows +9.52% here rather than the +9.94% headline M3 estimate (which adds MA 6-region fixed effects). SE note: this harmonized cross-state table displays MA's CI [+4.27%, +15.03%] (se_type not stored in table JSON; implied SE ≈ 0.02505), whereas Methodology & Model R4 report the 80-replicate Census SDR CI [+4.99%, +14.25%] (SE = 0.021569)."
+            caption="Source: 2024 ACS 1-Year PUMS for CT, ME, MA, NH, RI, and VT (workers aged 25–64, PWGTP-weighted, harmonized specification without MA sub-state region dummies). Massachusetts shows +9.52% here rather than the +9.94% headline M3 estimate (which adds MA 6-region fixed effects). All intervals in this 6-state table use HC3 robust standard errors (z = 1.96; scripts/09_replicate_weights_and_ne.py). For MA (+9.52%), HC3 yields [+4.27%, +15.03%] (implied SE ≈ 0.02505), whereas Methodology & Model R4 report the official 80-replicate Census SDR CI [+4.99%, +14.25%] (SE = 0.02157, z = 1.96)."
           />
 
           <div className="rounded-xl bg-[#1C222B] border border-[#2D3543] overflow-x-auto shadow-none">
