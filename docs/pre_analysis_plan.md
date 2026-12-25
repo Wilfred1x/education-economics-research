@@ -27,7 +27,7 @@ Among prime-age (25–64) workers in Massachusetts and neighboring New England s
 ## 4. Control-Variable Justification (Model M3)
 | Variable | Role | Economic / Econometric Rationale |
 |---|---|---|
-| `C(edu_cat)` | Focal predictors | Captures nonlinear credential ("sheepskin") steps across 6 attainment tiers (ref: High School / GED). |
+| `C(edu_cat)` | Focal predictors | Captures nonlinear credential (credential completion) steps across 6 attainment tiers (ref: High School / GED). |
 | `pot_exp`, `pot_exp_sq` | Human capital | Standard Mincer quadratic experience profile (`AGEP - edu_years - 6`, clipped at 0). |
 | `female` | Demographic | Adjusts for persistent gender differences in occupational sorting, hours, and pay. |
 | `married` | Household | Accounts for household specialization and selection correlated with wages. |
