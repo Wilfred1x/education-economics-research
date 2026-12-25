@@ -140,7 +140,7 @@ export const TERM_GLOSSARY: Record<string, { short: string; detail: string; cate
   },
   RPP: {
     short: 'Regional Price Parity (BEA 2024, U.S. = 100)',
-    detail: 'Adjusts nominal state household income for cost-of-living differences. A state with RPP = 105.7 (like Massachusetts) has prices roughly 5.7% above the U.S. average.',
+    detail: 'Adjusts real median household income in constant 2025 dollars, before regional price adjustment, for cost-of-living differences. A state with RPP = 105.7 (like Massachusetts) has prices roughly 5.7% above the U.S. average.',
     category: 'Beginner',
   },
   'Opportunity cost': {

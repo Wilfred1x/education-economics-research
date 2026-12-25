@@ -1,0 +1,12 @@
+# Raw Census ACS PUMS microdata (multi-MB; download locally, do not commit)
+data/raw/pums_ma/
+data/raw/pums_v3/
+data/processed/ma_pums_clean_all_years.csv.gz
+
+# Local environments and build artifacts
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+web-react/node_modules/
+web-react/dist/

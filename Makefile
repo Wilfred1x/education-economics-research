@@ -2,7 +2,7 @@
 
 PYTHON ?= python3
 
-# Default target: validates committed saved outputs (lint + 14/14 pytest + Vite build).
+# Default target: validates committed saved outputs (lint + 16/16 pytest + Vite build).
 # Does NOT regenerate models from raw Census PUMS microdata (omitted from git due to size).
 all: ci
 
@@ -22,6 +22,9 @@ acquire:
 	@echo "Note: FRED/BEA state series (fred_51_states_econ_2024.csv, fred_bea_rpp_51_states.csv)"
 	@echo "and College Scorecard snapshot (ma_college_scorecard_debt_v4.json) are committed in data/raw/v4/."
 	@echo "Source for PUMS CSVs: https://www2.census.gov/programs-surveys/acs/data/pums/2024/1-Year/"
+	@echo "Download and preparation steps: docs/reproducibility.md"
+	@echo "MA waves also required for scripts 02-04:"
+	@echo "  data/raw/pums_ma/psam_p25_{2019,2021,2022,2023,2024}_selected.csv.gz"
 
 # Full end-to-end regeneration from raw local microdata (requires files listed in 'make acquire').
 reproduce: v3 v4 verify figures test

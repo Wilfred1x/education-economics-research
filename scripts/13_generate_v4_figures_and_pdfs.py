@@ -3,7 +3,7 @@
 Generates 4 publication-grade 300-DPI v4.0 figures + compiles:
   1. output/ma_education_earnings_manuscript_v4.pdf (Working Paper v4.0)
   2. output/MA_Research_Brief_1_AA_vs_Some_College.pdf (Concise 2-page Policy Brief)
-Author: Wilfred ONLY. Zero last name. Zero AI mentions.
+Author: Wilfred ONLY. Zero last name.
 """
 
 from __future__ import annotations
@@ -23,7 +23,7 @@ import weasyprint
 REPO_ROOT = Path(__file__).resolve().parents[1]
 V4_JSON = REPO_ROOT / "data" / "processed" / "v4" / "platform_data_v4.json"
 FIG_DIR = REPO_ROOT / "paper" / "figures"
-OUT_DIR = Path("/working_dir/c_ae312272cc6da36b/artifacts/file_generation/ttl=63d/output")
+OUT_DIR = REPO_ROOT / "paper" / "output"
 FIG_DIR.mkdir(parents=True, exist_ok=True)
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 
@@ -95,11 +95,11 @@ def main() -> None:
     for i, r in enumerate(top_sel):
         y = yp[i]
         c_rpp = TEAL if r["abbr"] == "MA" else NAVY
-        ax.barh(y + 0.17, r["median_hh_income_nom_2024"] / 1000, height=0.32, color="#94a3b8", label="Nominal HH Income ($k)" if i == 0 else None)
+        ax.barh(y + 0.17, r["median_hh_income_nom_2024"] / 1000, height=0.32, color="#94a3b8", label="Real median HH income, constant 2025 $, before RPP ($k)" if i == 0 else None)
         ax.barh(y - 0.17, r["median_hh_income_rpp_2024"] / 1000, height=0.32, color=c_rpp, label="BEA RPP-Adjusted ($k)" if i == 0 else None)
     ax.set_yticks(yp)
     ax.set_yticklabels([f"{r['abbr']} (RPP {r['rpp_2024']:.1f}, #{r['hh_rank_rpp']})" for r in top_sel], fontsize=7.6)
-    ax.set_xlabel("2024 Median Household Income ($ Thousands, Nominal vs. BEA RPP-Adjusted)")
+    ax.set_xlabel("Real median household income in constant 2025 dollars, before regional price adjustment, vs. BEA RPP-adjusted ($ thousands)")
     ax.set_title("50 States + D.C.: Top 12 & Selected Comparison States (FRED + BEA 2024 RPP)")
     ax.legend(loc="lower right", frameon=True, fontsize=8.2)
     ax.grid(axis="x", color="#e2e8f0", linewidth=0.6)
@@ -148,6 +148,7 @@ def main() -> None:
         for r in sorted(d["national_atlas"], key=lambda x: x["hh_rank_rpp"])[:10]
     )
 
+    wk = d["weeks_worked_model"]
     html = f"""<!DOCTYPE html><html lang='en'><head><meta charset='UTF-8'>
 <title>Completing the Associate Degree — Working Paper v4.0</title>
 <style>
@@ -176,9 +177,9 @@ figcaption {{ font-family: 'DejaVu Sans', sans-serif; font-size: 7.6pt; color: #
     <strong>Author:</strong> Wilfred &nbsp;|&nbsp; <strong>Date:</strong> December 25, 2026 &nbsp;|&nbsp; <strong>License:</strong> MIT<br>
     <strong>Status:</strong> Unpublished Working Paper &bull; Observational Cross-Sectional Analysis (Non-Causal)<br>
     <strong>Data Coverage:</strong> 2024 MA ACS 1-Year PUMS (80 official SDR replicate weights, <em>N</em> = 28,508 prime-age workers / 37,349 selection universe); 2019&ndash;2024 pooled repeated cross-section (<em>N</em> = 364,507); New England 6-state 2024 PUMS; 50 States + D.C. FRED &amp; BEA 2024 RPP Atlas (51/51 complete); U.S. Dept. of Education College Scorecard (140 MA institutions incl. debt &amp; tuition).<br>
-    <strong>Independent Verification:</strong> Pure-NumPy QR check (<code>scripts/verify_independent.py</code>) matches M3 AA vs. HS, reconciled M3 AA vs. SC, and Employment LPM SDR SE within &lt; 10<sup>&minus;6</sup>.
+    <strong>Independent Verification:</strong> Pure-NumPy QR check (<code>scripts/verify_independent.py</code>) matches M3 AA vs. HS, reconciled M3 AA vs. SC, M3 + ln(WKWN), and Employment LPM SDR SE within &lt; 10<sup>&minus;6</sup>.
   </div>
-  <p><strong>Abstract:</strong> Version 4.0 reconciles Massachusetts&rsquo;s sub-baccalaureate completion premium (+9.94% with MA 6-region fixed effects vs. +9.52% in the cross-state harmonized New England specification), extends official 80-replicate Census Successive Difference Replication (SDR) standard errors across 27 regional, demographic, occupation, and industry subgroups with Benjamini-Hochberg FDR control (12/27 significant (BH-FDR q &lt; 0.05), 3/27 nominal only (p &lt; 0.05; fails BH-FDR), 12/27 inconclusive), adds a 9-specification robustness matrix, verifies employment probability (+11.11 pp LPM, SDR SE = 0.96 pp, Logit OR = 1.993 on <em>N</em> = 37,349), and situates Massachusetts inside a 51-jurisdiction (50 states + D.C.) BEA Regional Price Parity (RPP) purchasing-power atlas. Massachusetts ranks #1 nationally both nominally ($115,000 median household income) and after BEA 2024 RPP adjustment ($108,762; RPP = 105.735). Among MA public community colleges (<em>n</em> = 16), median 10-year earnings ($49,012) pair with low median completer debt ($9,000) and in-state tuition ($6,105). Healthcare &amp; Support shows the largest associate-versus-some-college earnings difference (+34.72%, <em>q</em><sub>BH</sub> = 3.41&times;10<sup>&minus;5</sup>), whereas Sales &amp; Office Admin (&minus;1.96%) and Management/STEM (+2.99%) are statistically null.</p>
+  <p><strong>Abstract:</strong> Version 4.0 reconciles Massachusetts&rsquo;s sub-baccalaureate completion association (+9.94% with MA 6-region fixed effects vs. +9.52% in the cross-state harmonized New England specification), extends official 80-replicate Census Successive Difference Replication (SDR) standard errors across 27 regional, demographic, occupation, and industry subgroups with Benjamini-Hochberg FDR control (12/27 significant (BH-FDR q &lt; 0.05), 3/27 nominal only (p &lt; 0.05; fails BH-FDR), 12/27 inconclusive), adds a 9-specification robustness matrix, reports an M3 specification that adds ln(WKWN) (+{wk['aa_vs_sc_hp_pct']:.2f}% associate vs. some college, 95% SDR CI [+{wk['aa_vs_sc_ci95_lo']:.2f}%, +{wk['aa_vs_sc_ci95_hi']:.2f}%]; +{wk['aa_vs_hs_hp_pct']:.2f}% associate vs. high school, 95% SDR CI [+{wk['aa_vs_hs_ci95_lo']:.2f}%, +{wk['aa_vs_hs_ci95_hi']:.2f}%]; <em>N</em> = {wk['n_obs']:,}; <em>R</em><sup>2</sup> = {wk['r2']:.4f}), verifies employment probability (+11.11 pp LPM, SDR SE = 0.96 pp, Logit OR = 1.993 on <em>N</em> = 37,349), and situates Massachusetts inside a 51-jurisdiction (50 states + D.C.) BEA Regional Price Parity (RPP) purchasing-power atlas. Using real median household income in constant 2025 dollars, before regional price adjustment, Massachusetts ranks #1 nationally ($115,000) and remains #1 after BEA 2024 RPP adjustment ($108,762; RPP = 105.735). Among MA public community colleges (<em>n</em> = 16), median 10-year earnings ($49,012) pair with low median completer debt ($9,000) and in-state tuition ($6,105). Healthcare &amp; Support shows the largest associate-versus-some-college earnings difference (+34.72%, <em>q</em><sub>BH</sub> = 3.41&times;10<sup>&minus;5</sup>), whereas Sales &amp; Office Admin (&minus;1.96%) and Management/STEM (+2.99%) are statistically null. All reported earnings gaps are conditional associations, not causal returns.</p>
 </div>
 
 <h2>1. Reconciliation of +9.94% vs. +9.52% (MA Associate vs. Some College)</h2>
@@ -193,15 +194,16 @@ figcaption {{ font-family: 'DejaVu Sans', sans-serif; font-size: 7.6pt; color: #
 <p>Across 27 subgroup tests using official 80-replicate Census SDR standard errors, <strong>{d['ma_sdr_subgroups']['significant_count_fdr05']}/{d['ma_sdr_subgroups']['total_tests']}</strong> remain significant under BH-FDR (<em>q</em> &lt; 0.05) while <strong>{d['ma_sdr_subgroups']['total_tests']-d['ma_sdr_subgroups']['significant_count_fdr05']}/{d['ma_sdr_subgroups']['total_tests']}</strong> are inconclusive/null. Formal Wald difference tests find no statistically significant gap between younger vs. older workers (25&ndash;39 vs. 40&ndash;64: <em>z</em> = 1.016, <em>p</em> = 0.3098) or men vs. women (<em>z</em> = 0.344, <em>p</em> = 0.7310).</p>
 <figure><img src="{b64('v4_fig1_sdr_subgroups_forest.png')}"><figcaption><strong>Figure 1.</strong> Official 80-replicate SDR forest plot for all 27 Massachusetts subgroups (Associate vs. Some College, No Degree, 2024).</figcaption></figure>
 
-<h2>3. Robustness Matrix &amp; Weighted Percentile Gaps</h2>
-<table><tr><th>Specification</th><th class='num'><em>N</em></th><th>SE Type</th><th class='num'>AA vs. HS [95% CI]</th><th class='num'>AA vs. Some Coll. [95% CI]</th><th class='num'><em>R</em><sup>2</sup></th></tr>{rm_rows}</table>
+<h2>3. Robustness Matrix, Weeks-Worked Control &amp; Weighted Percentile Gaps</h2>
+<table><tr><th>Specification</th><th class='num'><em>N</em></th><th>SE Type</th><th class='num'>AA vs. HS [95% CI]</th><th class='num'>AA vs. Some Coll. [95% CI]</th><th class='num'><em>R</em><sup>2</sup></th></tr>{rm_rows}<tr class='hi'><td><strong>M3+WKWN</strong> {wk['label']}</td><td class='num'>{wk['n_obs']:,}</td><td>{wk['se_type']}</td><td class='num'>{wk['aa_vs_hs_hp_pct']:+.2f}% [{wk['aa_vs_hs_ci95_lo']:+.2f}, {wk['aa_vs_hs_ci95_hi']:+.2f}]</td><td class='num'>{wk['aa_vs_sc_hp_pct']:+.2f}% [{wk['aa_vs_sc_ci95_lo']:+.2f}, {wk['aa_vs_sc_ci95_hi']:+.2f}]</td><td class='num'>{wk['r2']:.4f}</td></tr></table>
+<p>The annual M3, hourly, full-time/full-year, and M3 + ln(WKWN) specifications are reported side by side as conditional earnings associations. Differences across these specifications are not used to assign a share of the earnings gap to work intensity. After adding ln(WKWN) to M3, the associate-degree association remains positive and similar to the baseline annual model. Standard errors for the weeks-worked specification use all 80 Census replicate weights (<code>PWGTP1</code>&ndash;<code>PWGTP80</code>).</p>
 <figure><img src="{b64('v4_fig2_robustness_matrix.png')}"><figcaption><strong>Figure 2.</strong> Stability of Associate degree earnings differences across 9 specifications (R1&ndash;R9, MA 2024).</figcaption></figure>
 <figure><img src="{b64('v4_fig4_weighted_percentiles.png')}"><figcaption><strong>Figure 3.</strong> Survey-weighted percentile wage gaps (<em>q</em> = 0.10 to 0.90) with 95% SDR confidence intervals.</figcaption></figure>
 
 <h2>4. National 50-State + D.C. Atlas (BEA 2024 RPP Purchasing Power)</h2>
 <p>Because the U.S. Census API requires an API key, state-level indicators were retrieved directly from keyless official FRED public CSV endpoints (51/51 complete, 0 errors): <code>MEHOINUS{{ST}}A672N</code> (U.S. Census CPS ASEC real median household income in constant 2025 C-CPI-U dollars via FRED, not nominal 2024 USD), <code>{{ST}}UR</code>, <code>LBSSA{{FIPS}}</code>, <code>GCT1502{{ST}}</code>, and BEA Regional Price Parities <code>{{ST}}RPPALL</code>. Full 2005&ndash;2024 50-state PUMS microdata (tens of GB) exceeds sandbox limits and is documented transparently.</p>
-<table><tr><th>RPP Rank</th><th>State</th><th class='num'>Nominal HH Inc. (Rank)</th><th class='num'>2024 RPP</th><th class='num'>RPP-Adj. HH Inc.</th><th class='num'>BA+ %</th><th class='num'>Unemp. %</th></tr>{top5_rpp}</table>
-<figure><img src="{b64('v4_fig3_national_rpp_atlas.png')}"><figcaption><strong>Figure 4.</strong> Top 12 states by BEA RPP-adjusted 2024 median household income plus selected comparison states.</figcaption></figure>
+<table><tr><th>RPP Rank</th><th>State</th><th class='num'>Real median household income in constant 2025 dollars, before regional price adjustment (Rank)</th><th class='num'>2024 RPP</th><th class='num'>RPP-Adj. HH Inc.</th><th class='num'>BA+ %</th><th class='num'>Unemp. %</th></tr>{top5_rpp}</table>
+<figure><img src="{b64('v4_fig3_national_rpp_atlas.png')}"><figcaption><strong>Figure 4.</strong> Top 12 states by BEA RPP-adjusted 2024 real median household income in constant 2025 dollars, before regional price adjustment, plus selected comparison states.</figcaption></figure>
 
 <h2>5. College Scorecard MA Debt, Tuition &amp; Employment Verification</h2>
 <p>In the employment selection check across all <strong>{em['n_obs']:,}</strong> MA adults aged 25&ndash;64, Associate completion is associated with <strong>+{em['lpm_aa_vs_hs_pp']:.2f} pp</strong> higher employment probability vs. HS/GED (SDR SE = {em['lpm_aa_vs_hs_sdr_se_pp']:.2f} pp; unweighted Logit MLE OR = <strong>{em['logit_or_aa_vs_hs']:.3f}</strong>), compared to +{em['lpm_sc_vs_hs_pp']:.2f} pp for Some College (SDR SE = {em['lpm_sc_vs_hs_sdr_se_pp']:.2f} pp).</p>
@@ -209,7 +211,8 @@ figcaption {{ font-family: 'DejaVu Sans', sans-serif; font-size: 7.6pt; color: #
 
 <h2>6. Author Contributions &amp; Disclaimers</h2>
 <p><strong>Author Contributions:</strong> Wilfred conceived the research design, acquired and audited all public datasets, implemented the Python and pure-NumPy econometric pipelines, generated all figures and JSON payloads, and wrote and reviewed this working paper.</p>
-<p><strong>Disclaimers:</strong> All estimates reflect observational cross-sectional associations, not causal treatment effects or measures of intergenerational economic mobility.</p>
+<p><strong>AI Tools Disclosure:</strong> AI tools were used to assist with code, documentation, and editorial revisions. Wilfred remains responsible for the research question, statistical verification, interpretation, and published findings.</p>
+<p><strong>Disclaimers:</strong> All estimates reflect observational cross-sectional conditional earnings associations, not causal treatment effects or measures of intergenerational economic mobility. Simulated NPV figures, where discussed on the accompanying platform, are scenario illustrations with distinct time horizons and assumptions; they are not empirical findings and are not statistical confidence intervals.</p>
 </body></html>"""
 
     hp = REPO_ROOT / "paper" / "manuscript_v4.html"
@@ -244,7 +247,7 @@ ul { margin: 4px 0 8px 18px; }
   <div class='k'><div class='v'>+34.72%</div><div class='l'>Healthcare &amp; Support<br>AA vs. Some College</div></div>
 </div>
 <h2>Why Completion Matters Beyond Attendance</h2>
-<p>In 2024 Massachusetts ACS microdata (<em>N</em> = 28,508 prime-age employed workers, <code>wagp_real2024 &ge; $1,000</code>), workers who completed an associate degree earn <strong>+9.94% more</strong> than observationally similar peers with some college but no degree (95% SDR CI [+5.35%, +14.74%], <em>p</em> = 3.98&times;10<sup>&minus;5</sup>; or <strong>+9.52%</strong> without sub-state region controls) and <strong>+17.69% more</strong> than high school/GED graduates. Including all 37,349 adults aged 25&ndash;64, associate completion is also associated with a <strong>+11.11 percentage-point</strong> higher employment probability relative to HS/GED—more than double the +4.82 pp gap for incomplete college.</p>
+<p>In 2024 Massachusetts ACS microdata (<em>N</em> = 28,508 prime-age employed workers, <code>wagp_real2024 &ge; $1,000</code>), workers who completed an associate degree have a <strong>+9.94%</strong> conditional earnings association relative to observationally similar peers with some college but no degree (95% SDR CI [+5.35%, +14.74%], <em>p</em> = 3.98&times;10<sup>&minus;5</sup>; or <strong>+9.52%</strong> without sub-state region controls) and <strong>+17.69%</strong> relative to high school/GED graduates. Adding ln(WKWN) to M3 leaves the association positive and similar: <strong>+9.79%</strong> versus some college (95% SDR CI [+5.59%, +14.17%]) and <strong>+16.98%</strong> versus high school (95% SDR CI [+11.94%, +22.24%]; <em>R</em><sup>2</sup> = 0.4906). Including all 37,349 adults aged 25&ndash;64, associate completion is also associated with a <strong>+11.11 percentage-point</strong> higher employment probability relative to HS/GED—more than double the +4.82 pp gap for incomplete college. These are conditional associations, not causal returns.</p>
 <h2>Where the Completion Step Is Largest — and Where It Is Null</h2>
 <ul>
   <li><strong>Strong positive differences (BH-FDR <em>q</em> &lt; 0.05):</strong> Healthcare &amp; Support (+34.72%), Education &amp; Health Services industry (+20.91%), Finance/Info/Prof. Services (+18.15%), Norfolk &amp; Plymouth / South Shore (+18.10%), Essex / North Shore (+16.11%), Trades/Production/Transport (+14.74%), and Central &amp; Western MA (+12.54%).</li>

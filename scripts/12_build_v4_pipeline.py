@@ -48,6 +48,7 @@ REG_CATS = [
     "Central & Western MA",
 ]
 REP_COLS = [f"PWGTP{i}" for i in range(1, 81)]
+assert len(REP_COLS) == 80 and REP_COLS[0] == "PWGTP1" and REP_COLS[-1] == "PWGTP80"
 
 STATE_ABBR_BY_FIPS = {
     "01":"AL","02":"AK","04":"AZ","05":"AR","06":"CA","08":"CO","09":"CT","10":"DE",
@@ -228,6 +229,7 @@ def main() -> None:
     df24["ftfy"] = ((df24["WKHP"] >= 35) & (df24["WKWN"] >= 50)).astype(int)
     df24["ln_wage"] = np.log(df24["wagp_real2024"])
     df24["ln_wkhp"] = np.log(df24["WKHP"].clip(lower=1))
+    df24["ln_wkwn"] = np.log(df24["WKWN"].clip(lower=1))
     df24["hourly_real2024"] = df24["wagp_real2024"] / (df24["WKHP"] * df24["WKWN"])
     df24["ln_hourly"] = np.log(df24["hourly_real2024"].clip(lower=1e-3))
     df24["age_group"] = np.where(df24["AGEP"] <= 39, "25-39", "40-64")
@@ -301,6 +303,49 @@ def main() -> None:
     print(f"  WITH region FE (M3):          +{hp_pct(d_with):.2f}% (beta={d_with:.5f}, SDR SE={se_d_with:.5f})")
     print(f"  WITHOUT region FE (NE harm.): +{hp_pct(d_no):.2f}% (beta={d_no:.5f}, SDR SE={se_d_no:.5f})")
     print(f"  Delta = {reconciliation['delta_pp']:+.2f} pp")
+
+    # ------------------------------------------------------------------
+    # 1b. M3 + ln(WKWN) WEEKS-WORKED CONTROL WITH 80-REPLICATE SDR
+    # ------------------------------------------------------------------
+    print("\n=== 1b. M3 + ln(WKWN) WEEKS-WORKED SPECIFICATION (SDR-80) ===")
+    f_weeks = f_with_reg + " + ln_wkwn"
+    m_weeks = smf.wls(f_weeks, data=df24, weights=df24["w_norm"]).fit(cov_type="HC3")
+    b_wk, se_wk, reps_wk = wls_sdr(m_weeks.model.exog, m_weeks.model.endog, w0, W_all)
+    nw_wk = list(m_weeks.params.index)
+    ia_wk = nw_wk.index("C(edu_cat)[T.Associate Degree]")
+    is_wk = nw_wk.index("C(edu_cat)[T.Some College, No Degree]")
+    d_wk = float(b_wk[ia_wk] - b_wk[is_wk])
+    se_d_wk = sdr_se(d_wk, reps_wk[:, ia_wk] - reps_wk[:, is_wk])
+    weeks_worked_model = {
+        "label": "M3 + ln(WKWN) weeks-worked control (WLS + 80-Rep SDR)",
+        "formula": f_weeks,
+        "n_obs": int(len(df24)),
+        "r2": round(float(m_weeks.rsquared), 4),
+        "aa_vs_hs_beta": round(float(b_wk[ia_wk]), 6),
+        "aa_vs_hs_sdr_se": round(float(se_wk[ia_wk]), 6),
+        "aa_vs_hs_hp_pct": hp_pct(b_wk[ia_wk]),
+        "aa_vs_hs_ci95_lo": hp_pct(b_wk[ia_wk] - 1.96 * se_wk[ia_wk]),
+        "aa_vs_hs_ci95_hi": hp_pct(b_wk[ia_wk] + 1.96 * se_wk[ia_wk]),
+        "aa_vs_sc_beta": round(d_wk, 6),
+        "aa_vs_sc_sdr_se": round(se_d_wk, 6),
+        "aa_vs_sc_hp_pct": hp_pct(d_wk),
+        "aa_vs_sc_ci95_lo": hp_pct(d_wk - 1.96 * se_d_wk),
+        "aa_vs_sc_ci95_hi": hp_pct(d_wk + 1.96 * se_d_wk),
+        "ln_wkwn_beta": round(float(m_weeks.params["ln_wkwn"]), 6),
+        "se_type": "SDR-80",
+        "interpretation": (
+            "Adding ln(WKWN) to the existing M3 specification leaves the associate-degree "
+            "earnings association positive and similar to the annual, hourly, and baseline M3 models."
+        ),
+    }
+    pd.DataFrame([weeks_worked_model]).to_csv(OUT_V4 / "ma_2024_m3_weeks_worked_sdr.csv", index=False)
+    print(
+        f"  N={weeks_worked_model['n_obs']:,} R2={weeks_worked_model['r2']:.4f} "
+        f"AA/HS=+{weeks_worked_model['aa_vs_hs_hp_pct']:.2f}% "
+        f"[{weeks_worked_model['aa_vs_hs_ci95_lo']:+.2f}, {weeks_worked_model['aa_vs_hs_ci95_hi']:+.2f}] "
+        f"AA/SC=+{weeks_worked_model['aa_vs_sc_hp_pct']:.2f}% "
+        f"[{weeks_worked_model['aa_vs_sc_ci95_lo']:+.2f}, {weeks_worked_model['aa_vs_sc_ci95_hi']:+.2f}]"
+    )
 
     # ------------------------------------------------------------------
     # 2. OFFICIAL 80-REPLICATE SDR FOR ALL MA SUBGROUPS (REGIONS, AGE, SEX, RACE, OCC, IND)
@@ -580,6 +625,7 @@ def main() -> None:
             },
         },
         "reconciliation_994_vs_952": reconciliation,
+        "weeks_worked_model": weeks_worked_model,
         "ma_sdr_subgroups": {
             "subgroups": sdr_sub_rows,
             "wald_difference_tests": wald_tests,

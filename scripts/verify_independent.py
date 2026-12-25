@@ -5,6 +5,7 @@ Independently reproduces & asserts exact agreement (< 1e-6) on:
   1. M3 Associate vs. HS/GED (beta_AA = 0.162881, SDR SE = 0.024730)
   2. M3 Reconciled Associate vs. Some College (beta_diff = 0.09478, +9.94%, SDR SE = 0.02179)
   3. Employment LPM Associate vs. HS/GED (+11.11 pp, SDR SE = 0.96 pp, N = 37,349)
+  4. M3 + ln(WKWN) Associate vs. HS/GED and vs. Some College (SDR-80)
 Author: Wilfred
 """
 
@@ -65,10 +66,14 @@ def main() -> None:
     for rg in ["Middlesex / MetroWest", "Essex / North Shore", "Norfolk & Plymouth / South Shore", "Bristol & Cape/Islands", "Central & Western MA"]:
         cols.append((sub["ma_region"] == rg).to_numpy(float))
         names.append(rg)
+    cols_m3 = list(cols)
+    names_m3 = list(names)
+    cols.append(np.log(np.clip(sub["WKWN"].to_numpy(float), 1.0, None)))
+    names.append("ln_wkwn")
 
-    X, y, w0 = np.column_stack(cols), np.log(sub["wagp_real"].to_numpy(float)), sub["PWGTP"].to_numpy(float)
+    X, y, w0 = np.column_stack(cols_m3), np.log(sub["wagp_real"].to_numpy(float)), sub["PWGTP"].to_numpy(float)
     b0 = solve_wls_qr(X, y, w0)
-    ia, isc = names.index("AA"), names.index("SC")
+    ia, isc = names_m3.index("AA"), names_m3.index("SC")
     reps = np.array([solve_wls_qr(X, y, sub[f"PWGTP{r}"].to_numpy(float)) for r in range(1, 81)])
     se_aa = float(np.sqrt((4.0 / 80.0) * np.sum((reps[:, ia] - b0[ia]) ** 2)))
     diff0 = float(b0[ia] - b0[isc])
@@ -82,6 +87,28 @@ def main() -> None:
     assert abs(se_diff - rec["aa_vs_sc_sdr_se"]) < 1e-6
     print(f"[PASS] M3 AA vs HS:   beta={b0[ia]:.6f} (SDR SE={se_aa:.6f}, HP=+{(math.exp(b0[ia])-1)*100:.2f}%)")
     print(f"[PASS] M3 AA vs SC:   diff={diff0:.6f} (SDR SE={se_diff:.6f}, HP=+{(math.exp(diff0)-1)*100:.2f}%)")
+
+    # --- CHECK 2b: M3 + ln(WKWN) (N = 28,508) ---
+    Xw = np.column_stack(cols)
+    bw0 = solve_wls_qr(Xw, y, w0)
+    ia_w, isc_w = names.index("AA"), names.index("SC")
+    reps_w = np.array([solve_wls_qr(Xw, y, sub[f"PWGTP{r}"].to_numpy(float)) for r in range(1, 81)])
+    se_aa_w = float(np.sqrt((4.0 / 80.0) * np.sum((reps_w[:, ia_w] - bw0[ia_w]) ** 2)))
+    diff_w = float(bw0[ia_w] - bw0[isc_w])
+    se_diff_w = float(np.sqrt((4.0 / 80.0) * np.sum(((reps_w[:, ia_w] - reps_w[:, isc_w]) - diff_w) ** 2)))
+    wk = ref["weeks_worked_model"]
+    assert abs(bw0[ia_w] - wk["aa_vs_hs_beta"]) < 1e-6
+    assert abs(se_aa_w - wk["aa_vs_hs_sdr_se"]) < 1e-6
+    assert abs(diff_w - wk["aa_vs_sc_beta"]) < 1e-6
+    assert abs(se_diff_w - wk["aa_vs_sc_sdr_se"]) < 1e-6
+    print(
+        f"[PASS] M3+ln(WKWN) AA vs HS: beta={bw0[ia_w]:.6f} (SDR SE={se_aa_w:.6f}, "
+        f"HP=+{(math.exp(bw0[ia_w])-1)*100:.2f}%)"
+    )
+    print(
+        f"[PASS] M3+ln(WKWN) AA vs SC: diff={diff_w:.6f} (SDR SE={se_diff_w:.6f}, "
+        f"HP=+{(math.exp(diff_w)-1)*100:.2f}%)"
+    )
 
     # --- CHECK 3: EMPLOYMENT LPM (N = 37,349) ---
     e25 = d[(d["AGEP"].between(25, 64)) & (d["edu_tier"] != "UNK")].copy()

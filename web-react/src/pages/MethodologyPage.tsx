@@ -123,6 +123,12 @@ export function MethodologyPage() {
             <code className="block bg-[#1C222B] border border-[#2D3543] rounded-lg p-3 text-[13px] font-mono break-words">
               SDR SE = sqrt((4 / 80) × sum_r=1..80 (θ_r − θ_0)²)
             </code>
+            <p className="leading-relaxed">
+              A companion specification adds <code>ln(WKWN)</code> to the same M3 controls. On the 2024 Massachusetts sample (<em>N</em> = {fmtInt(v4.weeks_worked_model.n_obs)}), the associate-versus-some-college association is +{v4.weeks_worked_model.aa_vs_sc_hp_pct.toFixed(2)}% (95% SDR CI +{v4.weeks_worked_model.aa_vs_sc_ci95_lo.toFixed(2)}% to +{v4.weeks_worked_model.aa_vs_sc_ci95_hi.toFixed(2)}%) and the associate-versus-high-school association is +{v4.weeks_worked_model.aa_vs_hs_hp_pct.toFixed(2)}% (95% SDR CI +{v4.weeks_worked_model.aa_vs_hs_ci95_lo.toFixed(2)}% to +{v4.weeks_worked_model.aa_vs_hs_ci95_hi.toFixed(2)}%), with R² = {v4.weeks_worked_model.r2.toFixed(4)}. Standard errors use all 80 Census replicate weights. The earnings association remains positive and similar after controlling for weeks worked. These estimates are conditional associations, not causal returns.
+            </p>
+            <code className="block bg-[#1C222B] border border-[#2D3543] rounded-lg p-3 text-[13px] font-mono break-words">
+              {v4.weeks_worked_model.formula}
+            </code>
           </div>
         </Collapsible>
 

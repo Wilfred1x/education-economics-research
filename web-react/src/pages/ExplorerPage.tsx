@@ -41,12 +41,12 @@ const QUIZ_ITEMS: QuizItem[] = [
     prompt: 'What does BEA 2024 Regional Price Parity (RPP) adjustment do in the National Atlas?',
     options: [
       'Predicts future state inflation',
-      'Adjusts nominal household income for state cost-of-living differences',
+      'Adjusts real median household income in constant 2025 dollars, before regional price adjustment, for state cost-of-living differences',
       'Replaces the unemployment rate',
       'Measures the causal return to college',
     ],
     correct: 1,
-    explanation: 'Correct. RPP (U.S. average = 100) scales nominal income to reflect local purchasing power across all 50 states and D.C.',
+    explanation: 'Correct. RPP (U.S. average = 100) scales real median household income in constant 2025 dollars, before regional price adjustment, to reflect local purchasing power across all 50 states and D.C.',
     wrongReasons: {
       0: 'RPP compares price levels across states in the same year; it does not forecast future inflation.',
       2: 'Unemployment is tracked separately from price levels.',
@@ -404,7 +404,7 @@ export function ExplorerPage({ initialSub }: { initialSub?: string }) {
                 className="rounded-lg border border-[#2D3543] bg-[#14181F] px-3 py-1.5 text-[14px] text-[#E6E9EF]"
               >
                 <option value="rpp_income">RPP-adjusted household income (2025 C-CPI-U $)</option>
-                <option value="nom_income">Unadjusted household income (2025 C-CPI-U $)</option>
+                <option value="nom_income">Real median household income in constant 2025 dollars, before regional price adjustment</option>
                 <option value="unemp">Unemployment rate (2024)</option>
                 <option value="ba_plus">Bachelor’s degree or higher, ages 25+ (2024)</option>
               </select>
@@ -560,7 +560,7 @@ export function ExplorerPage({ initialSub }: { initialSub?: string }) {
                     <th className="text-left p-2.5 cursor-pointer" onClick={() => { setAtlasSort('name'); setAtlasAsc(!atlasAsc) }}>Jurisdiction</th>
                     <th className="text-right p-2.5 cursor-pointer" onClick={() => { setAtlasSort('rpp'); setAtlasAsc(!atlasAsc) }}>RPP 2024</th>
                     <th className="text-right p-2.5 cursor-pointer" onClick={() => { setAtlasSort('metric'); setAtlasAsc(!atlasAsc) }}>RPP Income (2025$)</th>
-                    <th className="text-right p-2.5">HH Income (2025$)</th>
+                    <th className="text-right p-2.5">Real median household income in constant 2025 dollars, before regional price adjustment</th>
                     <th className="text-right p-2.5">Unemp.</th>
                     <th className="text-right p-2.5">BA+ (25+)</th>
                   </tr>
@@ -590,7 +590,7 @@ export function ExplorerPage({ initialSub }: { initialSub?: string }) {
       {sub === 'simulator' && (
         <section className="space-y-6">
           <Callout tone="amber" title="Hypothetical Simulated Projections — Not Empirical Findings">
-            Illustrative browser-side cash flows anchored to 2024 MA FTFY median wages. Transfer pathway (CC→BA) applies community college net tuition in Years 1–2 and 4-year net tuition in Years 3–4 using exact Fisher real discounting. Monte Carlo bands use 200 seeded deterministic draws (<code>seed = 4219</code>) with a single permanent growth-rate shock (<code>N(0, σ × 0.25)</code>) per draw—omitting annual wage shocks, unemployment spells, debt-interest amortization, and taxes/transfers. Net tuition (tuition minus grants) is charged upfront during school years without also deducting loan principal or interest repayments, avoiding double-counting of education costs.
+            Illustrative browser-side cash flows anchored to 2024 MA FTFY median wages. These simulated NPV results are separate from the empirical regression findings. Conservative, Baseline, and Optimistic presets use different time horizons and assumptions (30, 35, and 40 years, with different grant, growth, inflation, and discount settings); they are scenario illustrations, not statistical confidence intervals. Transfer pathway (CC→BA) applies community college net tuition in Years 1–2 and 4-year net tuition in Years 3–4 using exact Fisher real discounting. Monte Carlo bands use 200 seeded deterministic draws (<code>seed = 4219</code>) with a single permanent growth-rate shock (<code>N(0, σ × 0.25)</code>) per draw—omitting annual wage shocks, unemployment spells, debt-interest amortization, and taxes/transfers. Net tuition (tuition minus grants) is charged upfront during school years without also deducting loan principal or interest repayments, avoiding double-counting of education costs.
           </Callout>
 
           <div className="grid lg:grid-cols-12 gap-5">

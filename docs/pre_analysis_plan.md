@@ -34,4 +34,5 @@ Among prime-age (25–64) workers in Massachusetts and neighboring New England s
 | `native_born` | Nativity | Controls for earnings differences associated with immigrant labor-market assimilation and credential transferability. |
 | `C(race_cat)` | Demographic | Captures baseline racial/ethnic wage disparities across 5 mutually exclusive groups (ref: White NH). |
 | `ln_wkhp` | Labor intensity | Separates wage-rate differences from differences in usual weekly hours worked (checked against hourly-wage DV). |
+| `ln_wkwn` | Weeks worked | Added to the existing M3 specification as a continuous weeks-worked control. Standard errors use all 80 Census replicate weights. |
 | `C(reg_cat)` | Spatial / local price | Absorbs cross-region labor market and cost-of-living differences across 6 MA regions (ref: Suffolk / Boston Metro). |

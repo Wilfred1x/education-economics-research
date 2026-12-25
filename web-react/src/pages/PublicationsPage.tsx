@@ -88,7 +88,7 @@ export function PublicationsPage() {
       summary:
         'Full empirical study examining the earnings and employment differences associated with completing an associate degree in Massachusetts (with 80-replicate Census SDR standard errors), across all six New England states, and in a 51-jurisdiction cost-of-living atlas.',
       abstract:
-        'Using 2019–2024 ACS 1-Year PUMS microdata (N = 28,508 in the primary 2024 Massachusetts regression sample), this working paper estimates covariate-adjusted earnings differences for associate degree completers relative to workers with some college and no degree (+9.94%, 95% SDR CI [+5.35%, +14.74%]) and high school graduates (+17.69%, 95% SDR CI [+12.12%, +23.53%]). It reconciles the +9.94% headline estimate with the +9.52% cross-state harmonized New England figure, tests 27 subgroups under Benjamini-Hochberg FDR control, and pairs these estimates with BEA 2024 Regional Price Parities across all 50 states and D.C. All results represent observational associations, not causal treatment effects.',
+        'Using 2019–2024 ACS 1-Year PUMS microdata (N = 28,508 in the primary 2024 Massachusetts regression sample), this working paper estimates covariate-adjusted conditional earnings associations for associate degree completers relative to workers with some college and no degree (+9.94%, 95% SDR CI [+5.35%, +14.74%]) and high school graduates (+17.69%, 95% SDR CI [+12.12%, +23.53%]). Adding ln(WKWN) to M3 leaves the association positive and similar (+9.79% vs. some college, 95% SDR CI [+5.59%, +14.17%]; +16.98% vs. high school, 95% SDR CI [+11.94%, +22.24%]; R² = 0.4906). It reconciles the +9.94% headline estimate with the +9.52% cross-state harmonized New England figure, tests 27 subgroups under Benjamini-Hochberg FDR control, and pairs these estimates with BEA 2024 Regional Price Parities across all 50 states and D.C. All results represent observational conditional associations, not causal returns.',
       pdfUrl: V4_PDF_URL,
       pdfLabel: 'Download Working Paper PDF (v4.0)',
       citation: `Wilfred (2026). "${v4.publications.working_paper.title}." Unpublished working paper, manuscript version ${MANUSCRIPT_VERSION} (platform v${PLATFORM_VERSION}). https://wilfred1x.github.io/education-economics-research/`,
@@ -131,7 +131,7 @@ export function PublicationsPage() {
           Download unpublished working papers and briefs, copy formatted citations, search the literature database, or review the public revision history.
         </p>
         <p className="text-[13px] text-[#A3B0C2]">
-          <strong>Version clarity:</strong> Website / Platform <strong>v{PLATFORM_VERSION}</strong> hosts the unpublished Working Paper Manuscript <strong>v{MANUSCRIPT_VERSION}</strong>. Google Drive PDF links may require signing in to Google depending on file access settings.
+          <strong>Version clarity:</strong> Website / Platform <strong>v{PLATFORM_VERSION}</strong> hosts the unpublished Working Paper Manuscript <strong>v{MANUSCRIPT_VERSION}</strong>, corresponding to the v4.0 statistical release in <code>data/processed/v4/</code> and <code>web-react/src/data/platform_data_v4.json</code>. The superseded v1.0 manuscript remains archived at <code>paper/archive/manuscript_v1.0.md</code>.
         </p>
       </div>
 
