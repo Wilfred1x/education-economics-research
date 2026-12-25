@@ -45,6 +45,7 @@ seaborn==0.13.2
 nbformat==5.11.1
 pypdf==7.4.2
 weasyprint==70.0
+python-docx==1.2.0
 duckdb==2.0.1
 pyarrow==27.0.0
 requests==2.34.2
@@ -65,8 +66,11 @@ python3 scripts/12_build_v4_pipeline.py
 python3 scripts/verify_independent.py
 python3 scripts/10_generate_v3_figures.py
 python3 scripts/13_generate_v4_figures_and_pdfs.py
+python3 scripts/14_build_academic_publications.py
 pytest
 ```
+
+The current academic publications are `paper/output/executive_research_brief.pdf`, `paper/output/main_working_paper.pdf`, and `paper/output/technical_appendix.pdf`, with matching `.docx` files.
 
 Or, after the prepared PUMS files are in place:
 

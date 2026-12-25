@@ -4,8 +4,8 @@
 **Platform Version:** 5.2.0 (December 25, 2026) · **Working Paper / Model Version:** v4.0 (v5.2 Disclosures) · **Status:** Unpublished Working Paper  
 **License:** MIT (`Copyright (c) 2026 Wilfred`)  
 **Live Platform:** https://wilfred1x.github.io/education-economics-research/  
-**Working Paper PDF (v4.2, v5.2 disclosures):** https://drive.google.com/file/d/1I3bmBHKlpW4YteNvFhGIuHJFM00oS4Pt/view?usp=drivesdk  
-**Research Brief 1 PDF (v5.2 disclosures):** https://drive.google.com/file/d/1aV80WAGuzXUkZu5jM47PF6diA7qKhAuK/view?usp=drivesdk
+**Current publications (PDF + editable DOCX):** `paper/output/executive_research_brief.pdf`, `paper/output/main_working_paper.pdf`, and `paper/output/technical_appendix.pdf`  
+**Archived prior PDFs:** `paper/archive/ma_education_earnings_manuscript_v4.pdf` and `paper/archive/MA_Research_Brief_1_AA_vs_Some_College.pdf`
 
 Reproducible applied economics research project, working paper, policy brief, and public-facing React/TypeScript/Vite static research platform deployed via GitHub Pages.
 
@@ -25,7 +25,7 @@ Version 5.2.0 synchronizes all website disclosures, regenerated Google Drive PDF
 - `scripts/` — Full pipeline scripts (`01`–`13`, `verify_independent.py`, `test_pipeline.py`)
 - `tests/test_outputs.py` — 16 pytest invariant, statistical, missingness, and privacy checks
 - `docs/` — Methodology & Retrospective Analysis Specification (`docs/pre_analysis_plan.md`)
-- `paper/` — Archival & current manuscript sources and bibliography (`references.bib`)
+- `paper/` — Current academic publications in `paper/output/`, sources in `paper/publications/`, archive in `paper/archive/`, and bibliography (`references.bib`)
 - `data/raw/v4/` — Committed FRED/BEA state series and College Scorecard debt/tuition JSON snapshot
 - `data/processed/v3/`, `data/processed/v4/` — Committed verified regression, subgroup, robustness, and atlas outputs
 
@@ -37,6 +37,7 @@ Version 5.2.0 synchronizes all website disclosures, regenerated Google Drive PDF
 git clone https://github.com/Wilfred1x/education-economics-research.git
 cd education-economics-research
 make all   # runs ruff lint, 16/16 pytest checks on saved outputs, and Vite production build
+python3 scripts/14_build_academic_publications.py   # rebuilds the three current PDFs and DOCX files
 ```
 
 **Full regeneration from raw Census ACS 1-Year PUMS microdata:**

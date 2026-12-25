@@ -1,4 +1,4 @@
-.PHONY: all clean v3 v4 verify figures manuscript test lint build ci reproduce
+.PHONY: all clean v3 v4 verify figures manuscript publications test lint build ci reproduce
 
 PYTHON ?= python3
 
@@ -44,6 +44,9 @@ figures:
 
 manuscript:
 	$(PYTHON) scripts/11_build_v3_manuscript.py
+
+publications:
+	$(PYTHON) scripts/14_build_academic_publications.py
 
 lint:
 	ruff check scripts tests
