@@ -15,7 +15,6 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
-import statsmodels.api as sm
 import statsmodels.formula.api as smf
 from scipy import stats
 from statsmodels.stats.diagnostic import het_breuschpagan
@@ -298,7 +297,7 @@ def main() -> None:
     print(pd.DataFrame(comp_rows).to_string(index=False))
     print("\n=== ROBUSTNESS CHECKS (vs. High School / GED) ===")
     print(rob_df[["specification", "n_obs", "r2", "associate_pct", "bachelor_pct", "grad_pct"]].to_string(index=False))
-    print(f"\n=== DIAGNOSTICS (M3 OLS) ===")
+    print("\n=== DIAGNOSTICS (M3 OLS) ===")
     print(f"Breusch-Pagan LM={diagnostics['breusch_pagan_lm']} (p={diagnostics['breusch_pagan_p']})")
     print(f"Jarque-Bera={diagnostics['jarque_bera_stat']} (p={diagnostics['jarque_bera_p']})")
     print(f"Residual SD={diagnostics['resid_sd']} | Max non-polynomial VIF={max(v['vif'] for v in vif_rows if 'pot_exp' not in v['term'])}")
