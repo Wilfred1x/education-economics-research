@@ -1,6 +1,13 @@
 # Changelog
 
 All notable changes to this applied economics research project are documented here.
+
+## [Unreleased]
+### Changed
+- Reorganized the academic publications into an executive research brief, a main working paper, and a technical appendix, each with PDF and editable DOCX files in `paper/output/`.
+- Archived the superseded v4 working-paper PDF, research-brief PDF, and v4 HTML manuscript under `paper/archive/`.
+- Added `scripts/14_build_academic_publications.py` so the three publications can be regenerated from verified repository outputs without changing the website or statistical models.
+
 ## [5.2.0] - 2026-12-25
 ### Changed & Fixed (Final Remaining Corrections)
 - **Weeks-worked specification:** Added `ln(WKWN)` to the existing M3 regression with 80-replicate SDR standard errors. Reproduced `N = 28,508`, associate vs. some college `+9.79%` `[+5.59%, +14.17%]`, associate vs. high school `+16.98%` `[+11.94%, +22.24%]`, and `R² = 0.4906`. The earnings association remains positive and similar after controlling for weeks worked.
