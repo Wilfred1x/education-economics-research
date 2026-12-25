@@ -63,7 +63,7 @@ export const SPEC_META: Record<string, SpecMeta> = {
   R5: {
     id: 'R5',
     shortName: 'Full-Time, Full-Year Workers Only',
-    purpose: 'Restricts the sample to workers employed at least 50 weeks per year and 35+ hours per week to isolate earnings differences among steadier jobs.',
+    purpose: 'Restricts the sample to workers employed at least 50 weeks per year and 35+ hours per week to isolate earnings differences among full-time, full-year jobs.',
     equation: 'ln(wage) ~ C(edu_cat) + pot_exp + pot_exp² + female + married + native_born + C(race_cat) + ln(hours) + C(reg_cat) [FTFY]',
     seNote: 'SDR-80 (official Census replicate weights)',
   },
