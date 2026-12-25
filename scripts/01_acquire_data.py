@@ -12,7 +12,6 @@ was released separately and is intentionally excluded from standard trend panels
 import hashlib
 import io
 import json
-import os
 import urllib.request
 import zipfile
 from datetime import datetime, timezone
