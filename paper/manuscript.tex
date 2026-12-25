@@ -1,0 +1,78 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{natbib}
+\usepackage{graphicx}
+\usepackage{microtype}
+
+\title{Educational Attainment, Earnings, and Economic Mobility:\\An Empirical Analysis of Massachusetts}
+\author{Applied Economics Research Project}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Using 364,507 person-level microdata records from five waves of the U.S.\ Census Bureau American Community Survey (ACS) 1-Year Public Use Microdata Sample (PUMS) for Massachusetts (2019, 2021--2024), adjusted to constant 2024 dollars via Census \texttt{ADJINC} and FRED \texttt{CPIAUCSL}, this study estimates survey-weighted earnings distributions, Welch hypothesis tests, six Mincer-style log-earnings regressions with HC3 robust standard errors, quantile regressions, and robustness checks across all 54 2020-vintage Public Use Microdata Areas (PUMAs). In 2024, full-time, full-year (FTFY) associate degree holders earned a weighted median of \$69,037---19.30\% above high school graduates (\$57,869), 13.33\% above workers with some college and no degree (\$60,915), and 20.80\% above annualized U.S.\ BLS median weekly earnings (\$57,148). In extended weighted least squares (WLS) models ($N=28,508$, $R^2=0.4285$), an associate degree is associated with +17.69\% higher annual wage earnings ($\hat{\beta}=0.16288$, HC3 SE $=0.02276$, $p=8.22\times 10^{-13}$). Across PUMAs, median prime-age earnings span a 2.9-fold range from \$139,800 (Needham, Wellesley \& Westwood; 82.27\% BA+) to \$48,215 (Mattapan \& Roxbury; 25.25\% BA+). All estimates represent observational conditional associations rather than causal treatment effects.
+\end{abstract}
+
+\section{Introduction and Research Question}
+Massachusetts exhibits one of the highest rates of postsecondary attainment in the United States, with 48.30\% of residents aged 25 and older holding at least a bachelor's degree and 7.16\% holding an associate degree in 2024. Drawing on human capital theory \citep{becker1964human,mincer1974schooling}, job-market signaling \citep{spence1973signaling}, causal-review frameworks \citep{card1999causal}, skill-biased technical change \citep{autor2008trends,goldin2008race}, community college return studies \citep{kane1995labor,belfield2011benefits,jepsen2014labor}, and regional New England evidence \citep{wu2026newengland}, this paper evaluates the magnitude, non-linearity, distributional shape, and geographic dispersion of education-earnings associations in Massachusetts.
+
+\section{Data and Econometric Framework}
+We analyze five ACS 1-Year PUMS waves for Massachusetts (2019, 2021--2024; 2020 omitted due to non-release of standard 1-Year PUMS during COVID-19). Real 2024 wage earnings are defined as:
+\begin{equation}
+W_{i,t}^{\text{real 2024}} = W_{i,t}^{\text{nominal}} \times \left(\frac{\text{ADJINC}_{i,t}}{1{,}000{,}000}\right) \times \left(\frac{\overline{\text{CPI-U}}_{2024}}{\overline{\text{CPI-U}}_{t}}\right).
+\end{equation}
+Our baseline Mincer equation (M1) and categorical sheepskin equation (M2) are:
+\begin{align}
+\ln(W_i) &= \beta_0 + \beta_1 S_i + \beta_2 E_i + \beta_3 E_i^2 + \varepsilon_i, \\
+\ln(W_i) &= \beta_0 + \sum_{k} \gamma_k D_{ik} + \beta_2 E_i + \beta_3 E_i^2 + \mathbf{X}_i'\boldsymbol{\theta} + \varepsilon_i,
+\end{align}
+where $E_i = \max(0, \min(60, \text{Age}_i - S_i - 6))$ is potential experience and $D_{ik}$ denotes education dummies (reference: High School / GED). Exact percentage differences are computed as $(\exp(\hat{\gamma}_k) - 1)\times 100\%$.
+
+\section{Main Empirical Findings}
+\begin{table}[h!]
+\centering
+\caption{2024 Education-Earnings Benchmarks: Massachusetts FTFY vs.\ U.S.\ BLS Annualized}
+\begin{tabular}{lrrrrr}
+\toprule
+Education Tier & MA FTFY $n$ & MA Median & vs.\ HS (\%) & U.S.\ BLS & MA vs.\ U.S. \\
+\midrule
+Less than High School & 805 & \$50,763 & $-12.28$\% & \$38,376 & $+32.28$\% \\
+High School / GED & 3,494 & \$57,869 & $0.00$\% & \$48,360 & $+19.66$\% \\
+Some College, No Degree & 2,459 & \$60,915 & $+5.26$\% & \$53,040 & $+14.85$\% \\
+Associate Degree & 1,515 & \$69,037 & $+19.30$\% & \$57,148 & $+20.80$\% \\
+Bachelor's Degree & 7,483 & \$96,449 & $+66.67$\% & \$80,236 & $+20.21$\% \\
+Graduate / Professional & 7,065 & \$111,678 & $+92.98$\% & \$98,852 & $+12.97$\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[h!]
+\centering
+\caption{Model Comparison (WLS with Normalized Person Weights and HC3 Robust Standard Errors)}
+\begin{tabular}{llrrrrr}
+\toprule
+ID & Specification & $N$ & $R^2$ & Adj.\ $R^2$ & AIC & RMSE \\
+\midrule
+M1 & Baseline Mincer (Linear Schooling) & 28,508 & 0.1490 & 0.1489 & 77,219.3 & 0.8395 \\
+M2 & Categorical Education (Sheepskin) & 28,508 & 0.1606 & 0.1604 & 76,837.1 & 0.8338 \\
+M3 & Extended Demographics \& Region & 28,508 & 0.4285 & 0.4281 & 65,904.7 & 0.6881 \\
+M4 & Full Controls (+ Occ \& Ind FE) & 28,508 & 0.4904 & 0.4897 & 62,678.3 & 0.6501 \\
+M5 & Interactions (Edu$\times$Sex, Edu$\times$Exp) & 28,508 & 0.4291 & 0.4285 & 65,891.4 & 0.6879 \\
+M6 & Pooled 2019--2024 Panel (+ Year FE) & 139,569 & 0.4220 & 0.4219 & 325,540.4 & 0.7017 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Diagnostics on M3's OLS equivalent confirm strong heteroskedasticity (Breusch--Pagan LM $= 721.90$, $p = 5.13 \times 10^{-140}$) and non-normal heavy-tailed residuals (Jarque--Bera $= 19,462.45$, $p < 10^{-300}$), with low multicollinearity (max non-polynomial VIF $= 2.55$). Associate degree premiums remain stable across unweighted OLS (+21.23\%), FTFY-only (+15.27\%), trimmed outliers (+17.63\%), and hourly-wage (+16.80\%) specifications.
+
+\section{Limitations and Conclusion}
+Key limitations include lack of quasi-experimental causal identification, missing field-of-study codes for sub-baccalaureate credentials, Census top-coding (\$751,285 in 2024 real dollars), omitted 2020 ACS 1-Year PUMS, and PUMA boundary vintage changes between 2010 and 2020. Overall, completed credentials—including associate degrees—are consistently associated with substantial conditional earnings premiums in Massachusetts, with sharp spatial stratification across regions and PUMAs.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+\end{document}

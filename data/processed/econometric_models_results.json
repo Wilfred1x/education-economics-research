@@ -1,0 +1,1366 @@
+{
+  "models": [
+    {
+      "id": "M1",
+      "label": "Baseline Mincer (Linear Schooling)",
+      "formula": "ln_wage ~ edu_years + pot_exp + pot_exp_sq",
+      "weighted": true,
+      "cov_type": "HC3",
+      "n_obs": 28508,
+      "r2": 0.149,
+      "adj_r2": 0.1489,
+      "aic": 77219.3,
+      "bic": 77252.3,
+      "rmse": 0.8395,
+      "f_stat": 862.89,
+      "f_pvalue": 0.0,
+      "coefficients": [
+        {
+          "term": "Intercept",
+          "coef": 8.84355,
+          "se": 0.0465,
+          "t": 190.17,
+          "p": 0.0,
+          "ci95_low": 8.75241,
+          "ci95_high": 8.9347,
+          "pct_effect_exact": null
+        },
+        {
+          "term": "edu_years",
+          "coef": 0.12176,
+          "se": 0.00251,
+          "t": 48.557,
+          "p": 0.0,
+          "ci95_low": 0.11685,
+          "ci95_high": 0.12668,
+          "pct_effect_exact": 12.95
+        },
+        {
+          "term": "pot_exp",
+          "coef": 0.03616,
+          "se": 0.00218,
+          "t": 16.61,
+          "p": 5.8764e-62,
+          "ci95_low": 0.0319,
+          "ci95_high": 0.04043,
+          "pct_effect_exact": 3.68
+        },
+        {
+          "term": "pot_exp_sq",
+          "coef": -0.00057,
+          "se": 5e-05,
+          "t": -12.12,
+          "p": 8.2929e-34,
+          "ci95_low": -0.00066,
+          "ci95_high": -0.00048,
+          "pct_effect_exact": -0.06
+        }
+      ]
+    },
+    {
+      "id": "M2",
+      "label": "Categorical Education (Sheepskin)",
+      "formula": "ln_wage ~ C(edu_cat) + pot_exp + pot_exp_sq",
+      "weighted": true,
+      "cov_type": "HC3",
+      "n_obs": 28508,
+      "r2": 0.1606,
+      "adj_r2": 0.1604,
+      "aic": 76837.1,
+      "bic": 76903.2,
+      "rmse": 0.8338,
+      "f_stat": 463.28,
+      "f_pvalue": 0.0,
+      "coefficients": [
+        {
+          "term": "Intercept",
+          "coef": 10.21831,
+          "se": 0.0263,
+          "t": 388.587,
+          "p": 0.0,
+          "ci95_low": 10.16677,
+          "ci95_high": 10.26985,
+          "pct_effect_exact": null
+        },
+        {
+          "term": "C(edu_cat)[T.Less than High School]",
+          "coef": -0.2361,
+          "se": 0.03354,
+          "t": -7.04,
+          "p": 1.9219e-12,
+          "ci95_low": -0.30183,
+          "ci95_high": -0.17037,
+          "pct_effect_exact": -21.03
+        },
+        {
+          "term": "C(edu_cat)[T.Some College, No Degree]",
+          "coef": 0.07483,
+          "se": 0.02355,
+          "t": 3.177,
+          "p": 0.0014871,
+          "ci95_low": 0.02867,
+          "ci95_high": 0.121,
+          "pct_effect_exact": 7.77
+        },
+        {
+          "term": "C(edu_cat)[T.Associate Degree]",
+          "coef": 0.16638,
+          "se": 0.02897,
+          "t": 5.743,
+          "p": 9.3188e-09,
+          "ci95_low": 0.10959,
+          "ci95_high": 0.22316,
+          "pct_effect_exact": 18.1
+        },
+        {
+          "term": "C(edu_cat)[T.Bachelor's Degree]",
+          "coef": 0.615,
+          "se": 0.01899,
+          "t": 32.382,
+          "p": 4.8622e-230,
+          "ci95_low": 0.57778,
+          "ci95_high": 0.65222,
+          "pct_effect_exact": 84.97
+        },
+        {
+          "term": "C(edu_cat)[T.Graduate / Professional]",
+          "coef": 0.85108,
+          "se": 0.01962,
+          "t": 43.385,
+          "p": 0.0,
+          "ci95_low": 0.81263,
+          "ci95_high": 0.88953,
+          "pct_effect_exact": 134.22
+        },
+        {
+          "term": "pot_exp",
+          "coef": 0.03992,
+          "se": 0.00213,
+          "t": 18.783,
+          "p": 1.0365e-78,
+          "ci95_low": 0.03576,
+          "ci95_high": 0.04409,
+          "pct_effect_exact": 4.07
+        },
+        {
+          "term": "pot_exp_sq",
+          "coef": -0.00064,
+          "se": 5e-05,
+          "t": -14.162,
+          "p": 1.579e-45,
+          "ci95_low": -0.00073,
+          "ci95_high": -0.00055,
+          "pct_effect_exact": -0.06
+        }
+      ]
+    },
+    {
+      "id": "M3",
+      "label": "Extended Demographics & Region",
+      "formula": "ln_wage ~ C(edu_cat) + pot_exp + pot_exp_sq + female + married + native_born + C(race_cat) + ln_wkhp + C(reg_cat)",
+      "weighted": true,
+      "cov_type": "HC3",
+      "n_obs": 28508,
+      "r2": 0.4285,
+      "adj_r2": 0.4281,
+      "aic": 65904.7,
+      "bic": 66078.1,
+      "rmse": 0.6881,
+      "f_stat": 397.93,
+      "f_pvalue": 0.0,
+      "coefficients": [
+        {
+          "term": "Intercept",
+          "coef": 5.841,
+          "se": 0.10607,
+          "t": 55.068,
+          "p": 0.0,
+          "ci95_low": 5.63311,
+          "ci95_high": 6.04889,
+          "pct_effect_exact": null
+        },
+        {
+          "term": "C(edu_cat)[T.Less than High School]",
+          "coef": -0.12659,
+          "se": 0.02914,
+          "t": -4.345,
+          "p": 1.3937e-05,
+          "ci95_low": -0.18369,
+          "ci95_high": -0.06948,
+          "pct_effect_exact": -11.89
+        },
+        {
+          "term": "C(edu_cat)[T.Some College, No Degree]",
+          "coef": 0.0681,
+          "se": 0.02044,
+          "t": 3.332,
+          "p": 0.00086169,
+          "ci95_low": 0.02804,
+          "ci95_high": 0.10816,
+          "pct_effect_exact": 7.05
+        },
+        {
+          "term": "C(edu_cat)[T.Associate Degree]",
+          "coef": 0.16288,
+          "se": 0.02276,
+          "t": 7.157,
+          "p": 8.2208e-13,
+          "ci95_low": 0.11828,
+          "ci95_high": 0.20748,
+          "pct_effect_exact": 17.69
+        },
+        {
+          "term": "C(edu_cat)[T.Bachelor's Degree]",
+          "coef": 0.48671,
+          "se": 0.01638,
+          "t": 29.715,
+          "p": 4.9471e-194,
+          "ci95_low": 0.4546,
+          "ci95_high": 0.51881,
+          "pct_effect_exact": 62.69
+        },
+        {
+          "term": "C(edu_cat)[T.Graduate / Professional]",
+          "coef": 0.68064,
+          "se": 0.01815,
+          "t": 37.503,
+          "p": 8.1621e-308,
+          "ci95_low": 0.64507,
+          "ci95_high": 0.71621,
+          "pct_effect_exact": 97.51
+        },
+        {
+          "term": "C(race_cat)[T.Black (Non-Hispanic)]",
+          "coef": -0.16232,
+          "se": 0.02792,
+          "t": -5.815,
+          "p": 6.0707e-09,
+          "ci95_low": -0.21703,
+          "ci95_high": -0.10761,
+          "pct_effect_exact": -14.98
+        },
+        {
+          "term": "C(race_cat)[T.Hispanic / Latino]",
+          "coef": -0.13066,
+          "se": 0.02003,
+          "t": -6.523,
+          "p": 6.8711e-11,
+          "ci95_low": -0.16991,
+          "ci95_high": -0.0914,
+          "pct_effect_exact": -12.25
+        },
+        {
+          "term": "C(race_cat)[T.Asian (Non-Hispanic)]",
+          "coef": 0.05045,
+          "se": 0.02179,
+          "t": 2.315,
+          "p": 0.020608,
+          "ci95_low": 0.00774,
+          "ci95_high": 0.09315,
+          "pct_effect_exact": 5.17
+        },
+        {
+          "term": "C(race_cat)[T.Other / Multiracial (NH)]",
+          "coef": -0.14331,
+          "se": 0.0262,
+          "t": -5.469,
+          "p": 4.5247e-08,
+          "ci95_low": -0.19468,
+          "ci95_high": -0.09195,
+          "pct_effect_exact": -13.35
+        },
+        {
+          "term": "C(reg_cat)[T.Middlesex / MetroWest]",
+          "coef": 0.02627,
+          "se": 0.0197,
+          "t": 1.333,
+          "p": 0.18238,
+          "ci95_low": -0.01234,
+          "ci95_high": 0.06488,
+          "pct_effect_exact": 2.66
+        },
+        {
+          "term": "C(reg_cat)[T.Essex / North Shore]",
+          "coef": -0.04458,
+          "se": 0.02226,
+          "t": -2.003,
+          "p": 0.045212,
+          "ci95_low": -0.0882,
+          "ci95_high": -0.00095,
+          "pct_effect_exact": -4.36
+        },
+        {
+          "term": "C(reg_cat)[T.Norfolk & Plymouth / South Shore]",
+          "coef": 0.00594,
+          "se": 0.02149,
+          "t": 0.276,
+          "p": 0.78226,
+          "ci95_low": -0.03618,
+          "ci95_high": 0.04806,
+          "pct_effect_exact": 0.6
+        },
+        {
+          "term": "C(reg_cat)[T.Bristol & Cape/Islands]",
+          "coef": -0.14256,
+          "se": 0.02421,
+          "t": -5.888,
+          "p": 3.9021e-09,
+          "ci95_low": -0.19001,
+          "ci95_high": -0.09511,
+          "pct_effect_exact": -13.29
+        },
+        {
+          "term": "C(reg_cat)[T.Central & Western MA]",
+          "coef": -0.15978,
+          "se": 0.02061,
+          "t": -7.753,
+          "p": 8.9865e-15,
+          "ci95_low": -0.20017,
+          "ci95_high": -0.11939,
+          "pct_effect_exact": -14.77
+        },
+        {
+          "term": "pot_exp",
+          "coef": 0.03098,
+          "se": 0.00189,
+          "t": 16.356,
+          "p": 3.9584e-60,
+          "ci95_low": 0.02726,
+          "ci95_high": 0.03469,
+          "pct_effect_exact": 3.15
+        },
+        {
+          "term": "pot_exp_sq",
+          "coef": -0.0005,
+          "se": 4e-05,
+          "t": -12.794,
+          "p": 1.7717e-37,
+          "ci95_low": -0.00057,
+          "ci95_high": -0.00042,
+          "pct_effect_exact": -0.05
+        },
+        {
+          "term": "female",
+          "coef": -0.18779,
+          "se": 0.01109,
+          "t": -16.929,
+          "p": 2.7643e-64,
+          "ci95_low": -0.20954,
+          "ci95_high": -0.16605,
+          "pct_effect_exact": -17.12
+        },
+        {
+          "term": "married",
+          "coef": 0.16789,
+          "se": 0.01218,
+          "t": 13.789,
+          "p": 2.976e-43,
+          "ci95_low": 0.14402,
+          "ci95_high": 0.19175,
+          "pct_effect_exact": 18.28
+        },
+        {
+          "term": "native_born",
+          "coef": 0.1465,
+          "se": 0.01657,
+          "t": 8.839,
+          "p": 9.6778e-19,
+          "ci95_low": 0.11401,
+          "ci95_high": 0.17899,
+          "pct_effect_exact": 15.78
+        },
+        {
+          "term": "ln_wkhp",
+          "coef": 1.23938,
+          "se": 0.02733,
+          "t": 45.35,
+          "p": 0.0,
+          "ci95_low": 1.18581,
+          "ci95_high": 1.29294,
+          "pct_effect_exact": 245.35
+        }
+      ]
+    },
+    {
+      "id": "M4",
+      "label": "Full Controls (+ Occ & Industry FE)",
+      "formula": "ln_wage ~ C(edu_cat) + pot_exp + pot_exp_sq + female + married + native_born + C(race_cat) + ln_wkhp + C(reg_cat) + C(occ_major) + C(industry_major)",
+      "weighted": true,
+      "cov_type": "HC3",
+      "n_obs": 28508,
+      "r2": 0.4904,
+      "adj_r2": 0.4897,
+      "aic": 62678.3,
+      "bic": 63025.1,
+      "rmse": 0.6501,
+      "f_stat": 309.48,
+      "f_pvalue": 0.0,
+      "coefficients": [
+        {
+          "term": "Intercept",
+          "coef": 6.01866,
+          "se": 0.12287,
+          "t": 48.983,
+          "p": 0.0,
+          "ci95_low": 5.77783,
+          "ci95_high": 6.25948,
+          "pct_effect_exact": null
+        },
+        {
+          "term": "C(edu_cat)[T.Less than High School]",
+          "coef": -0.10526,
+          "se": 0.0288,
+          "t": -3.655,
+          "p": 0.00025682,
+          "ci95_low": -0.16171,
+          "ci95_high": -0.04882,
+          "pct_effect_exact": -9.99
+        },
+        {
+          "term": "C(edu_cat)[T.Some College, No Degree]",
+          "coef": 0.007,
+          "se": 0.0197,
+          "t": 0.355,
+          "p": 0.72226,
+          "ci95_low": -0.0316,
+          "ci95_high": 0.04561,
+          "pct_effect_exact": 0.7
+        },
+        {
+          "term": "C(edu_cat)[T.Associate Degree]",
+          "coef": 0.06782,
+          "se": 0.02166,
+          "t": 3.131,
+          "p": 0.0017396,
+          "ci95_low": 0.02537,
+          "ci95_high": 0.11027,
+          "pct_effect_exact": 7.02
+        },
+        {
+          "term": "C(edu_cat)[T.Bachelor's Degree]",
+          "coef": 0.29812,
+          "se": 0.01769,
+          "t": 16.854,
+          "p": 9.8788e-64,
+          "ci95_low": 0.26345,
+          "ci95_high": 0.33278,
+          "pct_effect_exact": 34.73
+        },
+        {
+          "term": "C(edu_cat)[T.Graduate / Professional]",
+          "coef": 0.51044,
+          "se": 0.02094,
+          "t": 24.378,
+          "p": 2.9348e-131,
+          "ci95_low": 0.4694,
+          "ci95_high": 0.55148,
+          "pct_effect_exact": 66.6
+        },
+        {
+          "term": "C(race_cat)[T.Black (Non-Hispanic)]",
+          "coef": -0.16436,
+          "se": 0.0276,
+          "t": -5.954,
+          "p": 2.6125e-09,
+          "ci95_low": -0.21846,
+          "ci95_high": -0.11026,
+          "pct_effect_exact": -15.16
+        },
+        {
+          "term": "C(race_cat)[T.Hispanic / Latino]",
+          "coef": -0.10602,
+          "se": 0.01946,
+          "t": -5.447,
+          "p": 5.1198e-08,
+          "ci95_low": -0.14417,
+          "ci95_high": -0.06787,
+          "pct_effect_exact": -10.06
+        },
+        {
+          "term": "C(race_cat)[T.Asian (Non-Hispanic)]",
+          "coef": -0.0003,
+          "se": 0.02078,
+          "t": -0.014,
+          "p": 0.98849,
+          "ci95_low": -0.04104,
+          "ci95_high": 0.04044,
+          "pct_effect_exact": -0.03
+        },
+        {
+          "term": "C(race_cat)[T.Other / Multiracial (NH)]",
+          "coef": -0.12481,
+          "se": 0.02501,
+          "t": -4.99,
+          "p": 6.033e-07,
+          "ci95_low": -0.17384,
+          "ci95_high": -0.07579,
+          "pct_effect_exact": -11.73
+        },
+        {
+          "term": "C(reg_cat)[T.Middlesex / MetroWest]",
+          "coef": 0.0035,
+          "se": 0.01894,
+          "t": 0.185,
+          "p": 0.85359,
+          "ci95_low": -0.03362,
+          "ci95_high": 0.04061,
+          "pct_effect_exact": 0.35
+        },
+        {
+          "term": "C(reg_cat)[T.Essex / North Shore]",
+          "coef": -0.0359,
+          "se": 0.02155,
+          "t": -1.666,
+          "p": 0.095811,
+          "ci95_low": -0.07814,
+          "ci95_high": 0.00635,
+          "pct_effect_exact": -3.53
+        },
+        {
+          "term": "C(reg_cat)[T.Norfolk & Plymouth / South Shore]",
+          "coef": 0.00435,
+          "se": 0.02067,
+          "t": 0.211,
+          "p": 0.83325,
+          "ci95_low": -0.03617,
+          "ci95_high": 0.04487,
+          "pct_effect_exact": 0.44
+        },
+        {
+          "term": "C(reg_cat)[T.Bristol & Cape/Islands]",
+          "coef": -0.1261,
+          "se": 0.02301,
+          "t": -5.481,
+          "p": 4.2308e-08,
+          "ci95_low": -0.17119,
+          "ci95_high": -0.08101,
+          "pct_effect_exact": -11.85
+        },
+        {
+          "term": "C(reg_cat)[T.Central & Western MA]",
+          "coef": -0.14578,
+          "se": 0.02015,
+          "t": -7.235,
+          "p": 4.6538e-13,
+          "ci95_low": -0.18527,
+          "ci95_high": -0.10629,
+          "pct_effect_exact": -13.56
+        },
+        {
+          "term": "C(occ_major)[T.Education, Legal & Community]",
+          "coef": -0.01707,
+          "se": 0.03494,
+          "t": -0.489,
+          "p": 0.62514,
+          "ci95_low": -0.08556,
+          "ci95_high": 0.05141,
+          "pct_effect_exact": -1.69
+        },
+        {
+          "term": "C(occ_major)[T.Healthcare Practitioners/Tech]",
+          "coef": 0.22023,
+          "se": 0.03627,
+          "t": 6.072,
+          "p": 1.2654e-09,
+          "ci95_low": 0.14914,
+          "ci95_high": 0.29132,
+          "pct_effect_exact": 24.64
+        },
+        {
+          "term": "C(occ_major)[T.Management & Business]",
+          "coef": 0.28618,
+          "se": 0.03114,
+          "t": 9.189,
+          "p": 3.9585e-20,
+          "ci95_low": 0.22514,
+          "ci95_high": 0.34722,
+          "pct_effect_exact": 33.13
+        },
+        {
+          "term": "C(occ_major)[T.Other / Not Reported]",
+          "coef": -0.18272,
+          "se": 0.17248,
+          "t": -1.059,
+          "p": 0.28945,
+          "ci95_low": -0.52078,
+          "ci95_high": 0.15534,
+          "pct_effect_exact": -16.7
+        },
+        {
+          "term": "C(occ_major)[T.Production & Transportation]",
+          "coef": -0.21938,
+          "se": 0.03392,
+          "t": -6.467,
+          "p": 1.0028e-10,
+          "ci95_low": -0.28587,
+          "ci95_high": -0.15288,
+          "pct_effect_exact": -19.7
+        },
+        {
+          "term": "C(occ_major)[T.STEM & Computing]",
+          "coef": 0.26664,
+          "se": 0.03283,
+          "t": 8.123,
+          "p": 4.5565e-16,
+          "ci95_low": 0.2023,
+          "ci95_high": 0.33098,
+          "pct_effect_exact": 30.56
+        },
+        {
+          "term": "C(occ_major)[T.Sales & Office Admin]",
+          "coef": -0.07504,
+          "se": 0.03197,
+          "t": -2.347,
+          "p": 0.018922,
+          "ci95_low": -0.1377,
+          "ci95_high": -0.01238,
+          "pct_effect_exact": -7.23
+        },
+        {
+          "term": "C(occ_major)[T.Service Occupations]",
+          "coef": -0.18535,
+          "se": 0.0336,
+          "t": -5.517,
+          "p": 3.4494e-08,
+          "ci95_low": -0.25119,
+          "ci95_high": -0.1195,
+          "pct_effect_exact": -16.92
+        },
+        {
+          "term": "C(industry_major)[T.Arts, Hospitality & Food]",
+          "coef": 0.07189,
+          "se": 0.06972,
+          "t": 1.031,
+          "p": 0.30248,
+          "ci95_low": -0.06476,
+          "ci95_high": 0.20855,
+          "pct_effect_exact": 7.45
+        },
+        {
+          "term": "C(industry_major)[T.Construction]",
+          "coef": 0.2759,
+          "se": 0.06873,
+          "t": 4.014,
+          "p": 5.9674e-05,
+          "ci95_low": 0.14119,
+          "ci95_high": 0.41061,
+          "pct_effect_exact": 31.77
+        },
+        {
+          "term": "C(industry_major)[T.Educational Services]",
+          "coef": 0.09889,
+          "se": 0.06643,
+          "t": 1.489,
+          "p": 0.13656,
+          "ci95_low": -0.0313,
+          "ci95_high": 0.22909,
+          "pct_effect_exact": 10.39
+        },
+        {
+          "term": "C(industry_major)[T.Finance & Real Estate]",
+          "coef": 0.42989,
+          "se": 0.06672,
+          "t": 6.443,
+          "p": 1.1712e-10,
+          "ci95_low": 0.29912,
+          "ci95_high": 0.56066,
+          "pct_effect_exact": 53.71
+        },
+        {
+          "term": "C(industry_major)[T.Healthcare & Social Asst.]",
+          "coef": 0.16011,
+          "se": 0.06652,
+          "t": 2.407,
+          "p": 0.016092,
+          "ci95_low": 0.02973,
+          "ci95_high": 0.29049,
+          "pct_effect_exact": 17.36
+        },
+        {
+          "term": "C(industry_major)[T.Information & Tech]",
+          "coef": 0.33832,
+          "se": 0.07265,
+          "t": 4.657,
+          "p": 3.2153e-06,
+          "ci95_low": 0.19592,
+          "ci95_high": 0.48072,
+          "pct_effect_exact": 40.26
+        },
+        {
+          "term": "C(industry_major)[T.Manufacturing]",
+          "coef": 0.40476,
+          "se": 0.06596,
+          "t": 6.137,
+          "p": 8.4133e-10,
+          "ci95_low": 0.27549,
+          "ci95_high": 0.53404,
+          "pct_effect_exact": 49.89
+        },
+        {
+          "term": "C(industry_major)[T.Other / Not Reported]",
+          "coef": 0.36871,
+          "se": 0.119,
+          "t": 3.098,
+          "p": 0.0019455,
+          "ci95_low": 0.13548,
+          "ci95_high": 0.60195,
+          "pct_effect_exact": 44.59
+        },
+        {
+          "term": "C(industry_major)[T.Other Services]",
+          "coef": 0.03444,
+          "se": 0.07061,
+          "t": 0.488,
+          "p": 0.62568,
+          "ci95_low": -0.10395,
+          "ci95_high": 0.17284,
+          "pct_effect_exact": 3.5
+        },
+        {
+          "term": "C(industry_major)[T.Professional & Business Svcs]",
+          "coef": 0.35914,
+          "se": 0.06595,
+          "t": 5.446,
+          "p": 5.1512e-08,
+          "ci95_low": 0.22989,
+          "ci95_high": 0.48839,
+          "pct_effect_exact": 43.21
+        },
+        {
+          "term": "C(industry_major)[T.Public Administration]",
+          "coef": 0.39677,
+          "se": 0.06729,
+          "t": 5.896,
+          "p": 3.7251e-09,
+          "ci95_low": 0.26487,
+          "ci95_high": 0.52866,
+          "pct_effect_exact": 48.7
+        },
+        {
+          "term": "C(industry_major)[T.Transportation & Warehousing]",
+          "coef": 0.21264,
+          "se": 0.07122,
+          "t": 2.986,
+          "p": 0.0028287,
+          "ci95_low": 0.07305,
+          "ci95_high": 0.35222,
+          "pct_effect_exact": 23.69
+        },
+        {
+          "term": "C(industry_major)[T.Wholesale & Retail Trade]",
+          "coef": 0.17779,
+          "se": 0.06673,
+          "t": 2.664,
+          "p": 0.007715,
+          "ci95_low": 0.047,
+          "ci95_high": 0.30857,
+          "pct_effect_exact": 19.46
+        },
+        {
+          "term": "pot_exp",
+          "coef": 0.03021,
+          "se": 0.0018,
+          "t": 16.747,
+          "p": 5.9214e-63,
+          "ci95_low": 0.02667,
+          "ci95_high": 0.03374,
+          "pct_effect_exact": 3.07
+        },
+        {
+          "term": "pot_exp_sq",
+          "coef": -0.00049,
+          "se": 4e-05,
+          "t": -13.105,
+          "p": 3.1001e-39,
+          "ci95_low": -0.00056,
+          "ci95_high": -0.00041,
+          "pct_effect_exact": -0.05
+        },
+        {
+          "term": "female",
+          "coef": -0.15996,
+          "se": 0.0112,
+          "t": -14.283,
+          "p": 2.809e-46,
+          "ci95_low": -0.18192,
+          "ci95_high": -0.13801,
+          "pct_effect_exact": -14.78
+        },
+        {
+          "term": "married",
+          "coef": 0.13825,
+          "se": 0.01169,
+          "t": 11.827,
+          "p": 2.8312e-32,
+          "ci95_low": 0.11534,
+          "ci95_high": 0.16116,
+          "pct_effect_exact": 14.83
+        },
+        {
+          "term": "native_born",
+          "coef": 0.13197,
+          "se": 0.01573,
+          "t": 8.391,
+          "p": 4.8371e-17,
+          "ci95_low": 0.10114,
+          "ci95_high": 0.1628,
+          "pct_effect_exact": 14.11
+        },
+        {
+          "term": "ln_wkhp",
+          "coef": 1.14097,
+          "se": 0.02569,
+          "t": 44.41,
+          "p": 0.0,
+          "ci95_low": 1.09061,
+          "ci95_high": 1.19132,
+          "pct_effect_exact": 212.98
+        }
+      ]
+    },
+    {
+      "id": "M5",
+      "label": "Interactions (Edu \u00d7 Sex & Edu \u00d7 Exp)",
+      "formula": "ln_wage ~ C(edu_cat) * female + C(edu_cat) * pot_exp + pot_exp_sq + married + native_born + C(race_cat) + ln_wkhp + C(reg_cat)",
+      "weighted": true,
+      "cov_type": "HC3",
+      "n_obs": 28508,
+      "r2": 0.4291,
+      "adj_r2": 0.4285,
+      "aic": 65891.4,
+      "bic": 66147.4,
+      "rmse": 0.6879,
+      "f_stat": 270.15,
+      "f_pvalue": 0.0,
+      "coefficients": [
+        {
+          "term": "Intercept",
+          "coef": 5.83952,
+          "se": 0.11127,
+          "t": 52.479,
+          "p": 0.0,
+          "ci95_low": 5.62143,
+          "ci95_high": 6.05761,
+          "pct_effect_exact": null
+        },
+        {
+          "term": "C(edu_cat)[T.Less than High School]",
+          "coef": -0.25663,
+          "se": 0.08656,
+          "t": -2.965,
+          "p": 0.0030279,
+          "ci95_low": -0.42628,
+          "ci95_high": -0.08698,
+          "pct_effect_exact": -22.63
+        },
+        {
+          "term": "C(edu_cat)[T.Some College, No Degree]",
+          "coef": -0.02717,
+          "se": 0.04964,
+          "t": -0.547,
+          "p": 0.58415,
+          "ci95_low": -0.12446,
+          "ci95_high": 0.07012,
+          "pct_effect_exact": -2.68
+        },
+        {
+          "term": "C(edu_cat)[T.Associate Degree]",
+          "coef": 0.13577,
+          "se": 0.05831,
+          "t": 2.328,
+          "p": 0.019889,
+          "ci95_low": 0.02149,
+          "ci95_high": 0.25006,
+          "pct_effect_exact": 14.54
+        },
+        {
+          "term": "C(edu_cat)[T.Bachelor's Degree]",
+          "coef": 0.52908,
+          "se": 0.03977,
+          "t": 13.303,
+          "p": 2.2345e-40,
+          "ci95_low": 0.45113,
+          "ci95_high": 0.60704,
+          "pct_effect_exact": 69.74
+        },
+        {
+          "term": "C(edu_cat)[T.Graduate / Professional]",
+          "coef": 0.65903,
+          "se": 0.04409,
+          "t": 14.947,
+          "p": 1.6187e-50,
+          "ci95_low": 0.57262,
+          "ci95_high": 0.74545,
+          "pct_effect_exact": 93.29
+        },
+        {
+          "term": "C(race_cat)[T.Black (Non-Hispanic)]",
+          "coef": -0.16186,
+          "se": 0.02792,
+          "t": -5.797,
+          "p": 6.7649e-09,
+          "ci95_low": -0.21659,
+          "ci95_high": -0.10713,
+          "pct_effect_exact": -14.94
+        },
+        {
+          "term": "C(race_cat)[T.Hispanic / Latino]",
+          "coef": -0.1306,
+          "se": 0.02002,
+          "t": -6.523,
+          "p": 6.9143e-11,
+          "ci95_low": -0.16984,
+          "ci95_high": -0.09135,
+          "pct_effect_exact": -12.24
+        },
+        {
+          "term": "C(race_cat)[T.Asian (Non-Hispanic)]",
+          "coef": 0.04923,
+          "se": 0.02183,
+          "t": 2.255,
+          "p": 0.024132,
+          "ci95_low": 0.00644,
+          "ci95_high": 0.09202,
+          "pct_effect_exact": 5.05
+        },
+        {
+          "term": "C(race_cat)[T.Other / Multiracial (NH)]",
+          "coef": -0.14292,
+          "se": 0.02614,
+          "t": -5.467,
+          "p": 4.569e-08,
+          "ci95_low": -0.19415,
+          "ci95_high": -0.09168,
+          "pct_effect_exact": -13.32
+        },
+        {
+          "term": "C(reg_cat)[T.Middlesex / MetroWest]",
+          "coef": 0.02698,
+          "se": 0.01973,
+          "t": 1.367,
+          "p": 0.17151,
+          "ci95_low": -0.01169,
+          "ci95_high": 0.06565,
+          "pct_effect_exact": 2.73
+        },
+        {
+          "term": "C(reg_cat)[T.Essex / North Shore]",
+          "coef": -0.04269,
+          "se": 0.02227,
+          "t": -1.917,
+          "p": 0.055207,
+          "ci95_low": -0.08633,
+          "ci95_high": 0.00095,
+          "pct_effect_exact": -4.18
+        },
+        {
+          "term": "C(reg_cat)[T.Norfolk & Plymouth / South Shore]",
+          "coef": 0.00766,
+          "se": 0.02149,
+          "t": 0.356,
+          "p": 0.72155,
+          "ci95_low": -0.03446,
+          "ci95_high": 0.04978,
+          "pct_effect_exact": 0.77
+        },
+        {
+          "term": "C(reg_cat)[T.Bristol & Cape/Islands]",
+          "coef": -0.14181,
+          "se": 0.02425,
+          "t": -5.849,
+          "p": 4.9506e-09,
+          "ci95_low": -0.18933,
+          "ci95_high": -0.09429,
+          "pct_effect_exact": -13.22
+        },
+        {
+          "term": "C(reg_cat)[T.Central & Western MA]",
+          "coef": -0.15849,
+          "se": 0.02059,
+          "t": -7.698,
+          "p": 1.3806e-14,
+          "ci95_low": -0.19884,
+          "ci95_high": -0.11813,
+          "pct_effect_exact": -14.66
+        },
+        {
+          "term": "female",
+          "coef": -0.15953,
+          "se": 0.02551,
+          "t": -6.253,
+          "p": 4.0289e-10,
+          "ci95_low": -0.20953,
+          "ci95_high": -0.10952,
+          "pct_effect_exact": -14.75
+        },
+        {
+          "term": "C(edu_cat)[T.Less than High School]:female",
+          "coef": -0.01241,
+          "se": 0.05691,
+          "t": -0.218,
+          "p": 0.82739,
+          "ci95_low": -0.12395,
+          "ci95_high": 0.09913,
+          "pct_effect_exact": -1.23
+        },
+        {
+          "term": "C(edu_cat)[T.Some College, No Degree]:female",
+          "coef": -0.00699,
+          "se": 0.04092,
+          "t": -0.171,
+          "p": 0.86432,
+          "ci95_low": -0.0872,
+          "ci95_high": 0.07321,
+          "pct_effect_exact": -0.7
+        },
+        {
+          "term": "C(edu_cat)[T.Associate Degree]:female",
+          "coef": -0.04325,
+          "se": 0.0452,
+          "t": -0.957,
+          "p": 0.33868,
+          "ci95_low": -0.13184,
+          "ci95_high": 0.04535,
+          "pct_effect_exact": -4.23
+        },
+        {
+          "term": "C(edu_cat)[T.Bachelor's Degree]:female",
+          "coef": -0.05179,
+          "se": 0.03115,
+          "t": -1.662,
+          "p": 0.096441,
+          "ci95_low": -0.11285,
+          "ci95_high": 0.00927,
+          "pct_effect_exact": -5.05
+        },
+        {
+          "term": "C(edu_cat)[T.Graduate / Professional]:female",
+          "coef": -0.03072,
+          "se": 0.03281,
+          "t": -0.936,
+          "p": 0.34911,
+          "ci95_low": -0.09504,
+          "ci95_high": 0.03359,
+          "pct_effect_exact": -3.03
+        },
+        {
+          "term": "pot_exp",
+          "coef": 0.03172,
+          "se": 0.00282,
+          "t": 11.242,
+          "p": 2.5489e-29,
+          "ci95_low": 0.02619,
+          "ci95_high": 0.03725,
+          "pct_effect_exact": 3.22
+        },
+        {
+          "term": "C(edu_cat)[T.Less than High School]:pot_exp",
+          "coef": 0.00446,
+          "se": 0.00258,
+          "t": 1.729,
+          "p": 0.083773,
+          "ci95_low": -0.00059,
+          "ci95_high": 0.00951,
+          "pct_effect_exact": 0.45
+        },
+        {
+          "term": "C(edu_cat)[T.Some College, No Degree]:pot_exp",
+          "coef": 0.00391,
+          "se": 0.00171,
+          "t": 2.283,
+          "p": 0.022454,
+          "ci95_low": 0.00055,
+          "ci95_high": 0.00727,
+          "pct_effect_exact": 0.39
+        },
+        {
+          "term": "C(edu_cat)[T.Associate Degree]:pot_exp",
+          "coef": 0.00175,
+          "se": 0.00201,
+          "t": 0.871,
+          "p": 0.38354,
+          "ci95_low": -0.00219,
+          "ci95_high": 0.00569,
+          "pct_effect_exact": 0.18
+        },
+        {
+          "term": "C(edu_cat)[T.Bachelor's Degree]:pot_exp",
+          "coef": -0.00131,
+          "se": 0.00144,
+          "t": -0.904,
+          "p": 0.36607,
+          "ci95_low": -0.00414,
+          "ci95_high": 0.00153,
+          "pct_effect_exact": -0.13
+        },
+        {
+          "term": "C(edu_cat)[T.Graduate / Professional]:pot_exp",
+          "coef": 0.00149,
+          "se": 0.00161,
+          "t": 0.925,
+          "p": 0.35498,
+          "ci95_low": -0.00167,
+          "ci95_high": 0.00465,
+          "pct_effect_exact": 0.15
+        },
+        {
+          "term": "pot_exp_sq",
+          "coef": -0.00053,
+          "se": 5e-05,
+          "t": -11.294,
+          "p": 1.4048e-29,
+          "ci95_low": -0.00062,
+          "ci95_high": -0.00044,
+          "pct_effect_exact": -0.05
+        },
+        {
+          "term": "married",
+          "coef": 0.16769,
+          "se": 0.01222,
+          "t": 13.723,
+          "p": 7.4328e-43,
+          "ci95_low": 0.14374,
+          "ci95_high": 0.19164,
+          "pct_effect_exact": 18.26
+        },
+        {
+          "term": "native_born",
+          "coef": 0.14783,
+          "se": 0.01657,
+          "t": 8.923,
+          "p": 4.5463e-19,
+          "ci95_low": 0.11536,
+          "ci95_high": 0.18031,
+          "pct_effect_exact": 15.93
+        },
+        {
+          "term": "ln_wkhp",
+          "coef": 1.23858,
+          "se": 0.02742,
+          "t": 45.177,
+          "p": 0.0,
+          "ci95_low": 1.18484,
+          "ci95_high": 1.29231,
+          "pct_effect_exact": 245.07
+        }
+      ]
+    },
+    {
+      "id": "M6",
+      "label": "Pooled 2019\u20132024 Panel (+ Year FE)",
+      "formula": "ln_wage ~ C(edu_cat) + pot_exp + pot_exp_sq + female + married + native_born + C(race_cat) + ln_wkhp + C(ACS_YEAR)",
+      "weighted": true,
+      "cov_type": "HC3",
+      "n_obs": 139569,
+      "r2": 0.422,
+      "adj_r2": 0.4219,
+      "aic": 325540.4,
+      "bic": 325737.3,
+      "rmse": 0.7017,
+      "f_stat": 1987.79,
+      "f_pvalue": 0.0,
+      "coefficients": [
+        {
+          "term": "Intercept",
+          "coef": 5.99516,
+          "se": 0.05306,
+          "t": 112.997,
+          "p": 0.0,
+          "ci95_low": 5.89117,
+          "ci95_high": 6.09914,
+          "pct_effect_exact": null
+        },
+        {
+          "term": "C(edu_cat)[T.Less than High School]",
+          "coef": -0.13202,
+          "se": 0.01346,
+          "t": -9.812,
+          "p": 1.0021e-22,
+          "ci95_low": -0.1584,
+          "ci95_high": -0.10565,
+          "pct_effect_exact": -12.37
+        },
+        {
+          "term": "C(edu_cat)[T.Some College, No Degree]",
+          "coef": 0.11553,
+          "se": 0.00867,
+          "t": 13.332,
+          "p": 1.5029e-40,
+          "ci95_low": 0.09855,
+          "ci95_high": 0.13252,
+          "pct_effect_exact": 12.25
+        },
+        {
+          "term": "C(edu_cat)[T.Associate Degree]",
+          "coef": 0.18424,
+          "se": 0.01045,
+          "t": 17.626,
+          "p": 1.5697e-69,
+          "ci95_low": 0.16375,
+          "ci95_high": 0.20473,
+          "pct_effect_exact": 20.23
+        },
+        {
+          "term": "C(edu_cat)[T.Bachelor's Degree]",
+          "coef": 0.5482,
+          "se": 0.00757,
+          "t": 72.38,
+          "p": 0.0,
+          "ci95_low": 0.53336,
+          "ci95_high": 0.56305,
+          "pct_effect_exact": 73.01
+        },
+        {
+          "term": "C(edu_cat)[T.Graduate / Professional]",
+          "coef": 0.77301,
+          "se": 0.00805,
+          "t": 96.077,
+          "p": 0.0,
+          "ci95_low": 0.75724,
+          "ci95_high": 0.78878,
+          "pct_effect_exact": 116.63
+        },
+        {
+          "term": "C(race_cat)[T.Black (Non-Hispanic)]",
+          "coef": -0.15062,
+          "se": 0.0122,
+          "t": -12.345,
+          "p": 5.153e-35,
+          "ci95_low": -0.17453,
+          "ci95_high": -0.12671,
+          "pct_effect_exact": -13.98
+        },
+        {
+          "term": "C(race_cat)[T.Hispanic / Latino]",
+          "coef": -0.1488,
+          "se": 0.00925,
+          "t": -16.084,
+          "p": 3.3111e-58,
+          "ci95_low": -0.16694,
+          "ci95_high": -0.13067,
+          "pct_effect_exact": -13.83
+        },
+        {
+          "term": "C(race_cat)[T.Asian (Non-Hispanic)]",
+          "coef": 0.04622,
+          "se": 0.0107,
+          "t": 4.321,
+          "p": 1.553e-05,
+          "ci95_low": 0.02526,
+          "ci95_high": 0.06719,
+          "pct_effect_exact": 4.73
+        },
+        {
+          "term": "C(race_cat)[T.Other / Multiracial (NH)]",
+          "coef": -0.10839,
+          "se": 0.01268,
+          "t": -8.546,
+          "p": 1.2751e-17,
+          "ci95_low": -0.13325,
+          "ci95_high": -0.08353,
+          "pct_effect_exact": -10.27
+        },
+        {
+          "term": "C(ACS_YEAR)[T.2021]",
+          "coef": 0.01304,
+          "se": 0.00727,
+          "t": 1.793,
+          "p": 0.073043,
+          "ci95_low": -0.00122,
+          "ci95_high": 0.0273,
+          "pct_effect_exact": 1.31
+        },
+        {
+          "term": "C(ACS_YEAR)[T.2022]",
+          "coef": 0.00315,
+          "se": 0.00734,
+          "t": 0.429,
+          "p": 0.66787,
+          "ci95_low": -0.01123,
+          "ci95_high": 0.01753,
+          "pct_effect_exact": 0.32
+        },
+        {
+          "term": "C(ACS_YEAR)[T.2023]",
+          "coef": 0.00583,
+          "se": 0.00738,
+          "t": 0.79,
+          "p": 0.42968,
+          "ci95_low": -0.00863,
+          "ci95_high": 0.02028,
+          "pct_effect_exact": 0.58
+        },
+        {
+          "term": "C(ACS_YEAR)[T.2024]",
+          "coef": 0.01213,
+          "se": 0.00727,
+          "t": 1.668,
+          "p": 0.095332,
+          "ci95_low": -0.00212,
+          "ci95_high": 0.02639,
+          "pct_effect_exact": 1.22
+        },
+        {
+          "term": "pot_exp",
+          "coef": 0.03114,
+          "se": 0.00085,
+          "t": 36.524,
+          "p": 4.608e-292,
+          "ci95_low": 0.02946,
+          "ci95_high": 0.03281,
+          "pct_effect_exact": 3.16
+        },
+        {
+          "term": "pot_exp_sq",
+          "coef": -0.00049,
+          "se": 2e-05,
+          "t": -27.617,
+          "p": 6.9137e-168,
+          "ci95_low": -0.00052,
+          "ci95_high": -0.00045,
+          "pct_effect_exact": -0.05
+        },
+        {
+          "term": "female",
+          "coef": -0.20593,
+          "se": 0.005,
+          "t": -41.179,
+          "p": 0.0,
+          "ci95_low": -0.21574,
+          "ci95_high": -0.19613,
+          "pct_effect_exact": -18.61
+        },
+        {
+          "term": "married",
+          "coef": 0.16018,
+          "se": 0.00529,
+          "t": 30.279,
+          "p": 2.1881e-201,
+          "ci95_low": 0.14981,
+          "ci95_high": 0.17055,
+          "pct_effect_exact": 17.37
+        },
+        {
+          "term": "native_born",
+          "coef": 0.10333,
+          "se": 0.00766,
+          "t": 13.485,
+          "p": 1.9158e-41,
+          "ci95_low": 0.08831,
+          "ci95_high": 0.11834,
+          "pct_effect_exact": 10.89
+        },
+        {
+          "term": "ln_wkhp",
+          "coef": 1.17641,
+          "se": 0.01383,
+          "t": 85.058,
+          "p": 0.0,
+          "ci95_low": 1.14931,
+          "ci95_high": 1.20352,
+          "pct_effect_exact": 224.27
+        }
+      ]
+    }
+  ]
+}

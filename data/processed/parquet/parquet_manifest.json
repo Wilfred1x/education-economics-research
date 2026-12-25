@@ -1,0 +1,142 @@
+{
+  "layer": "Apache Parquet (Snappy) + Embedded DuckDB SQL",
+  "files": [
+    {
+      "source_csv": "earnings_by_age_edu_2024.csv",
+      "parquet_file": "parquet/earnings_by_age_edu_2024.parquet",
+      "rows": 24,
+      "cols": 14,
+      "csv_bytes": 3126,
+      "parquet_bytes": 10380
+    },
+    {
+      "source_csv": "earnings_by_industry_2024.csv",
+      "parquet_file": "parquet/earnings_by_industry_2024.parquet",
+      "rows": 13,
+      "cols": 14,
+      "csv_bytes": 1758,
+      "parquet_bytes": 9964
+    },
+    {
+      "source_csv": "earnings_by_occupation_2024.csv",
+      "parquet_file": "parquet/earnings_by_occupation_2024.parquet",
+      "rows": 8,
+      "cols": 15,
+      "csv_bytes": 1193,
+      "parquet_bytes": 9990
+    },
+    {
+      "source_csv": "earnings_by_race_edu_2024.csv",
+      "parquet_file": "parquet/earnings_by_race_edu_2024.parquet",
+      "rows": 30,
+      "cols": 14,
+      "csv_bytes": 4289,
+      "parquet_bytes": 11018
+    },
+    {
+      "source_csv": "earnings_by_sex_edu_ftfy_2024.csv",
+      "parquet_file": "parquet/earnings_by_sex_edu_ftfy_2024.parquet",
+      "rows": 12,
+      "cols": 14,
+      "csv_bytes": 1614,
+      "parquet_bytes": 9408
+    },
+    {
+      "source_csv": "econometric_model_comparison.csv",
+      "parquet_file": "parquet/econometric_model_comparison.parquet",
+      "rows": 6,
+      "cols": 9,
+      "csv_bytes": 577,
+      "parquet_bytes": 5990
+    },
+    {
+      "source_csv": "education_earnings_2024_ma_vs_us.csv",
+      "parquet_file": "parquet/education_earnings_2024_ma_vs_us.parquet",
+      "rows": 6,
+      "cols": 27,
+      "csv_bytes": 1678,
+      "parquet_bytes": 18163
+    },
+    {
+      "source_csv": "education_trends_2019_2024.csv",
+      "parquet_file": "parquet/education_trends_2019_2024.parquet",
+      "rows": 30,
+      "cols": 14,
+      "csv_bytes": 3732,
+      "parquet_bytes": 12009
+    },
+    {
+      "source_csv": "fred_annual_summary.csv",
+      "parquet_file": "parquet/fred_annual_summary.parquet",
+      "rows": 27,
+      "cols": 27,
+      "csv_bytes": 9378,
+      "parquet_bytes": 21728
+    },
+    {
+      "source_csv": "hypothesis_tests_2024.csv",
+      "parquet_file": "parquet/hypothesis_tests_2024.parquet",
+      "rows": 9,
+      "cols": 10,
+      "csv_bytes": 1043,
+      "parquet_bytes": 7370
+    },
+    {
+      "source_csv": "ma_college_scorecard_2024.csv",
+      "parquet_file": "parquet/ma_college_scorecard_2024.parquet",
+      "rows": 140,
+      "cols": 14,
+      "csv_bytes": 21403,
+      "parquet_bytes": 20225
+    },
+    {
+      "source_csv": "ma_puma_analysis_2024.csv",
+      "parquet_file": "parquet/ma_puma_analysis_2024.parquet",
+      "rows": 54,
+      "cols": 12,
+      "csv_bytes": 7676,
+      "parquet_bytes": 12833
+    },
+    {
+      "source_csv": "ma_qcew_counties_2024.csv",
+      "parquet_file": "parquet/ma_qcew_counties_2024.parquet",
+      "rows": 14,
+      "cols": 10,
+      "csv_bytes": 1145,
+      "parquet_bytes": 7425
+    },
+    {
+      "source_csv": "ma_qcew_industries_2024.csv",
+      "parquet_file": "parquet/ma_qcew_industries_2024.parquet",
+      "rows": 12,
+      "cols": 9,
+      "csv_bytes": 964,
+      "parquet_bytes": 6737
+    },
+    {
+      "source_csv": "ma_region_analysis_2024.csv",
+      "parquet_file": "parquet/ma_region_analysis_2024.parquet",
+      "rows": 6,
+      "cols": 11,
+      "csv_bytes": 689,
+      "parquet_bytes": 7594
+    },
+    {
+      "source_csv": "quantile_regression_results.csv",
+      "parquet_file": "parquet/quantile_regression_results.parquet",
+      "rows": 30,
+      "cols": 8,
+      "csv_bytes": 2258,
+      "parquet_bytes": 6684
+    },
+    {
+      "source_csv": "robustness_checks.csv",
+      "parquet_file": "parquet/robustness_checks.parquet",
+      "rows": 5,
+      "cols": 12,
+      "csv_bytes": 661,
+      "parquet_bytes": 8304
+    }
+  ],
+  "example_duckdb_query": "SELECT edu_tier, ftfy_median, us_bls_annualized_2024, ma_vs_us_ftfy_pct_diff FROM 'data/processed/parquet/education_earnings_2024_ma_vs_us.parquet' ORDER BY ftfy_median DESC;"
+}

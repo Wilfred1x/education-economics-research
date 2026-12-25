@@ -1,0 +1,16 @@
+{
+  "year": 2024,
+  "total_ma_population_weighted": 7136171,
+  "adults_25_plus_weighted": 5076428,
+  "prime_workers_2024_unweighted": 28508,
+  "prime_workers_2024_weighted": 2892638,
+  "ftfy_workers_2024_unweighted": 22821,
+  "ba_plus_share_pct_2024": 48.3,
+  "aa_share_pct_2024": 7.16,
+  "overall_median_prime_real2024": 72082.75,
+  "overall_mean_prime_real2024": 96258.0,
+  "overall_median_ftfy_real2024": 81220.0,
+  "puma_count_2024": 54,
+  "pooled_5yr_person_rows": 364507,
+  "pooled_5yr_prime_workers": 139569
+}

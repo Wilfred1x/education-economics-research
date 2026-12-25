@@ -1,0 +1,55 @@
+puma_code,puma_name,ma_region,ba_plus_share_pct,aa_share_pct,worker_n,worker_weighted,median_earnings,mean_earnings,median_hs,median_aa,median_ba
+901,"Norfolk County (Northwest)--Needham, Wellesley & Westwood",Norfolk & Plymouth / South Shore,82.27,3.31,513,44571,139799.93,191859.87,71067.5,,121830.0
+607,"Middlesex County--Lexington, Burlington & Wilmington",Middlesex / MetroWest,73.08,5.89,589,52977,131982.5,173729.1,65991.25,48414.54,132181.92
+606,Middlesex County (Southwest),Middlesex / MetroWest,73.97,3.33,499,44249,111677.5,144873.44,49324.23,,114874.78
+612,"Middlesex County--Watertown, Arlington & Belmont",Middlesex / MetroWest,76.32,4.9,609,50440,107232.35,139097.27,39956.11,64585.52,96983.45
+604,Middlesex County (West Central),Middlesex / MetroWest,71.22,4.75,561,53574,101525.0,134253.64,49928.05,73916.75,101525.0
+902,"Norfolk County--Brookline, Milton & Dedham",Norfolk & Plymouth / South Shore,77.63,2.63,539,48952,101525.0,146850.8,73847.35,,105465.81
+802,"Boston City--Back Bay, Beacon Hill, Charlestown, East Boston, Central & South End",Suffolk / Boston Metro,67.88,2.13,847,81203,101525.0,137842.84,45020.54,,101525.0
+613,Middlesex County--Newton & Waltham,Middlesex / MetroWest,70.85,4.32,614,60812,98479.25,126690.23,50597.9,59839.14,91372.5
+906,"Norfolk County (Southwest)--Franklin, Walpole & Foxborough",Norfolk & Plymouth / South Shore,59.31,8.54,661,57083,91372.5,110589.95,60915.0,74461.34,91474.02
+703,"Essex County (North)--Newburyport, Amesbury & North Andover",Essex / North Shore,59.92,8.42,513,49083,91372.5,116592.85,51197.61,61568.38,111677.5
+611,Middlesex County (East)--Cambridge,Middlesex / MetroWest,81.28,1.96,657,55325,91372.5,118914.48,55813.99,,96448.75
+601,Middlesex County (Northwest)--Outside Lowell,Middlesex / MetroWest,53.56,6.51,614,50614,91372.5,107438.99,60915.0,81220.0,91769.37
+1103,"Plymouth County (North)--Marshfield, Hingham & Scituate",Norfolk & Plymouth / South Shore,55.48,7.67,600,57920,91372.5,120737.03,70280.25,57324.3,101525.0
+608,"Middlesex County--Woburn, Melrose & Reading",Middlesex / MetroWest,59.65,6.06,776,76658,90357.25,113736.91,55637.82,67293.83,101409.34
+905,"Norfolk County (Central)--Norwood, Stoughton & Canton",Norfolk & Plymouth / South Shore,55.91,6.83,549,56188,87311.5,110993.44,54791.77,68329.4,99787.18
+803,Boston City--Dorchester & South Boston,Suffolk / Boston Metro,54.61,4.71,516,63298,83250.5,106634.51,45774.26,54184.38,100395.97
+603,"Middlesex County (Northeast)--Billerica, Tewksbury & Dracut",Middlesex / MetroWest,39.88,7.58,371,42980,81220.0,91260.05,60915.0,72518.77,100265.75
+503,Worcester County (East Central)--Outside Worcester City,Central & Western MA,57.58,7.1,729,69322,81220.0,107390.72,49006.71,38705.1,86515.53
+1102,"Plymouth County (West)--Bridgewater, Abington & Whitman",Norfolk & Plymouth / South Shore,41.86,10.85,516,55816,81220.0,96178.41,68088.75,65815.53,90357.25
+706,"Essex County (South Coastline)--Salem, Beverly & Gloucester",Essex / North Shore,54.78,8.25,713,62475,79189.5,109681.5,54448.3,64214.56,92465.85
+1001,"Bristol County--Attleboro, North Attleborough & Swansea",Bristol & Cape/Islands,41.95,9.77,440,56211,76143.75,87704.72,55838.75,62818.32,89769.47
+609,Middlesex County (East)--Malden & Medford,Middlesex / MetroWest,53.23,5.8,612,62936,76143.75,90905.24,42629.34,63767.48,91372.5
+1301,"Barnstable (East), Dukes & Nantucket Counties--Outer Cape Cod Towns",Bristol & Cape/Islands,58.18,10.36,284,41160,76143.75,97190.83,65185.02,57557.11,76143.75
+805,"Boston City--Hyde Park, Jamaica Plain, Roslindale & West Roxbury",Suffolk / Boston Metro,60.66,5.67,599,63625,76143.75,96713.7,40610.0,58685.08,81574.16
+1104,"Plymouth County (South)--Plymouth Town, Middleborough & Wareham",Norfolk & Plymouth / South Shore,41.42,7.15,529,61214,76143.75,86507.55,60915.0,60915.0,84323.22
+1201,Barnstable County (West)--Inner Cape Cod Towns & Barnstable Town City,Bristol & Cape/Islands,44.89,10.99,343,46046,71067.5,85780.04,60915.0,62304.05,81220.0
+610,Middlesex County (East)--Somerville & Everett,Middlesex / MetroWest,56.69,3.98,773,71102,71067.5,92274.86,46757.21,60915.0,73098.0
+704,"Essex County (Central)--Peabody, Danvers & Saugus",Essex / North Shore,46.01,8.26,700,70768,71067.5,91486.44,56867.49,63960.75,86328.31
+903,Norfolk County--Quincy,Norfolk & Plymouth / South Shore,53.94,5.58,403,48978,71067.5,83079.43,30457.5,60915.0,91372.5
+904,"Norfolk County (Northeast)--Weymouth, Braintree, Randolph & Cohasset",Norfolk & Plymouth / South Shore,46.65,7.2,585,64992,71067.5,93485.95,50762.5,60821.15,90538.05
+506,Worcester County (West Central)--Outside Worcester City,Central & Western MA,42.75,7.83,530,48737,71067.5,79451.09,45686.25,66722.23,88873.98
+301,Hampshire County (South)--Northampton,Central & Western MA,60.9,6.56,344,35927,69966.34,78900.91,45686.25,54466.02,54823.5
+507,Worcester County (South),Central & Western MA,35.89,8.95,669,70082,69037.0,78851.78,57884.81,65870.39,71067.5
+502,"Worcester County (Northeast)--Fitchburg, Leominster & Lunenburg",Central & Western MA,35.14,9.46,438,42469,65991.25,82111.4,52373.43,72015.07,81220.0
+1002,"Bristol County--Taunton, Easton & Mansfield",Bristol & Cape/Islands,37.84,8.78,587,66712,65991.25,83281.09,45686.25,63573.21,83943.84
+801,"Boston City--Allston, Brighton & Fenway",Suffolk / Boston Metro,69.21,2.63,439,43255,65991.25,75909.17,55360.81,,78174.25
+100,Berkshire County--Pittsfield,Central & Western MA,42.39,8.97,558,44970,64976.0,73826.57,50762.5,40818.04,71067.5
+403,Hampden County (East)--Chicopee,Central & Western MA,35.07,10.43,542,59488,60915.0,81541.4,50762.5,77007.6,81220.0
+701,Essex County (Northwest)--Haverhill & Methuen,Essex / North Shore,32.94,9.38,445,49200,60915.0,72142.6,48929.58,52666.09,81220.0
+605,Middlesex County--Framingham & Marlborough,Middlesex / MetroWest,43.09,4.32,417,46620,60915.0,78744.31,48474.45,68021.75,81220.0
+501,Worcester County (Northwest)--Gardner,Central & Western MA,34.05,10.88,503,40745,60915.0,79490.4,55838.75,63824.78,69734.98
+201,"Franklin & Hampshire (West, North, East) Counties",Central & Western MA,40.94,10.26,800,44100,58980.54,69016.56,45686.25,56854.0,62808.61
+401,Hampden County (West)--Westfield & Holyoke,Central & Western MA,31.45,12.56,594,57125,58884.5,68501.14,44030.06,60915.0,70103.66
+702,Essex County (West)--Lawrence & Andover,Essex / North Shore,34.4,6.15,388,49661,56089.54,85395.31,38579.5,65209.77,82103.86
+504,Worcester City (East),Central & Western MA,32.34,6.98,317,42319,55838.75,63233.73,47716.75,44902.31,58884.5
+402,Hampden County (Central)--Springfield,Central & Western MA,21.79,9.08,401,49750,55838.75,59990.92,48133.98,60915.0,65655.75
+1004,"Bristol County (South)--New Bedford, Dartmouth & Westport",Bristol & Cape/Islands,27.34,9.31,579,60155,54366.64,66755.53,49383.27,58124.24,60915.0
+602,Middlesex County--Lowell,Middlesex / MetroWest,25.25,7.13,380,46289,53849.78,62282.68,49841.72,49225.65,75566.11
+505,Worcester City (West),Central & Western MA,34.59,5.32,334,36424,52793.0,66241.97,43423.49,42531.83,70744.82
+806,"Suffolk County (North)--Revere, Chelsea & Winthrop",Suffolk / Boston Metro,29.14,5.58,478,54215,50762.5,72510.9,45686.25,50762.5,76143.75
+1101,Plymouth County--Brockton,Norfolk & Plymouth / South Shore,19.15,6.27,335,39769,50762.5,64103.34,49352.19,76143.75,65903.03
+1003,"Bristol County (Central)--Fall River, Somerset & Acushnet",Bristol & Cape/Islands,20.78,8.88,503,55015,50762.5,57494.95,47716.75,61720.85,69544.62
+705,Essex County--Lynn & Nahant,Essex / North Shore,24.43,4.7,341,39650,49747.25,62227.35,48732.0,60915.0,71067.5
+804,Boston City--Mattapan & Roxbury,Suffolk / Boston Metro,25.25,7.66,332,49389,48215.26,59542.67,40610.0,48683.19,55101.32

@@ -1,0 +1,10 @@
+comparison,group_a_n,group_b_n,mean_diff_usd,welch_t_level,p_value_level,log_diff,approx_pct_diff,welch_t_log,p_value_log
+Associate Degree vs. High School / GED,1946,4581,11698.39,7.52,6.8769e-14,0.2065,22.94,9.699,5.4487e-22
+"Associate Degree vs. Some College, No Degree",1946,3237,6814.47,4.148,3.4183e-05,0.1381,14.81,6.001,2.1177e-09
+Bachelor's Degree vs. Associate Degree,9075,1946,40218.65,23.364,7.9503e-115,0.3613,43.52,18.185,2.6269e-70
+Bachelor's Degree vs. High School / GED,9075,4581,51917.04,37.48,1.0947e-292,0.5678,76.44,37.515,4.7576e-288
+Graduate / Professional vs. Bachelor's Degree,8491,9075,28159.84,15.751,1.7345e-55,0.2297,25.82,17.474,8.5339e-68
+FTFY Male vs. Female (High School / GED),2205,1289,17122.49,,,0.2129,23.72,10.843,6.9992e-27
+FTFY Male vs. Female (Associate Degree),767,748,17315.17,,,0.2065,22.93,7.032,3.0699e-12
+FTFY Male vs. Female (Bachelor's Degree),4034,3449,39284.86,,,0.2815,32.51,18.256,7.1795e-73
+FTFY Male vs. Female (Graduate / Professional),3293,3772,54610.31,,,0.2878,33.35,17.563,1.6572e-67

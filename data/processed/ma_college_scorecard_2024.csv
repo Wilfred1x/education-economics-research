@@ -1,0 +1,141 @@
+unitid,name,city,ownership,predominant_degree,sector_group,student_size,pell_grant_rate,completion_rate_150pct,tuition_in_state,earnings_6yr_median,earnings_10yr_median,earnings_10yr_mean,pct_earning_gt_25k
+164368,Hult International Business School,Cambridge,Private Nonprofit,Bachelor's,Private Nonprofit — Bachelor's,618.0,0.0874,0.637,58860.0,67997.0,,,
+164447,American International College,Springfield,Private Nonprofit,Bachelor's,Private Nonprofit — Bachelor's,1017.0,0.4698,0.4195,45530.0,52005.0,66151.0,50000.0,0.783
+164465,Amherst College,Amherst,Private Nonprofit,Bachelor's,Private Nonprofit — Bachelor's,1911.0,0.2524,0.9324,73830.0,83643.0,95161.0,83300.0,0.811
+164492,Anna Maria College,Paxton,Private Nonprofit,Bachelor's,Private Nonprofit — Bachelor's,906.0,0.4083,0.46,45920.0,59329.0,67751.0,48100.0,0.773
+164535,Assabet Valley Regional Technical School,Marlborough,Public,Certificate,Public — Certificate,47.0,0.5319,0.4643,,75534.0,70787.0,41500.0,
+164562,Assumption University,Worcester,Private Nonprofit,Bachelor's,Private Nonprofit — Bachelor's,1669.0,0.2691,0.7411,53420.0,61798.0,73712.0,61300.0,0.893
+164580,Babson College,Wellesley,Private Nonprofit,Bachelor's,Private Nonprofit — Bachelor's,2728.0,0.1797,0.9227,58560.0,98525.0,138950.0,113300.0,0.927
+164614,Boston Baptist College,Boston,Private Nonprofit,Bachelor's,Private Nonprofit — Bachelor's,19.0,0.2093,0.4,14304.0,34923.0,42516.0,37500.0,0.54
+164632,Bay Path University,Longmeadow,Private Nonprofit,Bachelor's,Private Nonprofit — Bachelor's,1108.0,0.7137,0.4297,39061.0,52452.0,57958.0,44800.0,0.778
+164739,Bentley University,Waltham,Private Nonprofit,Bachelor's,Private Nonprofit — Bachelor's,4474.0,0.2004,0.8733,63390.0,92776.0,126427.0,95400.0,0.932
+164748,Berklee College of Music,Boston,Private Nonprofit,Bachelor's,Private Nonprofit — Bachelor's,7468.0,0.1828,0.7021,54000.0,33737.0,43451.0,38300.0,0.553
+164775,Berkshire Community College,Pittsfield,Public,Associate,Public — Associate,1358.0,0.4484,0.2544,5972.0,41205.0,44851.0,34900.0,0.594
+164872,Boston Architectural College,Boston,Private Nonprofit,Certificate,Private Nonprofit — Certificate,280.0,0.2406,0.3421,30216.0,60264.0,72049.0,50900.0,0.754
+164915,Boston Graduate School of Psychoanalysis Inc,Brookline,Private Nonprofit,Graduate,Private Nonprofit — Graduate,,,,,,,,
+164924,Boston College,Chestnut Hill,Private Nonprofit,Bachelor's,Private Nonprofit — Bachelor's,10085.0,0.1731,0.9032,73508.0,84203.0,112178.0,92500.0,0.908
+164988,Boston University,Boston,Private Nonprofit,Bachelor's,Private Nonprofit — Bachelor's,18248.0,0.2144,0.8907,71372.0,71021.0,89087.0,75900.0,0.872
+165015,Brandeis University,Waltham,Private Nonprofit,Bachelor's,Private Nonprofit — Bachelor's,3618.0,0.2004,0.8356,70957.0,61675.0,85519.0,69000.0,0.825
+165024,Bridgewater State University,Bridgewater,Public,Bachelor's,Public — Bachelor's,7829.0,0.3643,0.5272,12194.0,51943.0,61441.0,47900.0,0.788
+165033,Bristol Community College,Fall River,Public,Associate,Public — Associate,6083.0,0.5434,0.2287,5952.0,41632.0,47512.0,35100.0,0.584
+165060,Signature Healthcare Brockton Hospital School of Nursing,Brockton,Private Nonprofit,Certificate,Private Nonprofit — Certificate,146.0,0.5705,,,75263.0,75046.0,61800.0,0.873
+165112,Bunker Hill Community College,Boston,Public,Associate,Public — Associate,8612.0,0.4259,0.176,6288.0,45330.0,51734.0,39500.0,0.619
+165167,Cambridge College,Boston,Private Nonprofit,Bachelor's,Private Nonprofit — Bachelor's,532.0,0.4241,,14778.0,57649.0,58665.0,40000.0,0.7
+165194,Cape Cod Community College,West Barnstable,Public,Associate,Public — Associate,2911.0,0.4301,0.2312,6120.0,43436.0,48297.0,35900.0,0.607
+165255,Catherine Hinds Institute of Esthetics,Woburn,Private For-Profit,Certificate,Private For-Profit — Certificate,174.0,0.5114,0.9583,,35211.0,36616.0,35600.0,0.579
+165264,Laboure College of Healthcare,Milton,Private Nonprofit,Associate,Private Nonprofit — Associate,525.0,0.3849,,30637.0,79459.0,84123.0,58900.0,0.815
+165334,Clark University,Worcester,Private Nonprofit,Bachelor's,Private Nonprofit — Bachelor's,2214.0,0.2688,0.7673,61140.0,54643.0,67223.0,54700.0,0.796
+165495,Conway School of Landscape Design,Northampton,Private Nonprofit,Graduate,Private Nonprofit — Graduate,,,,,,,,
+165529,Curry College,Milton,Private Nonprofit,Bachelor's,Private Nonprofit — Bachelor's,1780.0,0.3695,0.5061,49420.0,56232.0,69321.0,51100.0,0.807
+165574,Dean College,Franklin,Private Nonprofit,Bachelor's,Private Nonprofit — Bachelor's,1089.0,0.3401,0.5342,48378.0,37436.0,47982.0,38100.0,0.604
+165608,Diman Regional Technical Institute,Fall River,Public,Certificate,Public — Certificate,17.0,0.0526,0.6471,,61747.0,72084.0,,
+165635,National Aviation Academy of New England,Concord,Private For-Profit,Certificate,Private For-Profit — Certificate,241.0,0.6272,0.7806,,71368.0,72372.0,60500.0,0.831
+165662,Emerson College,Boston,Private Nonprofit,Bachelor's,Private Nonprofit — Bachelor's,3870.0,0.1998,0.7877,59044.0,50055.0,67317.0,51200.0,0.769
+165671,Emmanuel College,Boston,Private Nonprofit,Bachelor's,Private Nonprofit — Bachelor's,1854.0,0.2918,0.6573,50694.0,56535.0,73794.0,54400.0,0.823
+165699,Endicott College,Beverly,Private Nonprofit,Bachelor's,Private Nonprofit — Bachelor's,3125.0,0.1643,0.7461,42650.0,60772.0,77059.0,56200.0,0.846
+165750,Rob Roy Academy-Fall River,Fall River,Private For-Profit,Certificate,Private For-Profit — Certificate,97.0,0.5592,0.8,,21103.0,28435.0,21400.0,0.284
+165802,Fisher College,Boston,Private Nonprofit,Bachelor's,Private Nonprofit — Bachelor's,1167.0,0.3952,0.3316,36724.0,45589.0,52749.0,39600.0,0.639
+165820,Fitchburg State University,Fitchburg,Public,Bachelor's,Public — Bachelor's,2752.0,0.3951,0.5397,11886.0,52170.0,63428.0,47400.0,0.774
+165866,Framingham State University,Framingham,Public,Bachelor's,Public — Bachelor's,2566.0,0.4313,0.4671,12220.0,51893.0,63249.0,49000.0,0.818
+165884,Benjamin Franklin Cummings Institute of Technology,Boston,Private Nonprofit,Certificate,Private Nonprofit — Certificate,483.0,0.4563,0.385,19900.0,50210.0,60106.0,46300.0,0.759
+165936,Gordon College,Wenham,Private Nonprofit,Bachelor's,Private Nonprofit — Bachelor's,1278.0,0.2648,0.6948,34300.0,48905.0,59863.0,47700.0,0.74
+165945,Gordon-Conwell Theological Seminary,South Hamilton,Private Nonprofit,Graduate,Private Nonprofit — Graduate,,,,,,,,
+165981,Greenfield Community College,Greenfield,Public,Associate,Public — Associate,1395.0,0.447,0.3722,5906.0,41076.0,47015.0,36300.0,0.63
+166018,Hampshire College,Amherst,Private Nonprofit,Bachelor's,Private Nonprofit — Bachelor's,839.0,0.4384,0.5449,61124.0,33653.0,47422.0,39900.0,0.601
+166027,Harvard University,Cambridge,Private Nonprofit,Bachelor's,Private Nonprofit — Bachelor's,7601.0,0.1993,0.9733,64796.0,97143.0,121957.0,139100.0,0.904
+166045,Hebrew College,Newton,Private Nonprofit,Graduate,Private Nonprofit — Graduate,0.0,,,,,,,
+166054,Hellenic College-Holy Cross Greek Orthodox School of Theology,Brookline,Private Nonprofit,Bachelor's,Private Nonprofit — Bachelor's,64.0,0.3721,0.4782,22490.0,48904.0,62251.0,,
+166124,College of the Holy Cross,Worcester,Private Nonprofit,Bachelor's,Private Nonprofit — Bachelor's,3106.0,0.1621,0.8686,68090.0,74703.0,100485.0,88600.0,0.931
+166133,Holyoke Community College,Holyoke,Public,Associate,Public — Associate,3591.0,0.4833,0.3196,6090.0,39076.0,44609.0,34900.0,0.602
+166391,Lasell University,Newton,Private Nonprofit,Bachelor's,Private Nonprofit — Bachelor's,1226.0,0.3488,0.618,28392.0,51572.0,64330.0,45700.0,0.752
+166407,Lawrence Memorial Hospital School of Nursing,Medford,Private Nonprofit,Associate,Private Nonprofit — Associate,174.0,0.5172,,28783.0,75175.0,87823.0,67200.0,0.88
+166452,Lesley University,Cambridge,Private Nonprofit,Bachelor's,Private Nonprofit — Bachelor's,1122.0,0.3621,0.5058,35822.0,45326.0,57844.0,40500.0,0.691
+166489,Longy School of Music of Bard College,Cambridge,Private Nonprofit,Certificate,Private Nonprofit — Certificate,10.0,0.1,0.617,,41557.0,54555.0,43700.0,0.648
+166498,Lowell Academy Hairstyling Institute,Lowell,Private For-Profit,Certificate,Private For-Profit — Certificate,66.0,0.53,0.7143,,36383.0,37383.0,26500.0,0.421
+166513,University of Massachusetts-Lowell,Lowell,Public,Bachelor's,Public — Bachelor's,11434.0,0.3416,0.6689,17664.0,67333.0,77989.0,57200.0,0.836
+166629,University of Massachusetts-Amherst,Amherst,Public,Bachelor's,Public — Bachelor's,23671.0,0.2316,0.8217,18487.0,66591.0,80486.0,57700.0,0.825
+166638,University of Massachusetts-Boston,Boston,Public,Bachelor's,Public — Bachelor's,11512.0,0.4806,0.5023,16558.0,58367.0,70597.0,53700.0,0.79
+166647,Massachusetts Bay Community College,Wellesley Hills,Public,Associate,Public — Associate,3837.0,0.3556,0.2144,5976.0,48165.0,55472.0,44900.0,0.724
+166656,Massachusetts College of Pharmacy and Health Sciences,Boston,Private Nonprofit,Bachelor's,Private Nonprofit — Bachelor's,3451.0,0.3477,0.6168,42480.0,79345.0,103156.0,106500.0,0.925
+166674,Massachusetts College of Art and Design,Boston,Public,Bachelor's,Public — Bachelor's,1831.0,0.3383,0.637,15860.0,41603.0,52923.0,40700.0,0.661
+166683,Massachusetts Institute of Technology,Cambridge,Private Nonprofit,Bachelor's,Private Nonprofit — Bachelor's,4535.0,0.2379,0.9607,64730.0,137488.0,152553.0,153600.0,0.914
+166692,Massachusetts Maritime Academy,Buzzards Bay,Public,Bachelor's,Public — Bachelor's,1395.0,0.219,0.7375,13340.0,88415.0,104098.0,96000.0,0.931
+166708,University of Massachusetts Chan Medical School,Worcester,Public,Graduate,Public — Graduate,,,,,,,198100.0,0.938
+166717,William James College,Newton,Private Nonprofit,Bachelor's,Private Nonprofit — Bachelor's,39.0,0.5385,,,,,,
+166805,Massachusetts School of Barbering,Quincy,Private For-Profit,Certificate,Private For-Profit — Certificate,44.0,0.4779,0.7955,,29669.0,28638.0,,
+166823,Massasoit Community College,Brockton,Public,Associate,Public — Associate,4235.0,0.3402,0.2199,5472.0,43755.0,50480.0,38800.0,0.625
+166850,Merrimack College,North Andover,Private Nonprofit,Bachelor's,Private Nonprofit — Bachelor's,3916.0,0.2106,0.6956,55852.0,59182.0,74412.0,62200.0,0.882
+166869,MGH Institute of Health Professions,Boston,Private Nonprofit,Bachelor's,Private Nonprofit — Bachelor's,164.0,0.0,,,91771.0,89549.0,,
+166887,Middlesex Community College,Bedford,Public,Associate,Public — Associate,5412.0,0.2461,0.244,6168.0,47241.0,54021.0,39200.0,0.657
+166911,Montserrat College of Art,Beverly,Private Nonprofit,Bachelor's,Private Nonprofit — Bachelor's,226.0,0.3744,0.5834,42520.0,37650.0,40733.0,28800.0,0.605
+166939,Mount Holyoke College,South Hadley,Private Nonprofit,Bachelor's,Private Nonprofit — Bachelor's,2169.0,0.2576,0.8345,68054.0,51668.0,66117.0,53900.0,0.825
+166957,Mount Wachusett Community College,Gardner,Public,Associate,Public — Associate,3059.0,0.4997,0.2802,6350.0,43730.0,46748.0,36400.0,0.615
+167039,Rob Roy Academy-New Bedford,New Bedford,Private For-Profit,Certificate,Private For-Profit — Certificate,15.0,0.6,0.7879,,24662.0,31145.0,,0.246
+167057,The New England Conservatory of Music,Boston,Private Nonprofit,Bachelor's,Private Nonprofit — Bachelor's,393.0,0.1093,0.7389,63410.0,33129.0,40481.0,41200.0,0.529
+167093,New England College of Optometry,Boston,Private Nonprofit,Bachelor's,Private Nonprofit — Bachelor's,,,,,,,95600.0,0.93
+167215,New England Law-Boston,Boston,Private Nonprofit,Graduate,Private Nonprofit — Graduate,,,,,,,85200.0,0.881
+167260,Nichols College,Dudley,Private Nonprofit,Bachelor's,Private Nonprofit — Bachelor's,1163.0,0.3185,0.5813,44950.0,57055.0,66716.0,53500.0,0.818
+167288,Massachusetts College of Liberal Arts,North Adams,Public,Bachelor's,Public — Bachelor's,713.0,0.4257,0.5092,12748.0,41853.0,52507.0,38300.0,0.684
+167297,North Bennet Street School,Boston,Private Nonprofit,Certificate,Private Nonprofit — Certificate,155.0,0.1875,0.8333,,52882.0,53769.0,42200.0,0.636
+167312,North Shore Community College,Danvers,Public,Associate,Public — Associate,4393.0,0.3827,0.2089,5448.0,46305.0,51866.0,38600.0,0.621
+167358,Northeastern University,Boston,Private Nonprofit,Bachelor's,Private Nonprofit — Bachelor's,17326.0,0.1599,0.9061,69289.0,86147.0,99371.0,74200.0,0.876
+167376,Northern Essex Community College,Haverhill,Public,Associate,Public — Associate,3685.0,0.4308,0.2359,7452.0,44019.0,49727.0,37200.0,0.614
+167394,College of Our Lady of the Elms,Chicopee,Private Nonprofit,Bachelor's,Private Nonprofit — Bachelor's,949.0,0.4561,0.6552,44626.0,58888.0,64534.0,49600.0,0.778
+167525,Quincy College,Quincy,Public,Associate,Public — Associate,2300.0,0.3842,0.1585,9186.0,49859.0,55527.0,45600.0,0.681
+167534,Quinsigamond Community College,Worcester,Public,Associate,Public — Associate,6447.0,0.4519,0.2238,6376.0,44885.0,51435.0,39200.0,0.661
+167598,Regis College,Weston,Private Nonprofit,Bachelor's,Private Nonprofit — Bachelor's,956.0,0.3534,0.7162,51420.0,72801.0,69534.0,56800.0,0.811
+167631,Roxbury Community College,Roxbury Crossing,Public,Associate,Public — Associate,1977.0,0.5978,0.3155,7755.0,44473.0,46578.0,37600.0,0.631
+167677,Saint John's Seminary,Brighton,Private Nonprofit,Bachelor's,Private Nonprofit — Bachelor's,7.0,0.0,,31561.0,,,,
+167729,Salem State University,Salem,Public,Bachelor's,Public — Bachelor's,4291.0,0.4142,0.4933,12708.0,54506.0,62762.0,47100.0,0.748
+167783,Simmons University,Boston,Private Nonprofit,Bachelor's,Private Nonprofit — Bachelor's,1670.0,0.3994,0.7485,48240.0,68566.0,79784.0,58400.0,0.8
+167835,Smith College,Northampton,Private Nonprofit,Bachelor's,Private Nonprofit — Bachelor's,2544.0,0.2205,0.8739,67448.0,50855.0,69936.0,51100.0,0.764
+167871,Southeastern Technical Institute,South Easton,Public,Certificate,Public — Certificate,260.0,0.3236,0.7018,,50125.0,55272.0,44800.0,0.684
+167899,Springfield College,Springfield,Private Nonprofit,Bachelor's,Private Nonprofit — Bachelor's,1751.0,0.2466,0.7239,46700.0,54595.0,59623.0,48500.0,0.796
+167905,Springfield Technical Community College,Springfield,Public,Associate,Public — Associate,4759.0,0.5776,0.3407,6004.0,41085.0,45410.0,36500.0,0.6
+167987,University of Massachusetts-Dartmouth,North Dartmouth,Public,Bachelor's,Public — Bachelor's,5221.0,0.4135,0.507,16233.0,54765.0,68878.0,51500.0,0.803
+167996,Stonehill College,Easton,Private Nonprofit,Bachelor's,Private Nonprofit — Bachelor's,2528.0,0.1918,0.7488,59300.0,65519.0,84633.0,66800.0,0.927
+168005,Suffolk University,Boston,Private Nonprofit,Bachelor's,Private Nonprofit — Bachelor's,4268.0,0.3608,0.5979,49556.0,61984.0,75345.0,59900.0,0.834
+168032,Rob Roy Academy-Taunton,Taunton,Private For-Profit,Certificate,Private For-Profit — Certificate,23.0,0.375,0.7419,,,25128.0,22800.0,0.301
+168148,Tufts University,Medford,Private Nonprofit,Bachelor's,Private Nonprofit — Bachelor's,7061.0,0.1448,0.9356,73616.0,81127.0,89187.0,103300.0,0.89
+168218,Wellesley College,Wellesley,Private Nonprofit,Bachelor's,Private Nonprofit — Bachelor's,2300.0,0.2472,0.9119,70144.0,62408.0,90458.0,71800.0,0.853
+168227,Wentworth Institute of Technology,Boston,Private Nonprofit,Bachelor's,Private Nonprofit — Bachelor's,3747.0,0.2933,0.6575,45460.0,78977.0,94995.0,67300.0,0.875
+168254,Western New England University,Springfield,Private Nonprofit,Bachelor's,Private Nonprofit — Bachelor's,2603.0,0.3112,0.6383,49490.0,64914.0,81107.0,61300.0,0.867
+168263,Westfield State University,Westfield,Public,Bachelor's,Public — Bachelor's,3615.0,0.3925,0.5145,12616.0,52677.0,63082.0,48900.0,0.818
+168281,Wheaton College (Massachusetts),Norton,Private Nonprofit,Bachelor's,Private Nonprofit — Bachelor's,1773.0,0.2622,0.7261,65700.0,51029.0,71967.0,55500.0,0.81
+168342,Williams College,Williamstown,Private Nonprofit,Bachelor's,Private Nonprofit — Bachelor's,2076.0,0.1617,0.9444,72510.0,78699.0,95954.0,89800.0,0.831
+168421,Worcester Polytechnic Institute,Worcester,Private Nonprofit,Bachelor's,Private Nonprofit — Bachelor's,5447.0,0.1459,0.8984,63246.0,93116.0,113513.0,84600.0,0.929
+168430,Worcester State University,Worcester,Public,Bachelor's,Public — Bachelor's,3930.0,0.3428,0.5929,12344.0,55136.0,65784.0,52400.0,0.804
+217606,Northpoint Bible College,Haverhill,Private Nonprofit,Bachelor's,Private Nonprofit — Bachelor's,86.0,0.5843,0.3636,14160.0,33448.0,44520.0,33500.0,0.55
+369002,Massachusetts School of Law,Andover,Private Nonprofit,Graduate,Private Nonprofit — Graduate,,,,,,,,
+373678,New England Hair Academy,Malden,Private For-Profit,Certificate,Private For-Profit — Certificate,87.0,0.379,0.7227,,29484.0,31091.0,24900.0,0.365
+373696,Rob Roy Academy-Worcester,Worcester,Private For-Profit,Certificate,Private For-Profit — Certificate,109.0,0.5176,0.8028,,30885.0,30890.0,23700.0,0.411
+373711,Upper Cape Cod Regional Technical School,Bourne,Public,Certificate,Public — Certificate,70.0,0.4568,0.8095,,68330.0,71936.0,,
+382416,Greater Lowell Technical School,Tyngsboro,Public,Certificate,Public — Certificate,80.0,0.3452,0.8,,67756.0,78185.0,58800.0,0.855
+407179,Empire Beauty School-Malden,Malden,Private For-Profit,Certificate,Private For-Profit — Certificate,95.0,0.5906,0.7368,,25623.0,32104.0,22000.0,0.327
+410964,EINE Inc,Tewksbury,Private For-Profit,Certificate,Private For-Profit — Certificate,47.0,0.3293,0.8667,,,40687.0,,
+412535,Shawsheen Valley School of Practical Nursing,Billerica,Public,Certificate,Public — Certificate,37.0,0.4651,0.814,,80121.0,77527.0,,
+414124,Motoring Technical Training Institute,Seekonk,Private For-Profit,Certificate,Private For-Profit — Certificate,312.0,0.4751,0.8862,,46712.0,50283.0,34600.0,0.571
+419095,Charles H McCann Technical School,North Adams,Public,Certificate,Public — Certificate,41.0,0.2388,0.9214,,46275.0,44105.0,,
+429128,Urban College of Boston,Boston,Private Nonprofit,Associate,Private Nonprofit — Associate,438.0,0.2879,,7608.0,38176.0,37211.0,27200.0,0.489
+433040,Monty Tech,Fitchburg,Public,Certificate,Public — Certificate,48.0,0.625,0.7794,,72471.0,66820.0,,
+434344,COLLECTIV Academy-Worcester,Worcester,Private For-Profit,Certificate,Private For-Profit — Certificate,192.0,0.482,0.8257,,36401.0,32595.0,,
+436599,FINE Mortuary College,Norwood,Private For-Profit,Associate,Private For-Profit — Associate,185.0,0.5161,,19650.0,55065.0,62057.0,,
+441982,Franklin W Olin College of Engineering,Needham,Private Nonprofit,Bachelor's,Private Nonprofit — Bachelor's,377.0,0.1881,0.9641,69378.0,112623.0,138832.0,,
+445647,Spa Tech Institute-Westboro,Westborough,Private For-Profit,Certificate,Private For-Profit — Certificate,182.0,0.5214,0.85,,34371.0,34472.0,27800.0,0.447
+445656,Spa Tech Institute-Plymouth,Plymouth,Private For-Profit,Certificate,Private For-Profit — Certificate,233.0,0.4971,0.8621,,34371.0,34472.0,27800.0,0.447
+451255,DiGrigoli School of Cosmetology,West Springfield,Private For-Profit,Certificate,Private For-Profit — Certificate,21.0,0.0741,0.6558,,25220.0,34570.0,,
+457615,Blackstone Valley Vocational Regional School District,Upton,Public,Certificate,Public — Certificate,42.0,0.3333,,,73144.0,68400.0,,
+459408,Tri County Regional Vocational Technical High School,Franklin,Public,Certificate,Public — Certificate,72.0,0.2222,0.8211,,74097.0,69316.0,,
+468963,New England Tractor Trailer Training School of Massachusetts,North Andover,Private For-Profit,Certificate,Private For-Profit — Certificate,430.0,0.7846,0.7381,,56746.0,57895.0,42500.0,0.664
+475273,Springfield College-Regional Online and Continuing Education,Springfield,Private Nonprofit,Bachelor's,Private Nonprofit — Bachelor's,176.0,0.5909,,,54595.0,59623.0,48500.0,0.796
+476735,Alexander Academy,Lunenburg,Private For-Profit,Certificate,Private For-Profit — Certificate,39.0,0.5918,0.6316,,25717.0,33440.0,,
+482705,Northeastern University Professional Programs,Boston,Private Nonprofit,Bachelor's,Private Nonprofit — Bachelor's,1802.0,0.1358,,,86147.0,99371.0,74200.0,0.876
+484057,Jupiter Beauty Academy,Boston,Private For-Profit,Certificate,Private For-Profit — Certificate,201.0,0.2966,0.8842,,,,,
+494542,Sattler College,Boston,Private Nonprofit,Bachelor's,Private Nonprofit — Bachelor's,57.0,0.0,0.7429,787.0,,,,
+497499,Technology Learning Center,Oxford,Private For-Profit,Certificate,Private For-Profit — Certificate,31.0,0.0649,,,,,,
+497888,Spa Tech Institute-North Andover,North Andover,Private For-Profit,Certificate,Private For-Profit — Certificate,118.0,0.6272,,,34371.0,34472.0,27800.0,0.447
+12429201,Thomas Aquinas College - New England,Northfield,Private Nonprofit,Not Classified,Private Nonprofit — Not Classified,,,,31000.0,48287.0,59595.0,45900.0,0.699
+13017405,Porter and Chester Institute of Worcester,Worcester,Private For-Profit,Not Classified,Private For-Profit — Not Classified,,,,15856.0,45128.0,48942.0,42200.0,0.72
+13017408,Porter and Chester Institute - Brockton,Brockton,Private For-Profit,Not Classified,Private For-Profit — Not Classified,,,,15856.0,45128.0,48942.0,42200.0,0.72
+13017409,Porter and Chester Institute - Chicopee,Chicopee,Private For-Profit,Not Classified,Private For-Profit — Not Classified,,,,15856.0,45128.0,48942.0,42200.0,0.72
+18908801,Bard College - Holyoke Microcollege,Holyoke,Private Nonprofit,Not Classified,Private Nonprofit — Not Classified,,,,,41557.0,54555.0,43700.0,0.648
