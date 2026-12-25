@@ -55,7 +55,7 @@ export function MethodologyPage() {
           Difference between specifications: <strong>{rec.delta_pp.toFixed(2)} percentage points</strong>.
         </p>
         <p className="text-[13px] text-[#A3B0C2] leading-relaxed rounded-lg bg-[#262116] border border-[#5E471A] px-3.5 py-2.5">
-          <strong>Why two confidence intervals appear for +9.52%:</strong> The reconciliation card above and Model R4 report the <strong>80-replicate Census SDR</strong> interval <strong>[+4.99%, +14.25%]</strong> (SE = 0.021569, z = 1.96). The 6-state New England comparison table reports <strong>[+4.27%, +15.03%]</strong> (implied SE ≈ 0.02505, inherited from the harmonized cross-state comparison table without a stored <code>se_type</code> field). Point estimates (+9.52%), sample (n = 28,508), and R² (0.4218) are identical.
+          <strong>Why two confidence intervals appear for +9.52%:</strong> Both intervals are verified from repository code for the identical no-region-FE spec (+9.52%, β = 0.090944, n = 28,508, R² = 0.4218): the reconciliation card above and Model R4 report the <strong>official 80-replicate Census SDR</strong> interval <strong>[+4.99%, +14.25%]</strong> (<code>SE = 0.02157</code>, z = 1.96). The 6-state New England comparison table (<code>scripts/09_replicate_weights_and_ne.py</code>) uses <strong>HC3 robust standard errors</strong> across all six states, giving <strong>[+4.27%, +15.03%]</strong> (implied SE ≈ 0.02505, z = 1.96).
         </p>
       </section>
 
@@ -84,12 +84,12 @@ export function MethodologyPage() {
               <tr>
                 <td className="p-3 font-medium text-[#E6E9EF]">2024 MA adults aged 25–64 (employment model)</td>
                 <td className="p-3 text-right">{fmtInt(v4.meta.sample_sizes.ma_2024_age_25_64_all)}</td>
-                <td className="p-3 text-[#A3B0C2]">Employment probability models (LPM &amp; Logit)</td>
+                <td className="p-3 text-[#A3B0C2]">LPM (PWGTP-weighted, 80-rep SDR) &amp; Logit (unweighted MLE)</td>
               </tr>
               <tr>
-                <td className="p-3 font-medium text-[#E6E9EF]">2024 MA working adults aged 25–64 (positive wages)</td>
+                <td className="p-3 font-medium text-[#E6E9EF]">2024 MA working adults aged 25–64 (wagp_real2024 ≥ $1,000)</td>
                 <td className="p-3 text-right font-semibold">{fmtInt(v4.meta.sample_sizes.ma_2024_prime_workers_n)}</td>
-                <td className="p-3 text-[#A3B0C2]">Primary earnings regression sample (M1–M3)</td>
+                <td className="p-3 text-[#A3B0C2]">Employed, known edu_tier, real 2024 wage ≥ $1,000 (not nominal WAGP)</td>
               </tr>
               <tr>
                 <td className="p-3 font-medium text-[#E6E9EF]">2024 MA full-time, full-year workers</td>
@@ -105,7 +105,7 @@ export function MethodologyPage() {
           </table>
         </div>
         <p className="text-[13px] text-[#A3B0C2]">
-          Additional integrated sources: BEA 2024 Regional Price Parities (all 50 states + D.C.), U.S. Department of Education College Scorecard (tuition and borrower debt medians), and 2024 ACS 1-Year state-level socioeconomic indicators.
+          Additional integrated sources (via FRED &amp; data.gov): U.S. Census CPS ASEC real median household income (MEHOINUS{'{ST}'}A672N, constant 2025 C-CPI-U dollars), BEA 2024 Regional Price Parities ({'{ST}'}RPPALL, U.S. = 100), BLS LAUS unemployment ({'{ST}'}UR) &amp; LFP (LBSSA{'{FIPS}'}), Census ACS 1-Year BA+ share (GCT1502{'{ST}'}), and U.S. Dept. of Education College Scorecard (140 MA institutions; latest.* snapshot—missing values: tuition 47, Pell 13, median debt 26, 10-yr earnings 14, 150% completion 27; API returns no vintage-year metadata).
         </p>
       </section>
 
