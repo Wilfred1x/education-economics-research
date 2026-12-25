@@ -1,7 +1,7 @@
 cff-version: 1.2.0
-message: "If you use this software, data pipeline, or manuscript, please cite it as below."
-title: "Completing the Associate Degree: Earnings, Employment, and Regional Mobility in Massachusetts and New England (2019-2024)"
-version: 3.0.0
+message: "If you use this software, data pipeline, or working paper, please cite it as below."
+title: "Completing the Associate Degree: Earnings, Employment, and Regional Purchasing Power in Massachusetts and the United States (2019-2024)"
+version: 4.0.0
 date-released: 2026-12-25
 license: MIT
 authors:
@@ -10,9 +10,9 @@ keywords:
   - applied economics
   - educational attainment
   - associate degree
-  - Massachusetts
-  - New England
   - ACS PUMS
-  - successive difference replication
-  - labor economics
-  - community college completion
+  - SDR replicate weights
+  - regional price parity
+  - Massachusetts
+repository-code: "https://github.com/Wilfred1x/education-economics-research"
+url: "https://wilfred1x.github.io/education-economics-research/"
