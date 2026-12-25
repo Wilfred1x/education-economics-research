@@ -112,10 +112,10 @@ def main() -> None:
     m1 = smf.wls(f1, data=df24, weights=df24["w_norm"]).fit(cov_type="HC3")
     models_out.append(extract_model_summary("M1", "Baseline Mincer (Linear Schooling)", f1, m1))
 
-    # Model 2: Categorical Education (Sheepskin Indicators)
+    # Model 2: Categorical Education (Credential Indicators)
     f2 = "ln_wage ~ C(edu_cat) + pot_exp + pot_exp_sq"
     m2 = smf.wls(f2, data=df24, weights=df24["w_norm"]).fit(cov_type="HC3")
-    models_out.append(extract_model_summary("M2", "Categorical Education (Sheepskin)", f2, m2))
+    models_out.append(extract_model_summary("M2", "Categorical Education (Credential Indicators)", f2, m2))
 
     # Model 3: Extended Demographics + Hours + Region
     f3 = "ln_wage ~ C(edu_cat) + pot_exp + pot_exp_sq + female + married + native_born + C(race_cat) + ln_wkhp + C(reg_cat)"
