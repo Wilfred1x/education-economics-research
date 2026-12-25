@@ -9,9 +9,9 @@ type FindingsSub = 'earnings' | 'subgroups' | 'stability' | 'new-england'
 
 const SUB_TABS: { id: FindingsSub; label: string }[] = [
   { id: 'earnings', label: 'Earnings & Employment' },
-  { id: 'subgroups', label: 'Population Groups' },
-  { id: 'stability', label: 'Model Stability' },
-  { id: 'new-england', label: 'New England Comparison' },
+  { id: 'subgroups', label: 'Appendix: 27 Subgroups' },
+  { id: 'stability', label: 'Supplementary: Model Stability' },
+  { id: 'new-england', label: 'Supplementary: New England' },
 ]
 
 export function FindingsPage({ initialSub }: { initialSub?: string }) {
@@ -189,7 +189,7 @@ export function FindingsPage({ initialSub }: { initialSub?: string }) {
             </div>
           </div>
 
-          <Callout tone="navy" title="Percentage vs. percentage points">
+          <div className="rounded-xl bg-[#1C222B] border border-[#2D3543] p-5 sm:p-6 shadow-none space-y-4"><h2 className="text-[20px] font-bold text-[#E6E9EF]">Comparing Three Earnings Specifications (2024 MA)</h2><div className="overflow-x-auto"><table className="w-full text-left border-collapse text-[14px]"><thead><tr className="border-b border-[#2D3543] text-[#A3B0C2]"><th className="py-2.5 pr-4 font-semibold">Specification</th><th className="py-2.5 px-4 font-semibold">AA vs. High School / GED</th><th className="py-2.5 px-4 font-semibold">AA vs. Some College</th><th className="py-2.5 pl-4 font-semibold">Sample &amp; R²</th></tr></thead><tbody className="divide-y divide-[#252C38] tabular-nums text-[#E6E9EF]"><tr><td className="py-2.5 pr-4 font-medium">Annual earnings (M3 / R1, WLS + SDR-80)</td><td className="py-2.5 px-4">+17.69% [+12.12%, +23.53%]</td><td className="py-2.5 px-4 text-[#4FC3B9] font-semibold">+9.94% [+5.35%, +14.74%]</td><td className="py-2.5 pl-4 text-[#A3B0C2]">N = 28,508 · R² = 0.4285</td></tr><tr><td className="py-2.5 pr-4 font-medium">Hourly earnings (R6, ln_hourly, SDR-80)</td><td className="py-2.5 px-4">+16.94% [+11.93%, +22.18%]</td><td className="py-2.5 px-4 text-[#4FC3B9] font-semibold">+9.81% [+5.62%, +14.17%]</td><td className="py-2.5 pl-4 text-[#A3B0C2]">N = 28,508 · R² = 0.2402</td></tr><tr><td className="py-2.5 pr-4 font-medium">Full-time, full-year (R5, WKHP ≥ 35, WKWN ≥ 50)</td><td className="py-2.5 px-4">+15.27% [+10.34%, +20.41%]</td><td className="py-2.5 px-4 text-[#E8B856] font-semibold">+7.44% [+3.50%, +11.52%]</td><td className="py-2.5 pl-4 text-[#A3B0C2]">N = 22,821 · R² = 0.3117</td></tr></tbody></table></div><p className="text-[13px] text-[#A3B0C2] leading-relaxed border-t border-[#252C38] pt-3">Controlling for work intensity narrows the associate degree gap: annual and hourly models yield +9.94% and +9.81% over some college, whereas restricting to full-time, full-year workers lowers it to +7.44%—indicating that part of the annual difference reflects hours and weeks worked rather than hourly pay alone. Adding continuous weeks worked (WKWN/WKW) directly as a regression control requires raw Census PUMS .csv.gz microdata with replicate weights (not stored in this repository); those estimates are intentionally omitted rather than fabricated. Any BLS weekly-earnings comparison shown in this project is contextual only, not a harmonized ACS PUMS estimate.</p></div><Callout tone="navy" title="Percentage vs. percentage points">
             Earnings gaps are reported as <strong>relative percentages (%)</strong>—for example, +9.94% higher pay. Employment gaps are reported in <strong>percentage points (pp)</strong>—the direct arithmetic difference in employment probability between two groups.
           </Callout>
 
