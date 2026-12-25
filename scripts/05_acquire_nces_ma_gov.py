@@ -13,16 +13,13 @@ Outputs:
   data/processed/ma_qcew_counties_2024.csv
   data/processed/ma_qcew_industries_2024.csv
 """
-import csv
 import hashlib
 import io
 import json
 import time
-import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 
-import numpy as np
 import pandas as pd
 
 UA = "Mozilla/5.0 (compatible; Google-Agent; +https://developers.google.com/crawling/docs/crawlers-fetchers/google-agent)"
