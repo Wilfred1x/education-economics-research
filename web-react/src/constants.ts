@@ -17,8 +17,10 @@ export const ROUTES: { id: RouteId; label: string; description: string }[] = [
   { id: 'about', label: 'About', description: 'Author background and research focus' },
 ]
 
-export const V4_PDF_URL = platformData.links.drive_pdf
-export const BRIEF1_PDF_URL = platformData.links.drive_pdf
+export const PLATFORM_VERSION = '5.1.0'
+export const MANUSCRIPT_VERSION = '4.0.0'
+export const V4_PDF_URL = 'https://drive.google.com/file/d/1eGjchLYF5JC_AW270L4RI996EmBBjSH1/view?usp=drivesdk'
+export const BRIEF1_PDF_URL = 'https://drive.google.com/file/d/1_YEwv0_dkPTCvkrn8Nnvb2C3jKPF0WTm/view?usp=drivesdk'
 export const REPO_URL = platformData.links.repo
 
 export interface SpecMeta {
@@ -168,6 +170,11 @@ export const STATE_ABBR_BY_FIPS: Record<string, string> = {
 }
 
 export const V5_CHANGELOG = [
+  {
+    version: '5.1.0',
+    date: '2026-12-25',
+    notes: 'Final corrections release: explicitly labeled SE methods for both Massachusetts +9.52% confidence intervals (SDR-80 [+4.99%, +14.25%] vs. New England table [+4.27%, +15.03%]), distinguished p_raw < 0.05 (15/27) from Benjamini-Hochberg q_BH < 0.05 (12/27) on subgroup views, added 6 verified CCRC/MDRC/NBER/journal citations to Literature DB and references.bib with a comparative methodology note, separated working paper v4.0 and brief 1 PDF links, clarified National Atlas household income vs. individual earnings scope, and explicitly labeled Simulator nominal-vs-real Fisher and Monte Carlo assumptions.',
+  },
   {
     version: '5.0.0',
     date: '2026-12-25',
