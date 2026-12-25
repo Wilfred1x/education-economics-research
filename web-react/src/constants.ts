@@ -17,7 +17,7 @@ export const ROUTES: { id: RouteId; label: string; description: string }[] = [
   { id: 'about', label: 'About', description: 'Author background and research focus' },
 ]
 
-export const PLATFORM_VERSION = '5.1.0'
+export const PLATFORM_VERSION = '5.2.0'
 export const MANUSCRIPT_VERSION = '4.0.0'
 export const V4_PDF_URL = 'https://drive.google.com/file/d/1I3bmBHKlpW4YteNvFhGIuHJFM00oS4Pt/view?usp=drivesdk'
 export const BRIEF1_PDF_URL = 'https://drive.google.com/file/d/1aV80WAGuzXUkZu5jM47PF6diA7qKhAuK/view?usp=drivesdk'
@@ -169,7 +169,7 @@ export const STATE_ABBR_BY_FIPS: Record<string, string> = {
   '56': 'WY',
 }
 
-export const V5_CHANGELOG = [
+export const V5_CHANGELOG = [{ version: '5.2.0', date: '2026-12-25', notes: 'Final checklist release: centered Overview on the single research question and 3 headline findings (earnings, employment probability, simulated net economic value), added Conservative/Baseline/Optimistic NPV simulator presets with no debt double-counting, presented annual/hourly/FTFY earnings side by side with contextual BLS labeling, labeled 27 subgroups as Appendix and secondary models/New England as Supplementary, fixed legacy outlier flag scoping, replaced sheepskin phrasing with observed credential-completion premium, archived v1.0 manuscript.md into paper/archive/, and synchronized version 5.2.0 across package.json, pyproject.toml, CITATION.cff, CHANGELOG.md, and website constants.' },
   {
     version: '5.1.0',
     date: '2026-12-25',
