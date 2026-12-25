@@ -7,13 +7,13 @@ import json
 from pathlib import Path
 
 import matplotlib
+
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import matplotlib.ticker as mtick
 import numpy as np
 import pandas as pd
 import scipy.stats as stats
-import statsmodels.api as sm
 import statsmodels.formula.api as smf
 
 REPO = Path(__file__).resolve().parent.parent
@@ -307,7 +307,6 @@ def fig7_regions_pumas():
     # Scatter of all 54 PUMAs
     ba_col = [c for c in pumas.columns if "ba" in c.lower() and "share" in c.lower()][0]
     med_col = [c for c in pumas.columns if "median" in c.lower() and "earn" in c.lower()][0]
-    name_col = [c for c in pumas.columns if "name" in c.lower()][0]
 
     x_p = pumas[ba_col].values
     y_p = pumas[med_col].values / 1000
