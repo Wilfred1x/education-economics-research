@@ -3,8 +3,8 @@
 Convert processed CSV datasets into columnar Apache Parquet files and
 demonstrate zero-server analytical SQL queries using embedded DuckDB.
 """
-from pathlib import Path
 import json
+from pathlib import Path
 
 import pandas as pd
 
