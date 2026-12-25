@@ -11,7 +11,7 @@
 
 ## Slide 3: Theoretical Foundations
 - Human Capital (Becker 1964; Mincer 1974): schooling raises productivity
-- Signaling & Sheepskin Effects (Spence 1973): credentials convey discrete signals
+- Signaling & Credential-Completion Premiums (Spence 1973): credentials convey discrete signals
 - Community College Returns (Kane & Rouse 1995; Belfield & Bailey 2011; Jepsen et al. 2014)
 
 ## Slide 4: Data & Reproducible Pipeline
