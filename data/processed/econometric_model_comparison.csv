@@ -1,6 +1,6 @@
 id,label,n_obs,r2,adj_r2,aic,bic,rmse,f_stat
 M1,Baseline Mincer (Linear Schooling),28508,0.149,0.1489,77219.3,77252.3,0.8395,862.89
-M2,Categorical Education (Sheepskin),28508,0.1606,0.1604,76837.1,76903.2,0.8338,463.28
+M2,Categorical Education (Credential Indicators),28508,0.1606,0.1604,76837.1,76903.2,0.8338,463.28
 M3,Extended Demographics & Region,28508,0.4285,0.4281,65904.7,66078.1,0.6881,397.93
 M4,Full Controls (+ Occ & Industry FE),28508,0.4904,0.4897,62678.3,63025.1,0.6501,309.48
 M5,Interactions (Edu × Sex & Edu × Exp),28508,0.4291,0.4285,65891.4,66147.4,0.6879,270.15
