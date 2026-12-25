@@ -31,7 +31,6 @@ jobs:
         run: uv sync --dev
       - name: Run ruff lint
         run: uv run ruff check scripts tests
-        continue-on-error: true
       - name: Run pytest suite
         run: uv run pytest
 
