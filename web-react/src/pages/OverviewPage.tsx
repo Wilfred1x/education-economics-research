@@ -102,13 +102,13 @@ export function OverviewPage({ onNavigate }: { onNavigate: (route: RouteId, sub?
               +$172,916
             </p>
             <p className="mt-2 text-[13px] text-[#A3B0C2] tabular-nums leading-relaxed">
-              Simulated 35-year projection, not empirical (+$89,521 conservative to +$245,741 optimistic; no debt double-counting).
+              Simulated 35-year baseline projection, not an empirical finding. Conservative (+$89,521, 30-year horizon) and optimistic (+$245,741, 40-year horizon) figures use different time horizons and assumptions; they are scenario illustrations, not statistical confidence intervals. No debt double-counting.
             </p>
           </div>
         </div>
 
         <Callout tone="teal" title="What does this mean?">
-          In Massachusetts, working adults aged 25–64 with an associate degree earn roughly <strong>10% more</strong> than similar workers who attended college without completing a degree, and roughly <strong>18% more</strong> than similar high school graduates, after accounting for hours worked, age/experience, sex, race/ethnicity, marital status, nativity, and region. These are observational comparisons from survey data, not guaranteed causal returns for an individual student.
+          In Massachusetts, working adults aged 25–64 with an associate degree earn roughly <strong>10% more</strong> than similar workers who attended college without completing a degree, and roughly <strong>18% more</strong> than similar high school graduates, after accounting for hours worked, age/experience, sex, race/ethnicity, marital status, nativity, and region. These figures are conditional earnings associations from observational survey data. They are not causal returns for an individual student. The simulated NPV card is a separate scenario illustration, not an empirical regression result.
         </Callout>
       </section>
 

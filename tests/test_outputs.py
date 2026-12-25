@@ -142,6 +142,37 @@ def test_retrospective_plan_terminology():
     assert "retrospective" in txt.lower()
 
 
+def test_trimmed_outliers_final_sample_thresholds():
+    src = (SCRIPTS / "04_econometric_models.py").read_text(encoding="utf-8")
+    assert 'df24["wagp_real2024"].quantile(0.005)' in src
+    assert 'df24["wagp_real2024"].quantile(0.995)' in src
+    assert "wage_outlier_low" not in src
+    df = pd.read_csv(PROC / "robustness_checks.csv")
+    row = df.loc[df["specification"] == "Trimmed Outliers (0.5%-99.5%)"].iloc[0]
+    assert int(row["n_obs"]) == 28365
+    assert abs(float(row["associate_pct"]) - 17.63) < 1e-9
+
+
+def test_weeks_worked_m3_sdr_specification():
+    v4 = json.loads((WEB_DATA / "platform_data_v4.json").read_text(encoding="utf-8"))
+    wk = v4["weeks_worked_model"]
+    assert int(wk["n_obs"]) == 28508
+    assert abs(float(wk["aa_vs_sc_hp_pct"]) - 9.79) < 1e-9
+    assert abs(float(wk["aa_vs_sc_ci95_lo"]) - 5.59) < 1e-9
+    assert abs(float(wk["aa_vs_sc_ci95_hi"]) - 14.17) < 1e-9
+    assert abs(float(wk["aa_vs_hs_hp_pct"]) - 16.98) < 1e-9
+    assert abs(float(wk["aa_vs_hs_ci95_lo"]) - 11.94) < 1e-9
+    assert abs(float(wk["aa_vs_hs_ci95_hi"]) - 22.24) < 1e-9
+    assert abs(float(wk["r2"]) - 0.4906) < 1e-9
+    assert "ln_wkwn" in wk["formula"]
+    csv_path = PROC / "v4" / "ma_2024_m3_weeks_worked_sdr.csv"
+    saved = pd.read_csv(csv_path).iloc[0]
+    assert int(saved["n_obs"]) == 28508
+    src = (SCRIPTS / "12_build_v4_pipeline.py").read_text(encoding="utf-8")
+    assert "ln_wkwn" in src
+    assert "range(1, 81)" in src or "PWGTP1" in src
+
+
 def test_privacy_no_last_name_or_agency():
     banned = re.compile(r"\b(assolloh|xgate)\b", re.IGNORECASE)
     for folder in ["web-react/src", "docs", "scripts"]:
