@@ -171,7 +171,7 @@
       "premium_vs_hs_ftfy_pct": 92.98,
       "us_bls_weekly_median_2024": 1901,
       "us_bls_annualized_2024": 98852,
-      "us_bls_unemp_rate_2024": NaN,
+      "us_bls_unemp_rate_2024": null,
       "ma_vs_us_ftfy_pct_diff": 12.97
     }
   ],
