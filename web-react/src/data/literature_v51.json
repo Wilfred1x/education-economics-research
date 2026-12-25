@@ -1,0 +1,71 @@
+[
+  {
+    "id": "scottclayton2019estimating",
+    "type": "article",
+    "author": "Scott-Clayton, Judith and Wen, Qiao",
+    "title": "Estimating Returns to College Attainment: Comparing Survey and State Administrative Data Based Estimates",
+    "journal": "Evaluation Review",
+    "volume": "43",
+    "number": "5",
+    "pages": "266-306",
+    "year": "2019",
+    "doi": "10.1177/0193841X18803247",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/30453755/",
+    "note": "Compares survey-based and state administrative wage-record estimates of returns to college attainment."
+  },
+  {
+    "id": "minaya2022labor",
+    "type": "article",
+    "author": "Minaya, Veronica and Scott-Clayton, Judith",
+    "title": "Labor Market Trajectories for Community College Graduates: How Returns to Certificates and Associate's Degrees Evolve Over Time",
+    "journal": "Education Finance and Policy",
+    "volume": "17",
+    "number": "1",
+    "pages": "53-80",
+    "year": "2022",
+    "doi": "10.1162/edfp_a_00325",
+    "url": "https://direct.mit.edu/edfp/article/17/1/53/97133/Labor-Market-Trajectories-for-Community-College",
+    "note": "Tracks multi-year earnings trajectories for community college credentials using longitudinal administrative data."
+  },
+  {
+    "id": "minaya2026cuny",
+    "type": "techreport",
+    "author": "Minaya, Veronica and Scott-Clayton, Judith and Thomas, Joshua K.R.",
+    "title": "The Returns to Degree Completion at CUNY's Community Colleges",
+    "institution": "Community College Research Center (CCRC), Teachers College, Columbia University",
+    "year": "2026",
+    "url": "https://ccrc.tc.columbia.edu/publications/returns-degree-completion-cuny.html",
+    "note": "Accounts for early academic performance and pre-college earnings using administrative records; April 2026."
+  },
+  {
+    "id": "weiss2026asap",
+    "type": "techreport",
+    "author": "Weiss, Michael J. and Hill, Colin and Warner, Kayla and Minaya, Veronica and Scott-Clayton, Judith and Brongniart, Christine and Kolenovic, Zineta and Truelsch, Sarah",
+    "title": "The 14-Year Effects of CUNY ASAP on Educational and Labor Market Outcomes",
+    "institution": "MDRC",
+    "year": "2026",
+    "url": "https://www.mdrc.org/work/publications/14-year-effects-cuny-asap-educational-and-labor-market-outcomes",
+    "note": "Long-term randomized controlled trial follow-up; higher 14-year degree attainment (57.7% vs. 50.0% control) with no statistically discernable impact on annual NY earnings; August 2026."
+  },
+  {
+    "id": "minaya2016accountability",
+    "type": "techreport",
+    "author": "Minaya, Veronica and Scott-Clayton, Judith",
+    "title": "Labor Market Outcomes and Postsecondary Accountability: Are Imperfect Metrics Better than None?",
+    "institution": "National Bureau of Economic Research (NBER Working Paper 22880)",
+    "year": "2016",
+    "doi": "10.3386/w22880",
+    "url": "https://www.nber.org/papers/w22880",
+    "note": "Examines measurement tradeoffs and selection bias in postsecondary earnings accountability metrics; December 2016."
+  },
+  {
+    "id": "scottclayton2024ace",
+    "type": "techreport",
+    "author": "Scott-Clayton, Judith and Garfinkel, Irwin and Ananat, Elizabeth and Collyer, Sophie and Hartley, Robert Paul and Koutavas, Anastasia and Wang, Buyi and Wimer, Christopher",
+    "title": "The Net Benefits of Raising Bachelor's Degree Completion Through CUNY's ACE Program",
+    "institution": "Community College Research Center (CCRC), Teachers College, Columbia University",
+    "year": "2024",
+    "url": "https://ccrc.tc.columbia.edu/publications/net-benefits-raising-bachelors-degree-completion.html",
+    "note": "Uses randomized-control ACE evaluation (~12 pp 5-year graduation increase) to estimate net social benefits (~$43,000 per participant; ~$125,000 including intergenerational benefits); December 2024."
+  }
+]
