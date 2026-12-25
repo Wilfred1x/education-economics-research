@@ -29,7 +29,7 @@ export function AboutPage() {
           <h3 className="text-[18px] font-semibold text-[#E6E9EF]">Research Interests</h3>
           <ul className="list-disc pl-5 space-y-1 text-[15px]">
             <li>Economics of education and returns to postsecondary credentials</li>
-            <li>Labor market outcomes, employment stability, and regional wage disparities</li>
+            <li>Labor market outcomes, employment probability, and regional wage disparities</li>
             <li>Cost-of-living adjustments (Regional Price Parities) and purchasing power comparisons</li>
             <li>Reproducible empirical analysis using public U.S. Census and federal datasets</li>
           </ul>
