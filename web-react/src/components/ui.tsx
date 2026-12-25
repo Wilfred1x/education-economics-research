@@ -98,7 +98,8 @@ export function Collapsible({
   )
 }
 
-export interface ForestRow {
+export type ForestStatus = 'fdr_sig' | 'nominal_only' | 'inconclusive'
+  export interface ForestRow {
   id: string
   label: string
   sublabel?: string
@@ -107,7 +108,8 @@ export interface ForestRow {
   ciLow: number
   ciHigh: number
   significant: boolean
-  badge?: string
+  status?: ForestStatus
+    badge?: string
   extra?: string
 }
 
@@ -117,6 +119,7 @@ export function ForestPlot({
   caption,
   unit = '%',
   onSelect,
+  showThreeStateLegend = false,
   selectedId,
   minOverride,
   maxOverride,
@@ -126,6 +129,7 @@ export function ForestPlot({
   caption: string
   unit?: string
   onSelect?: (row: ForestRow) => void
+  showThreeStateLegend?: boolean
   selectedId?: string
   minOverride?: number
   maxOverride?: number
@@ -159,11 +163,12 @@ export function ForestPlot({
         <div className="flex flex-wrap items-center gap-4 text-[13px] text-[#A3B0C2]">
           <span className="inline-flex items-center gap-1.5">
             <span className="w-2.5 h-2.5 rounded-full bg-[#2DA89E] inline-block" aria-hidden="true" />
-            <span>Statistically distinct from 0</span>
+            <span>{showThreeStateLegend ? 'Significant (BH-FDR q < 0.05)' : 'Statistically distinct from 0'}</span>
           </span>
-          <span className="inline-flex items-center gap-1.5">
+          {showThreeStateLegend && (<span className="inline-flex items-center gap-1.5"><span className="w-2.5 h-2.5 bg-[#D99B26] border border-[#1C222B] inline-block" aria-hidden="true" /><span>Nominal only (p < 0.05; fails BH-FDR)</span></span>)}
+            <span className="inline-flex items-center gap-1.5">
             <span className="w-2.5 h-2.5 rotate-45 border-2 border-[#8B98AB] bg-[#1C222B] inline-block" aria-hidden="true" />
-            <span>Inconclusive (CI overlaps 0)</span>
+            <span>Inconclusive (95% CI crosses 0{showThreeStateLegend ? ', p ≥ 0.05' : ''})</span>
           </span>
         </div>
       </div>
@@ -222,8 +227,8 @@ export function ForestPlot({
               const lowPct = Math.max(0, Math.min(100, pctPos(r.ciLow)))
               const highPct = Math.max(0, Math.min(100, pctPos(r.ciHigh)))
               const estPct = Math.max(0, Math.min(100, pctPos(r.estimate)))
-              const zeroPct = pctPos(0)
-              const ariaLabel = `${r.label}${r.n !== undefined ? `, sample size ${fmtInt(r.n)}` : ''}: estimate ${r.estimate > 0 ? '+' : ''}${r.estimate.toFixed(2)}${unit}, 95% confidence interval ${r.ciLow > 0 ? '+' : ''}${r.ciLow.toFixed(2)}${unit} to ${r.ciHigh > 0 ? '+' : ''}${r.ciHigh.toFixed(2)}${unit}. ${r.significant ? 'Statistically significant.' : 'Statistically inconclusive.'}`
+              const zeroPct = pctPos(0); const status: ForestStatus = r.status ?? (r.significant ? 'fdr_sig' : 'inconclusive'); const statusText = status === 'fdr_sig' ? 'Significant after BH-FDR correction (q < 0.05).' : status === 'nominal_only' ? 'Nominal only (p < 0.05; 95% CI excludes zero, fails BH-FDR).' : 'Inconclusive (95% CI crosses zero, p >= 0.05).'; const barColor = status === 'fdr_sig' ? 'bg-[#2DA89E]' : status === 'nominal_only' ? 'bg-[#D99B26]' : 'bg-[#8B98AB]'; const textColor = status === 'fdr_sig' ? 'text-[#4FC3B9]' : status === 'nominal_only' ? 'text-[#E8B855]' : 'text-[#A3B0C2]'
+              const ariaLabel = `${r.label}${r.n !== undefined ? `, sample size ${fmtInt(r.n)}` : ''}: estimate ${r.estimate > 0 ? '+' : ''}${r.estimate.toFixed(2)}${unit}, 95% confidence interval ${r.ciLow > 0 ? '+' : ''}${r.ciLow.toFixed(2)}${unit} to ${r.ciHigh > 0 ? '+' : ''}${r.ciHigh.toFixed(2)}${unit}. ${statusText}`
 
               return (
                 <button
@@ -269,22 +274,22 @@ export function ForestPlot({
                     ))}
                     <span
                       style={{ left: `${lowPct}%`, width: `${Math.max(0.5, highPct - lowPct)}%` }}
-                      className={`absolute h-[2.5px] rounded-full ${r.significant ? 'bg-[#2DA89E]' : 'bg-[#8B98AB]'}`}
+                      className={`absolute h-[2.5px] rounded-full ${barColor}`}
                     />
                     <span
                       style={{ left: `${lowPct}%` }}
-                      className={`absolute w-[1.5px] h-2.5 -translate-x-1/2 ${r.significant ? 'bg-[#2DA89E]' : 'bg-[#8B98AB]'}`}
+                      className={`absolute w-[1.5px] h-2.5 -translate-x-1/2 ${barColor}`}
                     />
                     <span
                       style={{ left: `${highPct}%` }}
-                      className={`absolute w-[1.5px] h-2.5 -translate-x-1/2 ${r.significant ? 'bg-[#2DA89E]' : 'bg-[#8B98AB]'}`}
+                      className={`absolute w-[1.5px] h-2.5 -translate-x-1/2 ${barColor}`}
                     />
-                    {r.significant ? (
+                    {status === 'fdr_sig' ? (
                       <span
                         style={{ left: `${estPct}%` }}
                         className="absolute w-3 h-3 rounded-full bg-[#2DA89E] border-2 border-[#1C222B] shadow-none -translate-x-1/2"
                       />
-                    ) : (
+                    ) : status === 'nominal_only' ? (<span style={{ left: `${estPct}%` }} className="absolute w-3 h-3 bg-[#D99B26] border-2 border-[#1C222B] shadow-none -translate-x-1/2" />) : (
                       <span
                         style={{ left: `${estPct}%` }}
                         className="absolute w-2.5 h-2.5 rotate-45 bg-[#1C222B] border-2 border-[#8B98AB] -translate-x-1/2"
@@ -294,10 +299,10 @@ export function ForestPlot({
                   </div>
 
                   <div className="text-right tabular-nums">
-                    <div className={`text-[14px] font-semibold inline-flex items-center justify-end gap-1 ${r.significant ? 'text-[#4FC3B9]' : 'text-[#A3B0C2]'}`}>
-                      {r.significant ? (
+                    <div className={`text-[14px] font-semibold inline-flex items-center justify-end gap-1 ${textColor}`}>
+                      {status === 'fdr_sig' ? (
                         <CheckCircle2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                      ) : (
+                      ) : status === 'nominal_only' ? (<AlertTriangle className="w-3.5 h-3.5 shrink-0 text-[#E0A63B]" aria-hidden="true" />) : (
                         <MinusCircle className="w-3.5 h-3.5 shrink-0 text-[#8B98AB]" aria-hidden="true" />
                       )}
                       <span>
