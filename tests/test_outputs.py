@@ -26,7 +26,7 @@ def test_model_comparison_ordering():
     assert list(df["id"]) == ["M1", "M2", "M3", "M4", "M5", "M6"]
     aic_m1 = float(df.loc[df["id"] == "M1", "aic"].iloc[0])
     aic_m2 = float(df.loc[df["id"] == "M2", "aic"].iloc[0])
-    assert aic_m2 < aic_m1  # Sheepskin model improves penalized fit
+    assert aic_m2 < aic_m1  # Categorical credential model improves penalized fit
 
 
 def test_pumas_and_regions_reconcile():
