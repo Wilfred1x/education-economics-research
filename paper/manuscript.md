@@ -1,8 +1,13 @@
 # Educational Attainment, Earnings, and Economic Mobility: An Empirical Analysis of Massachusetts
 
-**Version:** 1.0 (December 2026)  
-**Data Sources:** U.S. Census Bureau ACS 1-Year PUMS (Massachusetts, 2019 & 2021–2024); U.S. Bureau of Labor Statistics Current Population Survey (2024); Federal Reserve Economic Data (FRED, 2000–2026)  
+**Author:** Wilfred  
+**Version:** Archival v1.0 Baseline (superseded by Working Paper v4.0 / v5.2 Disclosures — December 25, 2026)  
+**Current Working Paper PDF (v4.2, v5.2 disclosures):** https://drive.google.com/file/d/1I3bmBHKlpW4YteNvFhGIuHJFM00oS4Pt/view?usp=drivesdk  
+**Current Research Brief 1 PDF (v5.2 disclosures):** https://drive.google.com/file/d/1aV80WAGuzXUkZu5jM47PF6diA7qKhAuK/view?usp=drivesdk  
+**Data Sources:** U.S. Census Bureau ACS 1-Year PUMS (Massachusetts, 2019 & 2021–2024; 80 official SDR replicate weights `PWGTP1`–`PWGTP80` in v3/v4); New England 6-state 2024 ACS 1-Year PUMS; U.S. BLS CPS (2024); FRED (`MEHOINUS{ST}A672N` CPS ASEC real median HH income in 2025 C-CPI-U $, LAUS unemployment/LFP, BEA 2024 RPP); U.S. Dept. of Education College Scorecard (`latest.*` snapshot)  
 **JEL Classifications:** I24, I26, J24, J31, R12
+
+> **Version & Disclosure Sync Note (v5.2.0):** The body below preserves the original **v1.0** Massachusetts baseline draft (2019–2024 HC3 estimates). For the current **v4.0 / v5.2** release, see the regenerated Working Paper PDF linked above and the live platform. Key v5.2 updates include: exact sample cutoff `wagp_real2024 >= $1,000` (not nominal `WAGP`); MA `+9.52%` no-region-FE reconciliation (`[+4.99%, +14.25%]` SDR-80 vs. `[+4.27%, +15.03%]` HC3); employment Logit (`OR = 1.993`) estimated via **unweighted MLE** (LPM `+11.11 pp` uses `PWGTP` + 80-rep SDR); **higher probability of employment** (cross-sectional, not employment stability over time); 3-state BH-FDR subgroup reporting (`12` Significant, `3` Nominal only, `12` Inconclusive); National Atlas `CPS ASEC` / `2025 C-CPI-U $` via FRED labeling; and **Retrospective Analysis Specification** (`docs/pre_analysis_plan.md`, not externally preregistered).
 
 ## Abstract
 
