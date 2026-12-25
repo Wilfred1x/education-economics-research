@@ -1,0 +1,833 @@
+import { useEffect, useMemo, useState } from 'react'
+import {
+  BarChart, Bar, LineChart, Line, XAxis, YAxis, Tooltip, ResponsiveContainer,
+  CartesianGrid, Cell, Legend, ReferenceLine,
+} from 'recharts'
+import { CheckCircle2, Download, RotateCcw, Search, XCircle } from 'lucide-react'
+import v4 from '../data/platform_data_v4.json'
+import { TERM_GLOSSARY } from '../constants'
+import { Callout, Collapsible, TermTip } from '../components/ui'
+import {
+  UsChoroplethMap,
+  type AtlasMetric,
+  formatMetricValue,
+} from '../components/UsChoroplethMap'
+import { downloadCsv, fmtPct, fmtUsd } from '../utils'
+
+type ExplorerSub = 'atlas' | 'simulator' | 'lab'
+
+const SUB_TABS: { id: ExplorerSub; label: string }[] = [
+  { id: 'atlas', label: 'National Atlas' },
+  { id: 'simulator', label: 'Compare Education Pathways' },
+  { id: 'lab', label: 'Learning Lab' },
+]
+
+const QUIZ_STORAGE_KEY = 'eer_v5_learning_lab_progress'
+
+interface QuizItem {
+  id: string
+  level: 'Beginner' | 'Intermediate' | 'Advanced'
+  prompt: string
+  options: string[]
+  correct: number
+  explanation: string
+  wrongReasons: Record<number, string>
+}
+
+const QUIZ_ITEMS: QuizItem[] = [
+  {
+    id: 'q1',
+    level: 'Beginner',
+    prompt: 'What does BEA 2024 Regional Price Parity (RPP) adjustment do in the National Atlas?',
+    options: [
+      'Predicts future state inflation',
+      'Adjusts nominal household income for state cost-of-living differences',
+      'Replaces the unemployment rate',
+      'Measures the causal return to college',
+    ],
+    correct: 1,
+    explanation: 'Correct. RPP (U.S. average = 100) scales nominal income to reflect local purchasing power across all 50 states and D.C.',
+    wrongReasons: {
+      0: 'RPP compares price levels across states in the same year; it does not forecast future inflation.',
+      2: 'Unemployment is tracked separately from price levels.',
+      3: 'RPP is a cost-of-living index, not a regression estimate of college returns.',
+    },
+  },
+  {
+    id: 'q2',
+    level: 'Beginner',
+    prompt: 'How should you interpret the outputs in the Compare Education Pathways simulator?',
+    options: [
+      'Guaranteed future salaries for Massachusetts students',
+      'Causal earnings returns from completing a degree',
+      'Hypothetical simulated scenario projections (not empirical findings)',
+      'Official U.S. Bureau of Labor Statistics forecasts',
+    ],
+    correct: 2,
+    explanation: 'Correct. The simulator illustrates user-configurable cash flows and NPV paths anchored to 2024 baseline medians.',
+    wrongReasons: {
+      0: 'Individual earnings vary widely by major, occupation, and local labor market.',
+      1: 'Observational baselines cannot prove what an individual would have earned otherwise.',
+      3: 'The projections are calculated in your browser from your selected assumptions, not BLS forecasts.',
+    },
+  },
+  {
+    id: 'q3',
+    level: 'Intermediate',
+    prompt: 'Why does the Massachusetts headline model report +9.94% while the harmonized New England table reports +9.52%?',
+    options: [
+      'Different sample sizes',
+      'Including vs. omitting Massachusetts 6-region fixed effects',
+      'Different inflation adjustment years',
+      'Rounding differences in Excel',
+    ],
+    correct: 1,
+    explanation: 'Correct. Both use N = 28,508, PWGTP weights, and identical controls; the 0.42 percentage point difference comes solely from 6-region fixed effects.',
+    wrongReasons: {
+      0: 'Both models use the exact same 28,508 Massachusetts working adults.',
+      2: 'Both adjust wages to 2024 real dollars using the same ACS factor.',
+      3: 'The gap is 0.42 percentage points—too large to come from rounding.',
+    },
+  },
+  {
+    id: 'q4',
+    level: 'Advanced',
+    prompt: 'Across the 27 Massachusetts 80-replicate SDR subgroup tests, how many stay significant after Benjamini-Hochberg FDR control (q_BH < 0.05)?',
+    options: ['All 27', '20 significant', '12 significant, 15 inconclusive', '5 significant'],
+    correct: 2,
+    explanation: 'Correct. After controlling for multiple comparisons across 27 tests, 12 remain statistically distinct from zero and 15 are inconclusive.',
+    wrongReasons: {
+      0: 'Several smaller or lower-return subgroups have confidence intervals crossing zero.',
+      1: 'Controlling the false discovery rate filters out marginal unadjusted results.',
+      3: 'More than five subgroups—including healthcare, trades, and both age groups—remain significant.',
+    },
+  },
+]
+
+const LAB_CONTENT = {
+  beginner: {
+    label: 'Beginner',
+    title: 'Earnings, Percentages, and Averages',
+    intuition:
+      'Think of a line of 100 workers arranged from lowest to highest pay. The person in the middle earns the median wage—it stays steady even if one executive earns millions. When comparing two groups, we use percentages (%) for relative pay gaps and percentage points (pp) for employment rate gaps.',
+    example:
+      'In Massachusetts (2024), the median worker with some college and no degree earns $53,808, while the median associate degree holder earns $60,915—a gap of $7,107, or +13.2% before adjusting for hours worked and other factors.',
+  },
+  intermediate: {
+    label: 'Intermediate',
+    title: 'Sampling, Correlation, Regression, and Confidence Intervals',
+    intuition:
+      'Because the Census surveys a sample rather than every resident, every estimate carries sampling uncertainty—shown as a 95% confidence interval. Regression compares workers who look similar on measured traits (age, sex, hours worked, region), but correlation still cannot rule out unmeasured differences like prior preparation.',
+    example:
+      'Our adjusted Massachusetts estimate is +9.94% with a 95% confidence interval from +5.35% to +14.74%. Because the entire interval sits above zero, it is statistically distinct from no difference.',
+  },
+  advanced: {
+    label: 'Advanced',
+    title: 'SDR Weights, Fixed Effects, and Multiple-Testing Sensitivity',
+    intuition:
+      'Complex household surveys like ACS require replicate weights to estimate variance accurately. Official 80-replicate Successive Difference Replication (SDR) captures clustering and stratification without relying solely on homoskedastic or naive HC3 assumptions. Adding sub-state region fixed effects absorbs Boston vs. non-Boston pay levels.',
+    example:
+      'Running 27 subgroup tests raises the chance of false positives. Benjamini-Hochberg FDR control keeps 12 significant findings and classifies 15 as inconclusive—preventing over-interpretation of noisy cells.',
+  },
+}
+
+const DEFAULT_SIM = {
+  tuitionAa: v4.simulator_defaults.public_aa_median_tuition,
+  tuitionBa: v4.simulator_defaults.public_ba_median_tuition,
+  annualGrant: 2500,
+  wageGrowth: 1.5,
+  inflation: 2.5,
+  discountRate: 4.0,
+  horizon: 35,
+  volatility: 8,
+}
+
+function PairedSlider({
+  label,
+  value,
+  min,
+  max,
+  step,
+  onChange,
+  suffix = '',
+  prefix = '',
+}: {
+  label: string
+  value: number
+  min: number
+  max: number
+  step: number
+  onChange: (n: number) => void
+  suffix?: string
+  prefix?: string
+}) {
+  return (
+    <div className="space-y-1.5">
+      <div className="flex items-center justify-between gap-2">
+        <label className="text-[14px] font-medium text-[#0F294A]">{label}</label>
+        <div className="inline-flex items-center rounded-md border border-slate-300 bg-white overflow-hidden">
+          {prefix && <span className="pl-2 text-[13px] text-[#475569]">{prefix}</span>}
+          <input
+            type="number"
+            min={min}
+            max={max}
+            step={step}
+            value={value}
+            onChange={(e) => {
+              const num = Number(e.target.value)
+              if (!Number.isNaN(num)) onChange(Math.max(min, Math.min(max, num)))
+            }}
+            aria-label={label}
+            className="w-20 px-2 py-1 text-right text-[13px] font-semibold tabular-nums text-[#0F294A] focus:outline-none"
+          />
+          {suffix && <span className="pr-2 text-[13px] text-[#475569]">{suffix}</span>}
+        </div>
+      </div>
+      <input
+        type="range"
+        min={min}
+        max={max}
+        step={step}
+        value={value}
+        onChange={(e) => onChange(Number(e.target.value))}
+        aria-label={`${label} slider`}
+        className="w-full accent-[#0F766E]"
+      />
+    </div>
+  )
+}
+
+export function ExplorerPage({ initialSub }: { initialSub?: string }) {
+  const validInitial: ExplorerSub =
+    initialSub && SUB_TABS.some((t) => t.id === initialSub) ? (initialSub as ExplorerSub) : 'atlas'
+  const [sub, setSub] = useState<ExplorerSub>(validInitial)
+
+  const [atlasMetric, setAtlasMetric] = useState<AtlasMetric>('rpp_income')
+  const [atlasSearch, setAtlasSearch] = useState('')
+  const [atlasSort, setAtlasSort] = useState<'metric' | 'name' | 'rpp'>('metric')
+  const [atlasAsc, setAtlasAsc] = useState(false)
+  const [compareA, setCompareA] = useState('MA')
+  const [compareB, setCompareB] = useState('TX')
+  const [nextSlot, setNextSlot] = useState<'A' | 'B'>('B')
+
+  const [sim, setSim] = useState(DEFAULT_SIM)
+
+  const [labLevel, setLabLevel] = useState<'beginner' | 'intermediate' | 'advanced'>('beginner')
+  const [glossarySearch, setGlossarySearch] = useState('')
+  const [answers, setAnswers] = useState<Record<string, number>>(() => {
+    try {
+      const saved = localStorage.getItem(QUIZ_STORAGE_KEY)
+      return saved ? JSON.parse(saved) : {}
+    } catch {
+      return {}
+    }
+  })
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(QUIZ_STORAGE_KEY, JSON.stringify(answers))
+    } catch {
+      // ignore storage quota errors
+    }
+  }, [answers])
+
+  const getVal = (s: typeof v4.national_atlas[number], m: AtlasMetric) => {
+    if (m === 'rpp_income') return s.median_hh_income_rpp_2024
+    if (m === 'nom_income') return s.median_hh_income_nom_2024
+    if (m === 'unemp') return s.unemp_rate_2024
+    return s.ba_plus_share_25p_pct
+  }
+
+  const nationalAvg = useMemo(() => {
+    const vals = v4.national_atlas.map((s) => getVal(s, atlasMetric))
+    return vals.reduce((a, b) => a + b, 0) / vals.length
+  }, [atlasMetric])
+
+  const atlasSorted = useMemo(() => {
+    const q = atlasSearch.trim().toLowerCase()
+    const rows = v4.national_atlas.filter(
+      (s) => !q || s.name.toLowerCase().includes(q) || s.abbr.toLowerCase().includes(q),
+    )
+    return rows.sort((a, b) => {
+      if (atlasSort === 'name') return atlasAsc ? a.name.localeCompare(b.name) : b.name.localeCompare(a.name)
+      const av = atlasSort === 'rpp' ? a.rpp_2024 : getVal(a, atlasMetric)
+      const bv = atlasSort === 'rpp' ? b.rpp_2024 : getVal(b, atlasMetric)
+      return atlasAsc ? av - bv : bv - av
+    })
+  }, [atlasMetric, atlasSearch, atlasSort, atlasAsc])
+
+  const top12Data = useMemo(() => {
+    const sorted = [...v4.national_atlas].sort((a, b) =>
+      atlasMetric === 'unemp'
+        ? getVal(a, atlasMetric) - getVal(b, atlasMetric)
+        : getVal(b, atlasMetric) - getVal(a, atlasMetric),
+    )
+    return sorted.slice(0, 12).map((s) => ({
+      abbr: s.abbr,
+      name: s.name,
+      value: getVal(s, atlasMetric),
+    }))
+  }, [atlasMetric])
+
+  const stateA = v4.national_atlas.find((s) => s.abbr === compareA) ?? v4.national_atlas[0]
+  const stateB = v4.national_atlas.find((s) => s.abbr === compareB) ?? v4.national_atlas[1]
+
+  const handleMapSelect = (abbr: string) => {
+    if (nextSlot === 'A') {
+      setCompareA(abbr)
+      setNextSlot('B')
+    } else {
+      setCompareB(abbr)
+      setNextSlot('A')
+    }
+  }
+
+  const { simScenarios, cumulativeSeries } = useMemo(() => {
+    const bw = v4.simulator_defaults.baseline_wages_ftfy_2024
+    const realG = (sim.wageGrowth - sim.inflation) / 100
+    const realR = Math.max(0.001, (sim.discountRate - sim.inflation) / 100)
+    const sigma = sim.volatility / 100
+
+    const specs = [
+      { id: 'HS', label: 'High school diploma', short: 'HS', yrsSchool: 0, annualCost: 0, baseWage: bw['High School / GED'], color: '#64748B' },
+      { id: 'AA', label: 'Associate degree', short: 'AA', yrsSchool: 2, annualCost: Math.max(0, sim.tuitionAa - sim.annualGrant), baseWage: bw['Associate Degree'], color: '#0F766E' },
+      { id: 'CC_BA', label: 'Community college → BA', short: 'CC→BA', yrsSchool: 4, annualCost: Math.max(0, (sim.tuitionAa + sim.tuitionBa) / 2 - sim.annualGrant), baseWage: bw["Bachelor's Degree"], color: '#0F294A' },
+      { id: 'BA', label: "Bachelor's degree (4-yr)", short: 'BA', yrsSchool: 4, annualCost: Math.max(0, sim.tuitionBa - sim.annualGrant), baseWage: bw["Bachelor's Degree"], color: '#B45309' },
+    ]
+
+    const calcNpv = (sp: typeof specs[number], shock = 0) => {
+      let npv = 0
+      for (let t = 0; t < sim.horizon; t++) {
+        const cf = t < sp.yrsSchool ? -sp.annualCost : sp.baseWage * Math.pow(1 + realG + shock, t - sp.yrsSchool)
+        npv += cf / Math.pow(1 + realR, t + 1)
+      }
+      return npv
+    }
+
+    const hsNpv = calcNpv(specs[0])
+    let seed = 4219
+    const rand = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646 }
+    const norm = () => Math.sqrt(-2 * Math.log(Math.max(1e-9, rand()))) * Math.cos(2 * Math.PI * rand())
+
+    const scenarioRows = specs.map((sp) => {
+      const npv = calcNpv(sp)
+      const draws: number[] = []
+      for (let i = 0; i < 200; i++) draws.push(calcNpv(sp, norm() * sigma * 0.25))
+      draws.sort((a, b) => a - b)
+      let breakEven: number | null = null
+      let cumSelf = 0
+      let cumHs = 0
+      for (let t = 0; t < sim.horizon; t++) {
+        cumSelf += (t < sp.yrsSchool ? -sp.annualCost : sp.baseWage * Math.pow(1 + realG, t - sp.yrsSchool)) / Math.pow(1 + realR, t + 1)
+        cumHs += (specs[0].baseWage * Math.pow(1 + realG, t)) / Math.pow(1 + realR, t + 1)
+        if (sp.id !== 'HS' && breakEven === null && cumSelf > cumHs) breakEven = t + 1
+      }
+      return {
+        ...sp,
+        npv,
+        netVsHs: npv - hsNpv,
+        mcP10: draws[20],
+        mcP90: draws[180],
+        breakEven,
+      }
+    })
+
+    const series: Record<string, number>[] = []
+    const cum: Record<string, number> = { HS: 0, AA: 0, CC_BA: 0, BA: 0 }
+    for (let t = 0; t < sim.horizon; t++) {
+      for (const sp of specs) {
+        const cf = t < sp.yrsSchool ? -sp.annualCost : sp.baseWage * Math.pow(1 + realG, t - sp.yrsSchool)
+        cum[sp.id] += cf / Math.pow(1 + realR, t + 1)
+      }
+      series.push({
+        year: t + 1,
+        HS: Math.round(cum.HS),
+        AA: Math.round(cum.AA),
+        CC_BA: Math.round(cum.CC_BA),
+        BA: Math.round(cum.BA),
+      })
+    }
+
+    return { simScenarios: scenarioRows, cumulativeSeries: series }
+  }, [sim])
+
+  const filteredGlossary = useMemo(() => {
+    const q = glossarySearch.trim().toLowerCase()
+    return Object.entries(TERM_GLOSSARY).filter(
+      ([k, v]) => !q || k.toLowerCase().includes(q) || v.short.toLowerCase().includes(q) || v.detail.toLowerCase().includes(q),
+    )
+  }, [glossarySearch])
+
+  const correctCount = QUIZ_ITEMS.filter((q) => answers[q.id] === q.correct).length
+
+  return (
+    <div className="space-y-6">
+      <div className="space-y-2">
+        <h1 className="text-[30px] sm:text-[36px] font-bold text-[#0F294A] leading-tight">
+          Data Explorer
+        </h1>
+        <p className="text-[16px] text-[#475569] prose-measure">
+          Compare states in the 51-jurisdiction National Atlas, simulate hypothetical education pathways, or build statistical intuition in the Learning Lab.
+        </p>
+      </div>
+
+      <div className="flex flex-wrap gap-2 border-b border-slate-200 pb-3" role="tablist" aria-label="Explorer sections">
+        {SUB_TABS.map((t) => (
+          <button
+            key={t.id}
+            type="button"
+            role="tab"
+            aria-selected={sub === t.id}
+            onClick={() => setSub(t.id)}
+            className={`px-4 py-2 rounded-lg text-[14px] font-medium transition-colors ${
+              sub === t.id
+                ? 'bg-[#0F294A] text-white'
+                : 'bg-white border border-slate-200 text-slate-700 hover:bg-slate-50'
+            }`}
+          >
+            {t.label}
+          </button>
+        ))}
+      </div>
+
+      {sub === 'atlas' && (
+        <section className="space-y-6">
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-white border border-slate-200 p-4">
+            <label className="text-[14px] flex flex-wrap items-center gap-2">
+              <span className="font-semibold text-[#0F294A]">Map metric:</span>
+              <select
+                value={atlasMetric}
+                onChange={(e) => setAtlasMetric(e.target.value as AtlasMetric)}
+                className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-[14px] text-slate-900"
+              >
+                <option value="rpp_income">Cost-of-living-adjusted household income (RPP)</option>
+                <option value="nom_income">Nominal household income (2024)</option>
+                <option value="unemp">Unemployment rate (2024)</option>
+                <option value="ba_plus">Bachelor’s degree or higher, ages 25+ (2024)</option>
+              </select>
+            </label>
+            <div className="flex flex-wrap items-center gap-3 text-[14px]">
+              <span className="text-[#475569] tabular-nums">
+                51-jurisdiction mean: <strong className="text-[#0F294A]">{formatMetricValue(nationalAvg, atlasMetric)}</strong>
+              </span>
+              <button
+                type="button"
+                onClick={() => downloadCsv('national_atlas_51_jurisdictions_2024.csv', v4.national_atlas)}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#0F294A] hover:bg-[#193b68] text-white text-[13px] font-medium"
+              >
+                <Download className="w-4 h-4" aria-hidden="true" />
+                Export CSV
+              </button>
+            </div>
+          </div>
+
+          <UsChoroplethMap
+            states={v4.national_atlas}
+            metric={atlasMetric}
+            selectedA={compareA}
+            selectedB={compareB}
+            onSelectState={handleMapSelect}
+          />
+
+          <div className="rounded-xl bg-white border border-slate-200 p-5 shadow-sm space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <h2 className="text-[20px] font-bold text-[#0F294A]">Side-by-Side State Comparison</h2>
+              <div className="flex flex-wrap items-center gap-2 text-[14px]">
+                <select
+                  value={compareA}
+                  onChange={(e) => setCompareA(e.target.value)}
+                  aria-label="Select first state"
+                  className="rounded-lg border border-[#B45309] bg-white px-2.5 py-1.5 font-medium text-[#0F294A]"
+                >
+                  {v4.national_atlas.map((s) => (
+                    <option key={s.abbr} value={s.abbr}>{s.name} ({s.abbr})</option>
+                  ))}
+                </select>
+                <span className="text-[#475569]">vs.</span>
+                <select
+                  value={compareB}
+                  onChange={(e) => setCompareB(e.target.value)}
+                  aria-label="Select second state"
+                  className="rounded-lg border border-[#0F294A] bg-white px-2.5 py-1.5 font-medium text-[#0F294A]"
+                >
+                  {v4.national_atlas.map((s) => (
+                    <option key={s.abbr} value={s.abbr}>{s.name} ({s.abbr})</option>
+                  ))}
+                </select>
+              </div>
+            </div>
+
+            <div className="overflow-x-auto">
+              <table className="w-full text-[14px] tabular-nums">
+                <thead className="bg-slate-50 border-y border-slate-200 text-[#475569]">
+                  <tr>
+                    <th className="text-left p-2.5 font-semibold">Indicator (2024)</th>
+                    <th className="text-right p-2.5 font-semibold text-[#92400E]">{stateA.name}</th>
+                    <th className="text-right p-2.5 font-semibold text-[#0F294A]">{stateB.name}</th>
+                    <th className="text-right p-2.5 font-semibold">Difference ({stateA.abbr} − {stateB.abbr})</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-100">
+                  <tr>
+                    <td className="p-2.5 font-medium">Adjusted median household income (<TermTip term="RPP" label="RPP" />)</td>
+                    <td className="p-2.5 text-right font-semibold">{fmtUsd(stateA.median_hh_income_rpp_2024)}</td>
+                    <td className="p-2.5 text-right font-semibold">{fmtUsd(stateB.median_hh_income_rpp_2024)}</td>
+                    <td className="p-2.5 text-right text-[#0F766E] font-semibold">
+                      {stateA.median_hh_income_rpp_2024 - stateB.median_hh_income_rpp_2024 >= 0 ? '+' : ''}
+                      {fmtUsd(stateA.median_hh_income_rpp_2024 - stateB.median_hh_income_rpp_2024)}
+                    </td>
+                  </tr>
+                  <tr>
+                    <td className="p-2.5 font-medium">Cost-of-living index (U.S. = 100)</td>
+                    <td className="p-2.5 text-right">{stateA.rpp_2024.toFixed(1)}</td>
+                    <td className="p-2.5 text-right">{stateB.rpp_2024.toFixed(1)}</td>
+                    <td className="p-2.5 text-right">
+                      {stateA.rpp_2024 - stateB.rpp_2024 >= 0 ? '+' : ''}
+                      {(stateA.rpp_2024 - stateB.rpp_2024).toFixed(1)} pts
+                    </td>
+                  </tr>
+                  <tr>
+                    <td className="p-2.5 font-medium">Unemployment rate</td>
+                    <td className="p-2.5 text-right">{fmtPct(stateA.unemp_rate_2024, 1)}</td>
+                    <td className="p-2.5 text-right">{fmtPct(stateB.unemp_rate_2024, 1)}</td>
+                    <td className="p-2.5 text-right">
+                      {stateA.unemp_rate_2024 - stateB.unemp_rate_2024 >= 0 ? '+' : ''}
+                      {(stateA.unemp_rate_2024 - stateB.unemp_rate_2024).toFixed(1)} pp
+                    </td>
+                  </tr>
+                  <tr>
+                    <td className="p-2.5 font-medium">Bachelor’s degree or higher (ages 25+)</td>
+                    <td className="p-2.5 text-right">{fmtPct(stateA.ba_plus_share_25p_pct, 1)}</td>
+                    <td className="p-2.5 text-right">{fmtPct(stateB.ba_plus_share_25p_pct, 1)}</td>
+                    <td className="p-2.5 text-right">
+                      {stateA.ba_plus_share_25p_pct - stateB.ba_plus_share_25p_pct >= 0 ? '+' : ''}
+                      {(stateA.ba_plus_share_25p_pct - stateB.ba_plus_share_25p_pct).toFixed(1)} pp
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div className="rounded-xl bg-white border border-slate-200 p-5 shadow-sm space-y-3">
+            <h2 className="text-[20px] font-bold text-[#0F294A]">
+              Top 12 States{atlasMetric === 'unemp' ? ' (Lowest Unemployment Rate)' : ''}
+            </h2>
+            <div className="h-64 w-full" role="img" aria-label="Bar chart showing top 12 jurisdictions for selected metric.">
+              <ResponsiveContainer width="100%" height="100%">
+                <BarChart data={top12Data} margin={{ top: 10, right: 16, left: 8, bottom: 8 }}>
+                  <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" vertical={false} />
+                  <XAxis dataKey="abbr" tick={{ fontSize: 13, fill: '#0F294A' }} />
+                  <YAxis
+                    tickFormatter={(v) => (atlasMetric === 'rpp_income' || atlasMetric === 'nom_income' ? `$${Math.round(v / 1000)}k` : `${v}%`)}
+                    tick={{ fontSize: 12, fill: '#475569' }}
+                  />
+                  <Tooltip formatter={(v: number) => formatMetricValue(v, atlasMetric)} />
+                  <Bar dataKey="value" isAnimationActive={false} radius={[4, 4, 0, 0]}>
+                    {top12Data.map((r) => (
+                      <Cell key={r.abbr} fill={r.abbr === 'MA' ? '#0F294A' : '#0F766E'} />
+                    ))}
+                  </Bar>
+                </BarChart>
+              </ResponsiveContainer>
+            </div>
+            <p className="text-[13px] text-[#475569]">
+              Source: 2024 ACS 1-Year (household income, bachelor’s attainment for adults 25+, unemployment) and BEA 2024 Regional Price Parities (RPP, U.S. = 100). Covers all 50 states and the District of Columbia.
+            </p>
+          </div>
+
+          <div className="rounded-xl bg-white border border-slate-200 p-5 shadow-sm space-y-3">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h2 className="text-[20px] font-bold text-[#0F294A]">All 51 Jurisdictions</h2>
+              <div className="relative">
+                <Search className="w-4 h-4 text-slate-400 absolute left-3 top-2.5" aria-hidden="true" />
+                <input
+                  value={atlasSearch}
+                  onChange={(e) => setAtlasSearch(e.target.value)}
+                  placeholder="Search state..."
+                  aria-label="Search states in table"
+                  className="pl-9 pr-3 py-1.5 rounded-lg border border-slate-300 text-[14px] w-48"
+                />
+              </div>
+            </div>
+            <div className="overflow-x-auto max-h-96 rounded-lg border border-slate-200">
+              <table className="w-full text-[14px] tabular-nums">
+                <thead className="bg-slate-50 border-b border-slate-200 sticky top-0 text-[#475569]">
+                  <tr>
+                    <th className="text-left p-2.5 cursor-pointer" onClick={() => { setAtlasSort('name'); setAtlasAsc(!atlasAsc) }}>Jurisdiction</th>
+                    <th className="text-right p-2.5 cursor-pointer" onClick={() => { setAtlasSort('rpp'); setAtlasAsc(!atlasAsc) }}>RPP 2024</th>
+                    <th className="text-right p-2.5 cursor-pointer" onClick={() => { setAtlasSort('metric'); setAtlasAsc(!atlasAsc) }}>RPP Income</th>
+                    <th className="text-right p-2.5">Nominal Income</th>
+                    <th className="text-right p-2.5">Unemp.</th>
+                    <th className="text-right p-2.5">BA+ (25+)</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-100">
+                  {atlasSorted.map((s) => (
+                    <tr
+                      key={s.abbr}
+                      onClick={() => handleMapSelect(s.abbr)}
+                      className={`cursor-pointer ${s.abbr === 'MA' ? 'bg-teal-50/50 font-semibold' : 'hover:bg-slate-50'}`}
+                    >
+                      <td className="p-2.5 text-[#0F294A]">{s.name} ({s.abbr})</td>
+                      <td className="p-2.5 text-right">{s.rpp_2024.toFixed(1)}</td>
+                      <td className="p-2.5 text-right">{fmtUsd(s.median_hh_income_rpp_2024)}</td>
+                      <td className="p-2.5 text-right">{fmtUsd(s.median_hh_income_nom_2024)}</td>
+                      <td className="p-2.5 text-right">{fmtPct(s.unemp_rate_2024, 1)}</td>
+                      <td className="p-2.5 text-right">{fmtPct(s.ba_plus_share_25p_pct, 1)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {sub === 'simulator' && (
+        <section className="space-y-6">
+          <Callout tone="amber" title="Hypothetical Simulated Projections — Not Empirical Findings">
+            This interactive tool calculates illustrative lifetime cash flows using 2024 Massachusetts full-time median wages as a starting point. Your actual outcomes depend on major, institution, aid, career path, and economic conditions.
+          </Callout>
+
+          <div className="grid lg:grid-cols-12 gap-5">
+            <div className="lg:col-span-5 rounded-xl bg-white border border-slate-200 p-5 shadow-sm space-y-5">
+              <div className="flex items-center justify-between gap-2">
+                <h2 className="text-[20px] font-bold text-[#0F294A]">Scenario Assumptions</h2>
+                <button
+                  type="button"
+                  onClick={() => setSim(DEFAULT_SIM)}
+                  className="inline-flex items-center gap-1.5 text-[13px] font-medium text-[#0F766E] hover:underline"
+                >
+                  <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
+                  Reset to Defaults
+                </button>
+              </div>
+
+              <div className="space-y-4">
+                <h3 className="text-[14px] font-semibold text-[#475569] border-b border-slate-100 pb-1">Tuition &amp; Aid</h3>
+                <PairedSlider label="AA annual tuition" value={sim.tuitionAa} min={0} max={20000} step={250} prefix="$" onChange={(v) => setSim({ ...sim, tuitionAa: v })} />
+                <PairedSlider label="BA annual tuition" value={sim.tuitionBa} min={2000} max={50000} step={500} prefix="$" onChange={(v) => setSim({ ...sim, tuitionBa: v })} />
+                <PairedSlider label="Annual grants / aid" value={sim.annualGrant} min={0} max={15000} step={250} prefix="$" onChange={(v) => setSim({ ...sim, annualGrant: v })} />
+              </div>
+
+              <div className="space-y-4">
+                <h3 className="text-[14px] font-semibold text-[#475569] border-b border-slate-100 pb-1">Career Assumptions</h3>
+                <PairedSlider label="Annual wage growth" value={sim.wageGrowth} min={0} max={4} step={0.1} suffix="%" onChange={(v) => setSim({ ...sim, wageGrowth: v })} />
+                <PairedSlider label="Career horizon" value={sim.horizon} min={15} max={42} step={1} suffix=" yrs" onChange={(v) => setSim({ ...sim, horizon: v })} />
+              </div>
+
+              <Collapsible title="Advanced Settings" subtitle="Inflation, discount rate, and Monte Carlo volatility">
+                <div className="space-y-4">
+                  <PairedSlider label="Inflation assumption" value={sim.inflation} min={1} max={5} step={0.1} suffix="%" onChange={(v) => setSim({ ...sim, inflation: v })} />
+                  <PairedSlider label="Discount rate" value={sim.discountRate} min={1} max={8} step={0.1} suffix="%" onChange={(v) => setSim({ ...sim, discountRate: v })} />
+                  <PairedSlider label="Monte Carlo volatility" value={sim.volatility} min={2} max={18} step={1} suffix="%" onChange={(v) => setSim({ ...sim, volatility: v })} />
+                </div>
+              </Collapsible>
+
+              <p className="text-[13px] text-[#475569] leading-relaxed">
+                <strong><TermTip term="Opportunity cost" label="Opportunity cost" /></strong> counts years spent in school instead of earning wages. <strong><TermTip term="NPV" label="Net Present Value (NPV)" /></strong> discounts future dollars back to today.
+              </p>
+            </div>
+
+            <div className="lg:col-span-7 space-y-5">
+              <div className="rounded-xl bg-white border border-slate-200 p-5 shadow-sm space-y-3">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <h2 className="text-[20px] font-bold text-[#0F294A]">Cumulative Discounted Earnings Over Time</h2>
+                  <button
+                    type="button"
+                    onClick={() => downloadCsv('education_simulator_scenarios.csv', simScenarios)}
+                    className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg border border-slate-300 text-[13px] font-medium text-[#0F294A] hover:bg-slate-50"
+                  >
+                    <Download className="w-3.5 h-3.5" aria-hidden="true" />
+                    CSV
+                  </button>
+                </div>
+                <div className="h-72 w-full" role="img" aria-label="Line chart of cumulative discounted earnings across four education pathways over the chosen career horizon.">
+                  <ResponsiveContainer width="100%" height="100%">
+                    <LineChart data={cumulativeSeries} margin={{ top: 10, right: 16, left: 8, bottom: 8 }}>
+                      <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" />
+                      <XAxis dataKey="year" tickFormatter={(v) => `Yr ${v}`} tick={{ fontSize: 12, fill: '#475569' }} />
+                      <YAxis tickFormatter={(v) => `$${Math.round(v / 1000)}k`} tick={{ fontSize: 12, fill: '#475569' }} />
+                      <ReferenceLine y={0} stroke="#0F294A" strokeDasharray="3 3" />
+                      <Tooltip formatter={(v: number) => fmtUsd(v)} labelFormatter={(l) => `Year ${l}`} />
+                      <Legend wrapperStyle={{ fontSize: 13 }} />
+                      <Line type="monotone" dataKey="HS" name="High school" stroke="#64748B" strokeWidth={2} dot={false} isAnimationActive={false} />
+                      <Line type="monotone" dataKey="AA" name="Associate degree" stroke="#0F766E" strokeWidth={2.5} dot={false} isAnimationActive={false} />
+                      <Line type="monotone" dataKey="CC_BA" name="CC → Transfer BA" stroke="#0F294A" strokeWidth={2.5} dot={false} isAnimationActive={false} />
+                      <Line type="monotone" dataKey="BA" name="Bachelor’s (4-yr)" stroke="#B45309" strokeWidth={2} dot={false} isAnimationActive={false} />
+                    </LineChart>
+                  </ResponsiveContainer>
+                </div>
+                <p className="text-[13px] text-[#475569]">
+                  Break-even marks the first year cumulative discounted earnings (minus net tuition) surpass the high school diploma pathway. Baselines use 2024 Massachusetts full-time, full-year weighted median wages.
+                </p>
+              </div>
+
+              <div className="rounded-xl bg-white border border-slate-200 overflow-x-auto shadow-sm">
+                <table className="w-full text-[14px] tabular-nums">
+                  <thead className="bg-slate-50 border-b border-slate-200 text-[#475569]">
+                    <tr>
+                      <th className="text-left p-3 font-semibold">Pathway</th>
+                      <th className="text-right p-3 font-semibold">Total NPV</th>
+                      <th className="text-right p-3 font-semibold">Net vs. HS</th>
+                      <th className="text-right p-3 font-semibold">Uncertainty (P10–P90)</th>
+                      <th className="text-right p-3 font-semibold">Break-even</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-100">
+                    {simScenarios.map((s) => (
+                      <tr key={s.id} className="hover:bg-slate-50">
+                        <td className="p-3 font-medium text-[#0F294A]">{s.label}</td>
+                        <td className="p-3 text-right">{fmtUsd(s.npv)}</td>
+                        <td className={`p-3 text-right font-semibold ${s.netVsHs >= 0 ? 'text-[#0F766E]' : 'text-[#B45309]'}`}>
+                          {s.netVsHs >= 0 ? '+' : ''}{fmtUsd(s.netVsHs)}
+                        </td>
+                        <td className="p-3 text-right text-[13px] text-[#475569]">{fmtUsd(s.mcP10)} – {fmtUsd(s.mcP90)}</td>
+                        <td className="p-3 text-right">{s.breakEven ? `Year ${s.breakEven}` : '—'}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {sub === 'lab' && (
+        <section className="space-y-6">
+          <div className="rounded-xl bg-white border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h2 className="text-[24px] font-bold text-[#0F294A]">Guided Learning Lab</h2>
+                <p className="text-[14px] text-[#475569]">
+                  Quiz progress saved locally: <strong className="text-[#0F766E] tabular-nums">{correctCount} of {QUIZ_ITEMS.length}</strong> answered correctly.
+                </p>
+              </div>
+              <div className="flex flex-wrap gap-2">
+                {(['beginner', 'intermediate', 'advanced'] as const).map((lvl) => (
+                  <button
+                    key={lvl}
+                    type="button"
+                    onClick={() => setLabLevel(lvl)}
+                    className={`px-3.5 py-1.5 rounded-lg text-[14px] font-medium ${
+                      labLevel === lvl
+                        ? 'bg-[#0F294A] text-white'
+                        : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                    }`}
+                  >
+                    {LAB_CONTENT[lvl].label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className="space-y-3 prose-measure pt-2">
+              <h3 className="text-[20px] font-semibold text-[#0F766E]">{LAB_CONTENT[labLevel].title}</h3>
+              <p className="text-[16px] text-slate-700 leading-relaxed">{LAB_CONTENT[labLevel].intuition}</p>
+              <div className="rounded-lg bg-slate-50 border border-slate-200 p-4 text-[15px] text-slate-800">
+                <strong className="text-[#0F294A]">Worked Example from This Study: </strong>
+                {LAB_CONTENT[labLevel].example}
+              </div>
+            </div>
+
+            {labLevel === 'advanced' && (
+              <Collapsible title="Python Walkthrough: Official Census SDR & BH-FDR" subtitle="Reference formulas used in the reproducibility pipeline">
+                <pre className="bg-slate-900 text-slate-100 rounded-lg p-4 text-[13px] overflow-x-auto leading-relaxed">
+{`import numpy as np
+
+# 1. Halvorsen-Palmquist exact percentage effect
+beta_aa = 0.162881
+hp_pct = (np.exp(beta_aa) - 1) * 100  # +17.69%
+
+# 2. Official Census 80-replicate SDR standard error
+se_sdr = np.sqrt((4.0 / 80.0) * np.sum((theta_rep - theta_full) ** 2))
+
+# 3. Benjamini-Hochberg FDR adjustment across m tests
+order = np.argsort(p_vals)
+m = len(p_vals)
+q_bh = np.minimum.accumulate((p_vals[order][::-1] * m / np.arange(m, 0, -1)))[::-1]`}
+                </pre>
+              </Collapsible>
+            )}
+          </div>
+
+          <div className="space-y-4">
+            <h3 className="text-[20px] font-bold text-[#0F294A]">Check Your Understanding</h3>
+            {QUIZ_ITEMS.map((q, idx) => {
+              const chosen = answers[q.id]
+              const isCorrect = chosen === q.correct
+              return (
+                <div key={q.id} className="rounded-xl bg-white border border-slate-200 p-5 shadow-sm space-y-3">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <p className="text-[16px] font-semibold text-[#0F294A]">
+                      {idx + 1}. {q.prompt}
+                    </p>
+                    <span className="text-[12px] px-2 py-0.5 rounded bg-slate-100 text-[#475569] font-medium">
+                      {q.level}
+                    </span>
+                  </div>
+                  <div className="grid sm:grid-cols-2 gap-2.5">
+                    {q.options.map((opt, oi) => (
+                      <button
+                        key={opt}
+                        type="button"
+                        onClick={() => setAnswers((prev) => ({ ...prev, [q.id]: oi }))}
+                        className={`text-left text-[14px] px-3.5 py-2.5 rounded-lg border transition-colors ${
+                          chosen === oi
+                            ? oi === q.correct
+                              ? 'border-[#0F766E] bg-teal-50 font-semibold text-[#0F294A]'
+                              : 'border-[#B45309] bg-amber-50 font-medium text-[#92400E]'
+                            : 'border-slate-200 hover:bg-slate-50 text-slate-800'
+                        }`}
+                      >
+                        {opt}
+                      </button>
+                    ))}
+                  </div>
+                  {chosen !== undefined && (
+                    <div className={`text-[14px] p-3 rounded-lg flex items-start gap-2 ${isCorrect ? 'bg-teal-50 text-teal-950' : 'bg-amber-50 text-amber-950'}`}>
+                      {isCorrect ? (
+                        <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5 text-[#0F766E]" aria-hidden="true" />
+                      ) : (
+                        <XCircle className="w-4 h-4 shrink-0 mt-0.5 text-[#B45309]" aria-hidden="true" />
+                      )}
+                      <span>
+                        {isCorrect ? q.explanation : q.wrongReasons[chosen]}
+                      </span>
+                    </div>
+                  )}
+                </div>
+              )
+            })}
+          </div>
+
+          <div className="rounded-xl bg-white border border-slate-200 p-5 shadow-sm space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h3 className="text-[20px] font-bold text-[#0F294A]">Searchable Glossary</h3>
+              <input
+                value={glossarySearch}
+                onChange={(e) => setGlossarySearch(e.target.value)}
+                placeholder="Search terms..."
+                aria-label="Search glossary terms"
+                className="rounded-lg border border-slate-300 px-3 py-1.5 text-[14px] w-52"
+              />
+            </div>
+            <div className="grid md:grid-cols-2 gap-3">
+              {filteredGlossary.map(([term, info]) => (
+                <div key={term} className="rounded-lg border border-slate-200 bg-slate-50/70 p-3.5 space-y-1">
+                  <div className="flex items-center justify-between gap-2">
+                    <strong className="text-[15px] text-[#0F294A]">{term}</strong>
+                    <span className="text-[12px] text-[#475569]">{info.category}</span>
+                  </div>
+                  <p className="text-[14px] text-slate-700 leading-relaxed">{info.detail}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+    </div>
+  )
+}
