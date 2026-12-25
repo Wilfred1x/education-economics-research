@@ -7,11 +7,9 @@ checksums, and standalone HTML platform structure.
 """
 import hashlib
 import json
-import re
 from datetime import datetime, timezone
 from pathlib import Path
 
-import numpy as np
 import pandas as pd
 import statsmodels.formula.api as smf
 
