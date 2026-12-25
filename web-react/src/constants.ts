@@ -19,8 +19,8 @@ export const ROUTES: { id: RouteId; label: string; description: string }[] = [
 
 export const PLATFORM_VERSION = '5.1.0'
 export const MANUSCRIPT_VERSION = '4.0.0'
-export const V4_PDF_URL = 'https://drive.google.com/file/d/1eGjchLYF5JC_AW270L4RI996EmBBjSH1/view?usp=drivesdk'
-export const BRIEF1_PDF_URL = 'https://drive.google.com/file/d/1_YEwv0_dkPTCvkrn8Nnvb2C3jKPF0WTm/view?usp=drivesdk'
+export const V4_PDF_URL = 'https://drive.google.com/file/d/1I3bmBHKlpW4YteNvFhGIuHJFM00oS4Pt/view?usp=drivesdk'
+export const BRIEF1_PDF_URL = 'https://drive.google.com/file/d/1aV80WAGuzXUkZu5jM47PF6diA7qKhAuK/view?usp=drivesdk'
 export const REPO_URL = platformData.links.repo
 
 export interface SpecMeta {
