@@ -165,7 +165,7 @@ export function ForestPlot({
             <span className="w-2.5 h-2.5 rounded-full bg-[#2DA89E] inline-block" aria-hidden="true" />
             <span>{showThreeStateLegend ? 'Significant (BH-FDR q < 0.05)' : 'Statistically distinct from 0'}</span>
           </span>
-          {showThreeStateLegend && (<span className="inline-flex items-center gap-1.5"><span className="w-2.5 h-2.5 bg-[#D99B26] border border-[#1C222B] inline-block" aria-hidden="true" /><span>Nominal only (p < 0.05; fails BH-FDR)</span></span>)}
+          {showThreeStateLegend && (<span className="inline-flex items-center gap-1.5"><span className="w-2.5 h-2.5 bg-[#D99B26] border border-[#1C222B] inline-block" aria-hidden="true" /><span>Nominal only (p &lt; 0.05; fails BH-FDR)</span></span>)}
             <span className="inline-flex items-center gap-1.5">
             <span className="w-2.5 h-2.5 rotate-45 border-2 border-[#8B98AB] bg-[#1C222B] inline-block" aria-hidden="true" />
             <span>Inconclusive (95% CI crosses 0{showThreeStateLegend ? ', p ≥ 0.05' : ''})</span>
