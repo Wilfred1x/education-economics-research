@@ -59,7 +59,7 @@
     },
     {
       "id": "M2",
-      "label": "Categorical Education (Sheepskin)",
+      "label": "Categorical Education (Credential Indicators)",
       "formula": "ln_wage ~ C(edu_cat) + pot_exp + pot_exp_sq",
       "weighted": true,
       "cov_type": "HC3",
