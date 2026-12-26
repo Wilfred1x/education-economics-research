@@ -4,6 +4,8 @@ All notable changes to this applied economics research project are documented he
 
 ## [Unreleased]
 ### Changed
+- Pre-outreach website cleanup: Overview now leads with the primary +9.94% adjusted earnings association and 95% CI [+5.35%, +14.74%]; the simulated $172,916 NPV moved to the Data Explorer simulator and is labeled hypothetical; Findings presents earnings before employment; Methodology follows the six-section sequence and distinguishes `make all` from `make reproduce`; Publications lists the current brief, working paper, and technical appendix with local PDF downloads.
+- Replaced “isolates the completion margin” with “focuses on the completion margin” in the executive research brief sources so the website and publications use the same wording.
 - Reorganized the academic publications into an executive research brief, a main working paper, and a technical appendix, each with PDF and editable DOCX files in `paper/output/`.
 - Archived the superseded v4 working-paper PDF, research-brief PDF, and v4 HTML manuscript under `paper/archive/`.
 - Added `scripts/14_build_academic_publications.py` so the three publications can be regenerated from verified repository outputs without changing the website or statistical models.

@@ -44,7 +44,8 @@ Superseded publication files are retained for provenance and are not the current
 - `paper/archive/ma_education_earnings_manuscript_v4.pdf`: superseded working-paper PDF
 - `paper/archive/MA_Research_Brief_1_AA_vs_Some_College.pdf`: superseded research-brief PDF
 
-Earlier Google Drive links remain historical only:
+Public Google Drive copies of the current publications:
 
-- Working Paper Manuscript (PDF, v4.0 / v5.2 disclosures): https://drive.google.com/file/d/1I3bmBHKlpW4YteNvFhGIuHJFM00oS4Pt/view?usp=drivesdk
-- Research Brief 1 (PDF, v5.2 disclosures): https://drive.google.com/file/d/1aV80WAGuzXUkZu5jM47PF6diA7qKhAuK/view?usp=drivesdk
+- Executive Research Brief: https://drive.google.com/file/d/1aV80WAGuzXUkZu5jM47PF6diA7qKhAuK/view?usp=drivesdk
+- Main Working Paper: https://drive.google.com/file/d/1I3bmBHKlpW4YteNvFhGIuHJFM00oS4Pt/view?usp=drivesdk
+- Technical Appendix: https://drive.google.com/file/d/1-jSSy4VcnY1_rRp_crkiHti8hOOSu7iY/view?usp=drivesdk

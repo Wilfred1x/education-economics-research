@@ -370,7 +370,7 @@ export function ExplorerPage({ initialSub }: { initialSub?: string }) {
           Data Explorer
         </h1>
         <p className="text-[16px] text-[#A3B0C2] prose-measure">
-          Compare states in the 51-jurisdiction National Atlas, simulate hypothetical education pathways, or build statistical intuition in the Learning Lab.
+          The National Atlas compares household income across states. The primary Massachusetts research measures individual earnings. The pathway simulator reports hypothetical scenarios, and the Learning Lab builds statistical intuition.
         </p>
       </div>
 
@@ -395,16 +395,19 @@ export function ExplorerPage({ initialSub }: { initialSub?: string }) {
 
       {sub === 'atlas' && (
         <section className="space-y-6">
+          <Callout tone="navy" title="Household income, not individual earnings">
+            The National Atlas measures median household income, unemployment, bachelor’s-degree attainment, and regional prices. The primary Massachusetts research measures individual worker earnings. Atlas rankings are not estimates of the associate-degree earnings association.
+          </Callout>
           <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-[#1C222B] border border-[#2D3543] p-4">
-            <label className="text-[14px] flex flex-wrap items-center gap-2">
+            <label className="text-[14px] flex flex-wrap items-center gap-2 min-w-0 max-w-full">
               <span className="font-semibold text-[#E6E9EF]">Map metric:</span>
               <select
                 value={atlasMetric}
                 onChange={(e) => setAtlasMetric(e.target.value as AtlasMetric)}
-                className="rounded-lg border border-[#2D3543] bg-[#14181F] px-3 py-1.5 text-[14px] text-[#E6E9EF]"
+                className="max-w-full min-w-0 rounded-lg border border-[#2D3543] bg-[#14181F] px-3 py-1.5 text-[14px] text-[#E6E9EF]"
               >
-                <option value="rpp_income">RPP-adjusted household income (2025 C-CPI-U $)</option>
-                <option value="nom_income">Real median household income in constant 2025 dollars, before regional price adjustment</option>
+                <option value="rpp_income">RPP-adjusted household income</option>
+                <option value="nom_income">Real median household income (2025 $)</option>
                 <option value="unemp">Unemployment rate (2024)</option>
                 <option value="ba_plus">Bachelor’s degree or higher, ages 25+ (2024)</option>
               </select>
@@ -553,14 +556,14 @@ export function ExplorerPage({ initialSub }: { initialSub?: string }) {
                 />
               </div>
             </div>
-            <div className="overflow-x-auto max-h-96 rounded-lg border border-[#2D3543]">
+            <div className="overflow-x-auto max-h-96 max-w-full rounded-lg border border-[#2D3543]">
               <table className="w-full text-[14px] tabular-nums">
                 <thead className="bg-[#252C38] border-b border-[#2D3543] sticky top-0 text-[#A3B0C2]">
                   <tr>
                     <th className="text-left p-2.5 cursor-pointer" onClick={() => { setAtlasSort('name'); setAtlasAsc(!atlasAsc) }}>Jurisdiction</th>
                     <th className="text-right p-2.5 cursor-pointer" onClick={() => { setAtlasSort('rpp'); setAtlasAsc(!atlasAsc) }}>RPP 2024</th>
                     <th className="text-right p-2.5 cursor-pointer" onClick={() => { setAtlasSort('metric'); setAtlasAsc(!atlasAsc) }}>RPP Income (2025$)</th>
-                    <th className="text-right p-2.5">Real median household income in constant 2025 dollars, before regional price adjustment</th>
+                    <th className="text-right p-2.5">Household income (2025 $)</th>
                     <th className="text-right p-2.5">Unemp.</th>
                     <th className="text-right p-2.5">BA+ (25+)</th>
                   </tr>
@@ -589,12 +592,27 @@ export function ExplorerPage({ initialSub }: { initialSub?: string }) {
 
       {sub === 'simulator' && (
         <section className="space-y-6">
-          <Callout tone="amber" title="Hypothetical Simulated Projections — Not Empirical Findings">
-            Illustrative browser-side cash flows anchored to 2024 MA FTFY median wages. These simulated NPV results are separate from the empirical regression findings. Conservative, Baseline, and Optimistic presets use different time horizons and assumptions (30, 35, and 40 years, with different grant, growth, inflation, and discount settings); they are scenario illustrations, not statistical confidence intervals. Transfer pathway (CC→BA) applies community college net tuition in Years 1–2 and 4-year net tuition in Years 3–4 using exact Fisher real discounting. Monte Carlo bands use 200 seeded deterministic draws (<code>seed = 4219</code>) with a single permanent growth-rate shock (<code>N(0, σ × 0.25)</code>) per draw—omitting annual wage shocks, unemployment spells, debt-interest amortization, and taxes/transfers. Net tuition (tuition minus grants) is charged upfront during school years without also deducting loan principal or interest repayments, avoiding double-counting of education costs.
+          <Callout tone="amber" title="Hypothetical simulated projections">
+            Every figure in this simulator is hypothetical. These scenario illustrations are separate from the empirical regression findings and are not statistical confidence intervals.
           </Callout>
 
-          <div className="grid lg:grid-cols-12 gap-5">
-            <div className="lg:col-span-5 rounded-xl bg-[#1C222B] border border-[#2D3543] p-5 shadow-none space-y-5">
+          <div className="rounded-xl bg-[#262116] border border-[#5E471A] p-5 sm:p-6">
+            <p className="text-[12px] font-semibold uppercase tracking-wide text-[#E8B856] mb-1">
+              Hypothetical · Simulated economic value
+            </p>
+            <p className="text-[14px] font-medium text-[#A3B0C2]">
+              Baseline associate-degree pathway vs. high school, 35-year horizon
+            </p>
+            <p className="mt-2 text-[36px] sm:text-[42px] font-bold text-[#E8B856] leading-none tabular-nums">
+              +$172,916
+            </p>
+            <p className="mt-2 text-[13px] text-[#A3B0C2] leading-relaxed">
+              Published baseline hypothetical NPV under the default simulator assumptions. Conservative (+$89,521, 30-year horizon) and optimistic (+$245,741, 40-year horizon) figures use different assumptions and are scenario illustrations, not confidence intervals. Changing the controls below updates the live hypothetical table; it does not change the published baseline figure.
+            </p>
+          </div>
+
+          <div className="grid lg:grid-cols-12 gap-5 min-w-0">
+            <div className="lg:col-span-5 min-w-0 rounded-xl bg-[#1C222B] border border-[#2D3543] p-5 shadow-none space-y-5">
               <div className="flex items-center justify-between gap-2">
                 <h2 className="text-[20px] font-bold text-[#E6E9EF]">Scenario Assumptions</h2>
                 <button
@@ -624,7 +642,7 @@ export function ExplorerPage({ initialSub }: { initialSub?: string }) {
                 <PairedSlider label="Career horizon" value={sim.horizon} min={15} max={42} step={1} suffix=" yrs" onChange={(v) => setSim({ ...sim, horizon: v })} />
               </div>
 
-              <Collapsible title="Advanced Settings" subtitle="Inflation, discount rate, and Monte Carlo volatility">
+              <Collapsible title="Advanced settings" defaultOpen={false}>
                 <div className="space-y-4">
                   <PairedSlider label="Inflation assumption" value={sim.inflation} min={1} max={5} step={0.1} suffix="%" onChange={(v) => setSim({ ...sim, inflation: v })} />
                   <PairedSlider label="Discount rate" value={sim.discountRate} min={1} max={8} step={0.1} suffix="%" onChange={(v) => setSim({ ...sim, discountRate: v })} />
@@ -637,10 +655,10 @@ export function ExplorerPage({ initialSub }: { initialSub?: string }) {
               </p>
             </div>
 
-            <div className="lg:col-span-7 space-y-5">
+            <div className="lg:col-span-7 min-w-0 space-y-5">
               <div className="rounded-xl bg-[#1C222B] border border-[#2D3543] p-5 shadow-none space-y-3">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <h2 className="text-[20px] font-bold text-[#E6E9EF]">Cumulative Discounted Earnings Over Time</h2>
+                  <h2 className="text-[20px] font-bold text-[#E6E9EF]">Hypothetical cumulative discounted earnings</h2>
                   <button
                     type="button"
                     onClick={() => downloadCsv('education_simulator_scenarios.csv', simScenarios)}
@@ -667,19 +685,25 @@ export function ExplorerPage({ initialSub }: { initialSub?: string }) {
                   </ResponsiveContainer>
                 </div>
                 <p className="text-[13px] text-[#A3B0C2]">
-                  Break-even marks the first year cumulative discounted earnings (minus net tuition) surpass the high school diploma pathway. Baselines use 2024 Massachusetts full-time, full-year weighted median wages; real growth and real discount rates use exact Fisher real discounting, and P10–P90 bands come from 200 seeded Monte Carlo draws.
+                  Hypothetical break-even marks the first year cumulative discounted earnings (minus net tuition) surpass the high school diploma pathway. Wage baselines use 2024 Massachusetts full-time, full-year weighted median earnings.
                 </p>
               </div>
 
-              <div className="rounded-xl bg-[#1C222B] border border-[#2D3543] overflow-x-auto shadow-none">
-                <table className="w-full text-[14px] tabular-nums">
+              <Collapsible title="Simulator assumptions and Monte Carlo details">
+                <p className="text-[14px] text-[#C0CAD8] leading-relaxed">
+                  Illustrative browser-side cash flows are anchored to 2024 Massachusetts full-time, full-year median wages. Conservative, Baseline, and Optimistic presets use different time horizons and assumptions (30, 35, and 40 years, with different grant, growth, inflation, and discount settings). The transfer pathway (CC→BA) applies community college net tuition in Years 1–2 and 4-year net tuition in Years 3–4 using exact Fisher real discounting. Monte Carlo bands use 200 seeded deterministic draws (seed = 4219) with a single permanent growth-rate shock (N(0, σ × 0.25)) per draw, omitting annual wage shocks, unemployment spells, debt-interest amortization, and taxes/transfers. Net tuition (tuition minus grants) is charged upfront during school years without also deducting loan principal or interest repayments, avoiding double-counting of education costs.
+                </p>
+              </Collapsible>
+
+              <div className="rounded-xl bg-[#1C222B] border border-[#2D3543] overflow-x-auto max-w-full">
+                <table className="w-full text-[14px] tabular-nums min-w-[640px]">
                   <thead className="bg-[#252C38] border-b border-[#2D3543] text-[#A3B0C2]">
                     <tr>
                       <th className="text-left p-3 font-semibold">Pathway</th>
-                      <th className="text-right p-3 font-semibold">Total NPV</th>
-                      <th className="text-right p-3 font-semibold">Net vs. HS</th>
-                      <th className="text-right p-3 font-semibold">Uncertainty (P10–P90)</th>
-                      <th className="text-right p-3 font-semibold">Break-even</th>
+                      <th className="text-right p-3 font-semibold">Hypothetical NPV</th>
+                      <th className="text-right p-3 font-semibold">Hypothetical net vs. HS</th>
+                      <th className="text-right p-3 font-semibold">Hypothetical P10–P90</th>
+                      <th className="text-right p-3 font-semibold">Hypothetical break-even</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-[#2D3543] text-[#C0CAD8]">

@@ -13,15 +13,23 @@ export const ROUTES: { id: RouteId; label: string; description: string }[] = [
   { id: 'findings', label: 'Findings', description: 'Earnings, subgroups, model stability, and New England' },
   { id: 'explorer', label: 'Data Explorer', description: 'National Atlas, Pathway Simulator, and Learning Lab' },
   { id: 'methodology', label: 'Methodology', description: 'Data, equations, reconciliation, and limitations' },
-  { id: 'publications', label: 'Publications', description: 'Working papers, briefs, citations, and history' },
+  { id: 'publications', label: 'Publications', description: 'Research brief, working paper, appendix, and citations' },
   { id: 'about', label: 'About', description: 'Author background and research focus' },
 ]
 
 export const PLATFORM_VERSION = '5.2.0'
 export const MANUSCRIPT_VERSION = '4.0.0'
-export const V4_PDF_URL = 'https://drive.google.com/file/d/1I3bmBHKlpW4YteNvFhGIuHJFM00oS4Pt/view?usp=drivesdk'
-export const BRIEF1_PDF_URL = 'https://drive.google.com/file/d/1aV80WAGuzXUkZu5jM47PF6diA7qKhAuK/view?usp=drivesdk'
 export const REPO_URL = platformData.links.repo
+export const REPRODUCIBILITY_GUIDE_URL = `${REPO_URL}/blob/main/docs/reproducibility.md`
+export const AUTHOR_EMAIL = 'wilfredassolloh@gmail.com'
+
+export const BRIEF_PDF_PATH = './executive_research_brief.pdf'
+export const PAPER_PDF_PATH = './main_working_paper.pdf'
+export const APPENDIX_PDF_PATH = './technical_appendix.pdf'
+
+export const BRIEF_DRIVE_URL = 'https://drive.google.com/file/d/1aV80WAGuzXUkZu5jM47PF6diA7qKhAuK/view?usp=drivesdk'
+export const PAPER_DRIVE_URL = 'https://drive.google.com/file/d/1I3bmBHKlpW4YteNvFhGIuHJFM00oS4Pt/view?usp=drivesdk'
+export const APPENDIX_DRIVE_URL = 'https://drive.google.com/file/d/1-jSSy4VcnY1_rRp_crkiHti8hOOSu7iY/view?usp=drivesdk'
 
 export interface SpecMeta {
   id: string
