@@ -42,6 +42,10 @@ export function AboutPage() {
           </p>
         </div>
 
+        <p className="text-[14px] text-[#A3B0C2]">
+          AI-assisted tools were used during project development, including programming, debugging, statistical implementation, cross-checking numerical results, and document preparation.
+        </p>
+
         <div className="pt-2 border-t border-[#2D3543] flex flex-wrap items-center gap-4 text-[14px]">
           <a
             href={`mailto:${AUTHOR_EMAIL}`}

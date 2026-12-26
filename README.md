@@ -1,6 +1,7 @@
 # The Economic Value of Completing an Associate Degree (v5.2.0)
 
 **Author:** Wilfred  
+**Disclosure:** AI-assisted tools were used during project development, including programming, debugging, statistical implementation, cross-checking numerical results, and document preparation.  
 **Platform Version:** 5.2.0 (December 25, 2026) · **Working Paper / Model Version:** v4.0 (v5.2 Disclosures) · **Status:** Unpublished Working Paper  
 **License:** MIT (`Copyright (c) 2026 Wilfred`)  
 **Live Platform:** https://wilfred1x.github.io/education-economics-research/  

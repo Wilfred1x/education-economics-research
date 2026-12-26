@@ -9,6 +9,11 @@ REPO = "https://github.com/Wilfred1x/education-economics-research"
 TITLE = "The Economic Value of Completing an Associate Degree"
 DATE = "December 25, 2026"
 AUTHOR = "Wilfred"
+DISCLOSURE = (
+    "AI-assisted tools were used during project development, including programming, "
+    "debugging, statistical implementation, cross-checking numerical results, and "
+    "document preparation."
+)
 
 
 def _header(kind: str, subtitle: str) -> str:
@@ -44,6 +49,7 @@ def brief_html(ctx: dict, css_href: str, fig_forest: str, fig_medians: str) -> s
 <p><strong>Methods.</strong> Survey-weighted log-earnings regressions control for experience, demographics, hours, and region. Standard errors use official Census SDR. Employment uses a weighted linear probability model.</p>
 <p><strong>Limitations.</strong> The design is observational and cross-sectional. Unmeasured ability, motivation, and family resources may explain part of the gap. Results describe Massachusetts in 2024. The specification is retrospective rather than externally preregistered.</p>
 <p><strong>Conclusion.</strong> Completing an associate degree is associated with higher earnings than stopping at some college without a degree. The evidence supports a completion association, not a causal effect or a measure of intergenerational mobility.</p>
+<p class="small"><strong>Disclosure.</strong> {DISCLOSURE}</p>
 <p class="small"><strong>Further materials.</strong> Working paper: {REPO}/blob/main/paper/output/main_working_paper.pdf. Technical appendix: {REPO}/blob/main/paper/output/technical_appendix.pdf. GitHub repository: {REPO}. Research website: {SITE}.</p>
 """
     return wrap_html(f"{TITLE}: Executive Research Brief", body, css_href, "brief")
@@ -175,8 +181,8 @@ def paper_html(ctx: dict, css_href: str, fig_forest: str) -> str:
 <h2>10. Conclusion</h2>
 <p>In verified 2024 Massachusetts ACS estimates, completing an associate degree is associated with higher earnings than some college without a degree and with a higher probability of employment than high school completion. Companion specifications that account for weeks worked, hourly pay, or full-time full-year status remain positive. The evidence supports a completion association in this cross section. It does not establish that finishing an associate degree would raise earnings for a randomly selected non-completer, and it does not measure intergenerational mobility. Causal interpretation requires designs that observe students before enrollment and follow them into the labor market.</p>
 
-<h2>11. Author Contributions</h2>
-<p>Wilfred is the sole author responsible for the research question, study design, econometric specification, microdata verification, manuscript writing, and publication of this working paper.</p>
+<h2>11. Author Contributions &amp; Disclosure</h2>
+<p>Wilfred is the sole author responsible for the research question, study design, econometric specification, microdata verification, manuscript writing, and publication of this working paper. {DISCLOSURE}</p>
 
 <h2>12. References</h2>
 <div class="refs">
@@ -526,5 +532,6 @@ Employment LPM AA vs. HS: +11.11 pp, SDR SE = 0.96 pp, N = 37,349.</p>
 <img src="{figs['medians']}" alt="Median earnings by education"/>
 <figcaption><strong>Figure M1.</strong> Full-time, full-year median annual earnings by education, Massachusetts 2024. Source: verified descriptive SDR table.</figcaption>
 </figure>
+<p class="small"><strong>Disclosure.</strong> {DISCLOSURE}</p>
 """
     return wrap_html(f"{TITLE}: Technical Appendix", body, css_href, "appendix")
