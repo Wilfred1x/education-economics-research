@@ -519,7 +519,7 @@ export function ExplorerPage({ initialSub }: { initialSub?: string }) {
             <h2 className="text-[20px] font-bold text-[#E6E9EF]">
               Top 12 States{atlasMetric === 'unemp' ? ' (Lowest Unemployment Rate)' : ''}
             </h2>
-            <div className="h-64 w-full" role="img" aria-label="Bar chart showing top 12 jurisdictions for selected metric.">
+            <div className="h-64 w-full min-w-0 max-w-full" role="img" aria-label="Bar chart showing top 12 jurisdictions for selected metric.">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={top12Data} margin={{ top: 10, right: 16, left: 8, bottom: 8 }}>
                   <CartesianGrid strokeDasharray="3 3" stroke="#2D3543" vertical={false} />
@@ -528,7 +528,7 @@ export function ExplorerPage({ initialSub }: { initialSub?: string }) {
                     tickFormatter={(v) => (atlasMetric === 'rpp_income' || atlasMetric === 'nom_income' ? `$${Math.round(v / 1000)}k` : `${v}%`)}
                     tick={{ fontSize: 12, fill: '#A3B0C2' }}
                   />
-                  <Tooltip formatter={(v: number) => formatMetricValue(v, atlasMetric)} contentStyle={{ backgroundColor: '#1C222B', borderColor: '#2D3543', color: '#E6E9EF', borderRadius: 8, fontSize: 14 }} itemStyle={{ color: '#E6E9EF' }} labelStyle={{ color: '#A3B0C2' }} />
+                  <Tooltip formatter={(v: number) => formatMetricValue(v, atlasMetric)} allowEscapeViewBox={{ x: false, y: true }} wrapperStyle={{ maxWidth: '100%', outline: 'none' }} contentStyle={{ backgroundColor: '#1C222B', borderColor: '#2D3543', color: '#E6E9EF', borderRadius: 8, fontSize: 14, whiteSpace: 'normal' }} itemStyle={{ color: '#E6E9EF' }} labelStyle={{ color: '#A3B0C2' }} />
                   <Bar dataKey="value" isAnimationActive={false} radius={[4, 4, 0, 0]}>
                     {top12Data.map((r) => (
                       <Cell key={r.abbr} fill={r.abbr === 'MA' ? '#7AA2D4' : '#2DA89E'} />
@@ -668,14 +668,14 @@ export function ExplorerPage({ initialSub }: { initialSub?: string }) {
                     CSV
                   </button>
                 </div>
-                <div className="h-72 w-full" role="img" aria-label="Line chart of cumulative discounted earnings across four education pathways over the chosen career horizon.">
+                <div className="h-72 w-full min-w-0 max-w-full" role="img" aria-label="Line chart of cumulative discounted earnings across four education pathways over the chosen career horizon.">
                   <ResponsiveContainer width="100%" height="100%">
                     <LineChart data={cumulativeSeries} margin={{ top: 10, right: 16, left: 8, bottom: 8 }}>
                       <CartesianGrid strokeDasharray="3 3" stroke="#2D3543" />
                       <XAxis dataKey="year" tickFormatter={(v) => `Yr ${v}`} tick={{ fontSize: 12, fill: '#A3B0C2' }} />
                       <YAxis tickFormatter={(v) => `$${Math.round(v / 1000)}k`} tick={{ fontSize: 12, fill: '#A3B0C2' }} />
                       <ReferenceLine y={0} stroke="#7AA2D4" strokeDasharray="3 3" />
-                      <Tooltip formatter={(v: number) => fmtUsd(v)} labelFormatter={(l) => `Year ${l}`} contentStyle={{ backgroundColor: '#1C222B', borderColor: '#2D3543', color: '#E6E9EF', borderRadius: 8, fontSize: 14 }} itemStyle={{ color: '#E6E9EF' }} labelStyle={{ color: '#A3B0C2' }} />
+                      <Tooltip formatter={(v: number) => fmtUsd(v)} labelFormatter={(l) => `Year ${l}`} allowEscapeViewBox={{ x: false, y: true }} wrapperStyle={{ maxWidth: '100%', outline: 'none' }} contentStyle={{ backgroundColor: '#1C222B', borderColor: '#2D3543', color: '#E6E9EF', borderRadius: 8, fontSize: 14, whiteSpace: 'normal' }} itemStyle={{ color: '#E6E9EF' }} labelStyle={{ color: '#A3B0C2' }} />
                       <Legend wrapperStyle={{ fontSize: 13, color: '#C0CAD8' }} />
                       <Line type="monotone" dataKey="HS" name="High school" stroke="#8B98AB" strokeWidth={2} dot={false} isAnimationActive={false} />
                       <Line type="monotone" dataKey="AA" name="Associate degree" stroke="#2DA89E" strokeWidth={2.5} dot={false} isAnimationActive={false} />

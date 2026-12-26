@@ -1,12 +1,13 @@
-import { useEffect, useState } from 'react'
+import { lazy, Suspense, useEffect, useState } from 'react'
 import { Menu, X } from 'lucide-react'
 import { REPO_URL, ROUTES, type RouteId } from './constants'
-import { OverviewPage } from './pages/OverviewPage'
-import { FindingsPage } from './pages/FindingsPage'
-import { ExplorerPage } from './pages/ExplorerPage'
-import { MethodologyPage } from './pages/MethodologyPage'
-import { PublicationsPage } from './pages/PublicationsPage'
-import { AboutPage } from './pages/AboutPage'
+
+const OverviewPage = lazy(() => import('./pages/OverviewPage').then((m) => ({ default: m.OverviewPage })))
+const FindingsPage = lazy(() => import('./pages/FindingsPage').then((m) => ({ default: m.FindingsPage })))
+const ExplorerPage = lazy(() => import('./pages/ExplorerPage').then((m) => ({ default: m.ExplorerPage })))
+const MethodologyPage = lazy(() => import('./pages/MethodologyPage').then((m) => ({ default: m.MethodologyPage })))
+const PublicationsPage = lazy(() => import('./pages/PublicationsPage').then((m) => ({ default: m.PublicationsPage })))
+const AboutPage = lazy(() => import('./pages/AboutPage').then((m) => ({ default: m.AboutPage })))
 
 function parseHash(): RouteId {
   const raw = window.location.hash.replace(/^#\/?/, '').split('?')[0].toLowerCase()
@@ -49,16 +50,16 @@ export default function App() {
       </a>
 
       <header className="sticky top-0 z-40 bg-[#181D26]/95 backdrop-blur border-b border-[#2D3543]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 sm:h-[72px] flex items-center justify-between gap-4">
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 h-16 sm:h-[72px] flex items-center justify-between gap-2 sm:gap-4 min-w-0">
           <button
             type="button"
             onClick={() => navigate('overview')}
-            className="text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2DA89E] rounded-md px-1 -ml-1 shrink-0"
+            className="text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2DA89E] rounded-md px-1 -ml-1 min-w-0"
           >
-            <span className="block font-serif-academic text-[18px] sm:text-[20px] font-bold text-[#E6E9EF] leading-tight">
+            <span className="block font-serif-academic text-[16px] min-[360px]:text-[18px] sm:text-[20px] font-bold text-[#E6E9EF] leading-tight">
               Education Economics Research
             </span>
-            <span className="block text-[13px] text-[#A3B0C2] italic leading-tight">
+            <span className="block text-[12px] min-[360px]:text-[13px] text-[#A3B0C2] italic leading-tight">
               Independent research by Wilfred
             </span>
           </button>
@@ -93,7 +94,7 @@ export default function App() {
             aria-expanded={menuOpen}
             aria-controls="mobile-nav"
             aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            className="lg:hidden inline-flex items-center justify-center p-2 rounded-lg border border-[#2D3543] text-[#E6E9EF] hover:bg-[#252C38]"
+            className="lg:hidden shrink-0 inline-flex items-center justify-center p-2 rounded-lg border border-[#2D3543] text-[#E6E9EF] hover:bg-[#252C38]"
           >
             {menuOpen ? <X className="w-5 h-5" aria-hidden="true" /> : <Menu className="w-5 h-5" aria-hidden="true" />}
           </button>
@@ -103,7 +104,7 @@ export default function App() {
           <nav
             id="mobile-nav"
             aria-label="Mobile navigation"
-            className="lg:hidden border-t border-[#2D3543] bg-[#1C222B] px-4 py-3 space-y-1 shadow-md"
+            className="lg:hidden border-t border-[#2D3543] bg-[#1C222B] px-3 sm:px-4 py-3 space-y-1 shadow-md max-w-full overflow-x-hidden"
           >
             {ROUTES.map((item) => {
               const active = route === item.id
@@ -116,14 +117,14 @@ export default function App() {
                     navigate(item.id)
                   }}
                   aria-current={active ? 'page' : undefined}
-                  className={`block px-3.5 py-2.5 rounded-lg text-[15px] font-medium transition-colors ${
+                  className={`block w-full max-w-full px-3.5 py-2.5 rounded-lg text-[15px] font-medium transition-colors ${
                     active
                       ? 'bg-[#243B55] text-[#E6E9EF]'
                       : 'text-[#D4DBE6] hover:bg-[#252C38]'
                   }`}
                 >
-                  <span className="block">{item.label}</span>
-                  <span className={`block text-[12px] font-normal ${active ? 'text-slate-200' : 'text-[#A3B0C2]'}`}>
+                  <span className="block break-words">{item.label}</span>
+                  <span className={`block text-[12px] font-normal break-words ${active ? 'text-slate-200' : 'text-[#A3B0C2]'}`}>
                     {item.description}
                   </span>
                 </a>
@@ -133,13 +134,21 @@ export default function App() {
         )}
       </header>
 
-      <main id="main-content" className="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-10">
-        {route === 'overview' && <OverviewPage onNavigate={navigate} />}
-        {route === 'findings' && <FindingsPage initialSub={subTarget} />}
-        {route === 'explorer' && <ExplorerPage initialSub={subTarget} />}
-        {route === 'methodology' && <MethodologyPage />}
-        {route === 'publications' && <PublicationsPage />}
-        {route === 'about' && <AboutPage />}
+      <main id="main-content" className="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-10 min-w-0">
+        <Suspense
+          fallback={
+            <p className="text-[15px] text-[#A3B0C2]" role="status">
+              Loading…
+            </p>
+          }
+        >
+          {route === 'overview' && <OverviewPage onNavigate={navigate} />}
+          {route === 'findings' && <FindingsPage initialSub={subTarget} />}
+          {route === 'explorer' && <ExplorerPage initialSub={subTarget} />}
+          {route === 'methodology' && <MethodologyPage />}
+          {route === 'publications' && <PublicationsPage />}
+          {route === 'about' && <AboutPage />}
+        </Suspense>
       </main>
 
       <footer className="border-t border-[#2D3543] bg-[#1C222B] mt-8">
