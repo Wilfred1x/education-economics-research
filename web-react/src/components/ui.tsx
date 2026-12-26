@@ -157,7 +157,7 @@ export function ForestPlot({
   const activeRow = rows.find((r) => r.id === (activeId ?? selectedId))
 
   return (
-    <figure className="rounded-xl border border-[#2D3543] bg-[#1C222B] p-4 sm:p-5 space-y-4">
+    <figure className="rounded-xl border border-[#2D3543] bg-[#1C222B] p-4 sm:p-5 space-y-4 max-w-full min-w-0">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <h3 className="text-[17px] font-semibold text-[#E6E9EF]">{title}</h3>
         <div className="flex flex-wrap items-center gap-4 text-[13px] text-[#A3B0C2]">
@@ -202,7 +202,7 @@ export function ForestPlot({
         </div>
       )}
 
-      <div className="overflow-x-auto">
+      <div className="overflow-x-auto max-w-full min-w-0">
         <div className="min-w-[600px]">
           <div className="grid grid-cols-[minmax(190px,260px)_1fr_135px] gap-3 pb-2 border-b border-[#2D3543] text-[13px] font-semibold text-[#A3B0C2]">
             <div>Group / Specification</div>
