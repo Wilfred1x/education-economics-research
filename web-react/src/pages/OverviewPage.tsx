@@ -130,7 +130,7 @@ export function OverviewPage({ onNavigate }: { onNavigate: (route: RouteId, sub?
           </div>
         </div>
 
-        <div className="h-64 sm:h-72 w-full" role="img" aria-label={`Bar chart comparing 2024 weighted median earnings in Massachusetts: Some college, no degree earns ${fmtUsd(medianRow.sc_usd)}, while Associate degree earns ${fmtUsd(medianRow.aa_usd)}.`}>
+        <div className="h-64 sm:h-72 w-full min-w-0 max-w-full" role="img" aria-label={`Bar chart comparing 2024 weighted median earnings in Massachusetts: Some college, no degree earns ${fmtUsd(medianRow.sc_usd)}, while Associate degree earns ${fmtUsd(medianRow.aa_usd)}.`}>
           <ResponsiveContainer width="100%" height="100%">
             <BarChart data={descriptiveMedianData} margin={{ top: 28, right: 16, left: 8, bottom: 8 }}>
               <CartesianGrid strokeDasharray="3 3" stroke="#2D3543" vertical={false} />
@@ -144,7 +144,9 @@ export function OverviewPage({ onNavigate }: { onNavigate: (route: RouteId, sub?
               />
               <Tooltip
                 formatter={(v: number) => [fmtUsd(v), 'Weighted median earnings']}
-                contentStyle={{ backgroundColor: '#1C222B', borderColor: '#2D3543', color: '#E6E9EF', borderRadius: 8, fontSize: 14 }} itemStyle={{ color: '#E6E9EF' }} labelStyle={{ color: '#A3B0C2' }}
+                allowEscapeViewBox={{ x: false, y: true }}
+                wrapperStyle={{ maxWidth: '100%', outline: 'none' }}
+                contentStyle={{ backgroundColor: '#1C222B', borderColor: '#2D3543', color: '#E6E9EF', borderRadius: 8, fontSize: 14, whiteSpace: 'normal' }} itemStyle={{ color: '#E6E9EF' }} labelStyle={{ color: '#A3B0C2' }}
               />
               <Bar dataKey="median" maxBarSize={120} isAnimationActive={false} radius={[6, 6, 0, 0]}>
                 {descriptiveMedianData.map((entry) => (

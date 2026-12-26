@@ -25,6 +25,8 @@
     scroll-behavior: smooth;
     font-size: 16px;
     background-color: var(--color-bg);
+    overflow-x: clip;
+    max-width: 100%;
   }
 
   body {
@@ -33,6 +35,7 @@
     color: var(--color-text);
     line-height: 1.6;
     overflow-x: clip;
+    max-width: 100%;
   }
 
   h1,
@@ -85,4 +88,35 @@
 
 .prose-measure {
   max-width: 75ch;
+}
+
+/* Keep Recharts HTML tooltips from expanding the document width on narrow viewports.
+   Inactive tooltips remain in the layout and can sit past the viewport after a chart resize. */
+.recharts-responsive-container,
+.recharts-wrapper {
+  max-width: 100%;
+  min-width: 0;
+}
+
+.recharts-tooltip-wrapper {
+  max-width: calc(100vw - 1rem);
+}
+
+.recharts-default-tooltip {
+  white-space: normal !important;
+  max-width: min(18rem, calc(100vw - 2rem));
+}
+
+@media (max-width: 639px) {
+  .recharts-default-tooltip {
+    max-width: min(11.5rem, calc(100vw - 8.5rem));
+  }
+}
+
+.recharts-tooltip-wrapper[style*='visibility: hidden'],
+.recharts-tooltip-wrapper[style*='visibility:hidden'] {
+  max-width: 0 !important;
+  max-height: 0 !important;
+  overflow: hidden !important;
+  transform: none !important;
 }

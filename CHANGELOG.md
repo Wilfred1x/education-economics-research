@@ -3,6 +3,10 @@
 All notable changes to this applied economics research project are documented here.
 
 ## [Unreleased]
+### Fixed
+- Prevented 320px horizontal overflow when opening the mobile navigation menu by keeping the header brand and menu button within the viewport and containing Recharts tooltip layout.
+- Split the Vite production bundle with route-level lazy loading and vendor/chart/map chunks so no output chunk exceeds the default 500 kB warning limit.
+
 ### Changed
 - Pre-outreach website cleanup: Overview now leads with the primary +9.94% adjusted earnings association and 95% CI [+5.35%, +14.74%]; the simulated $172,916 NPV moved to the Data Explorer simulator and is labeled hypothetical; Findings presents earnings before employment; Methodology follows the six-section sequence and distinguishes `make all` from `make reproduce`; Publications lists the current brief, working paper, and technical appendix with local PDF downloads.
 - Replaced “isolates the completion margin” with “focuses on the completion margin” in the executive research brief sources so the website and publications use the same wording.
