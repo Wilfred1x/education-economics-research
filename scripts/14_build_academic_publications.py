@@ -248,15 +248,22 @@ def main() -> None:
     }
 
     html_file_to_docx(
-        brief_html_path, OUT_DIR / "executive_research_brief.docx", "Executive Research Brief"
+        brief_html_path,
+        OUT_DIR / "executive_research_brief.docx",
+        "Executive Research Brief",
+        "The Economic Value of Completing an Associate Degree: Executive Research Brief",
     )
     html_file_to_docx(
-        paper_html_path, OUT_DIR / "main_working_paper.docx", "Academic Working Paper"
+        paper_html_path,
+        OUT_DIR / "main_working_paper.docx",
+        "Academic Working Paper",
+        "The Economic Value of Completing an Associate Degree: Academic Working Paper",
     )
     html_file_to_docx(
         appendix_html_path,
         OUT_DIR / "technical_appendix.docx",
         "Technical and Statistical Appendix",
+        "The Economic Value of Completing an Associate Degree: Technical and Statistical Appendix",
     )
 
     for name, n_pages in pages.items():

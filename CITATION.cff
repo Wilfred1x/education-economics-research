@@ -1,8 +1,8 @@
 cff-version: 1.2.0
 message: "If you use this software, data pipeline, or working paper, please cite it as below."
-title: "Completing the Associate Degree: Earnings, Employment, and Regional Purchasing Power in Massachusetts and the United States (2019-2024)"
-version: 5.2.0
-date-released: 2026-12-25
+title: "The Economic Value of Completing an Associate Degree"
+version: 5.2.1
+date-released: 2026-12-26
 license: MIT
 authors:
   - given-names: Wilfred

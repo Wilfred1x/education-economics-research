@@ -25,7 +25,7 @@ def _header(kind: str, subtitle: str) -> str:
 <p class="meta"><strong>Author:</strong> {AUTHOR}, {AFFILIATION}<br/>
 <strong>Date:</strong> {DATE}<br/>
 <strong>Status:</strong> Unpublished working paper<br/>
-<strong>Empirical release:</strong> Platform v5.2.0; manuscript series based on verified v4.0 estimates</p>
+<strong>Empirical release:</strong> Platform v5.2.1; manuscript series based on verified v4.0 estimates</p>
 """
 
 
@@ -35,13 +35,13 @@ def brief_html(ctx: dict, css_href: str, fig_forest: str, fig_medians: str) -> s
     emp = ctx["emp"]
     body = f"""
 {_header("Executive Research Brief", "Conditional earnings and employment associations in Massachusetts")}
-<p><strong>Research question.</strong> Among prime-age workers in Massachusetts, how strongly is completing an associate degree associated with annual earnings and employment probability, relative to attending some college without completing a degree?</p>
+<p><strong>Research question.</strong> Among working-age adults in Massachusetts, how strongly is completing an associate degree associated with annual earnings and employment probability, relative to attending some college without completing a degree?</p>
 <p><strong>Economic relevance.</strong> Many adults have some college credit and no degree. The ACS cross-sectional category captures that current attainment, including both individuals who left college without a credential and some who may be currently enrolled or temporarily paused. Comparing associate-degree completers with workers in this category focuses on the completion margin most relevant for persistence policy. The estimates are conditional associations from observational survey data, not causal returns.</p>
 <p><strong>Data and sample.</strong> The primary source is the 2024 ACS 1-Year PUMS for Massachusetts, including 80 official replicate weights. The main earnings sample contains {num(ctx['n_workers'])} employed adults aged 25–64 with real wages of at least $1,000. The employment sample contains {num(ctx['n_emp'])} adults aged 25–64. Descriptive files also cover {num(ctx['n_pooled'])} pooled Massachusetts records from 2019 and 2021–2024.</p>
 <p><strong>Principal findings.</strong> In Model M3, associate-degree completion is associated with {pct(m3['aa_vs_sc_hp_pct'])} higher annual earnings than some college without a degree (95% SDR CI {ci_pct(m3['aa_vs_sc_ci95_lo'], m3['aa_vs_sc_ci95_hi'])}). Adding ln(WKWN) yields {pct(wk['aa_vs_sc_hp_pct'])} {ci_pct(wk['aa_vs_sc_ci95_lo'], wk['aa_vs_sc_ci95_hi'])}. Hourly and full-time/full-year associations are {pct(ctx['hourly_sc'])} and {pct(ctx['ftfy_sc'])}. Relative to high school or GED, the M3 association is {pct(ctx['aa_hs'])}. Associate-degree completion is also associated with a {pp(emp['lpm_aa_vs_hs_pp'])} higher employment probability relative to high school or GED (SDR SE = {emp['lpm_aa_vs_hs_sdr_se_pp']:.2f} pp).</p>
 <figure>
 <img src="{fig_forest}" alt="Forest plot of associate versus some college earnings associations"/>
-<figcaption><strong>Figure 1.</strong> Conditional associate-degree versus some-college earnings associations, Massachusetts 2024. The filled circle is the primary M3 estimate. Source: ACS 1-Year PUMS; verified platform v5.2.0 outputs.</figcaption>
+<figcaption><strong>Figure 1.</strong> Conditional associate-degree versus some-college earnings associations, Massachusetts 2024. The filled circle is the primary M3 estimate. Source: ACS 1-Year PUMS; verified platform v5.2.1 outputs.</figcaption>
 </figure>
 <figure>
 <img src="{fig_medians}" alt="Full-time full-year median earnings by education"/>
@@ -51,7 +51,7 @@ def brief_html(ctx: dict, css_href: str, fig_forest: str, fig_medians: str) -> s
 <p><strong>Limitations.</strong> The design is observational and cross-sectional. Unmeasured ability, motivation, and family resources may explain part of the gap. The ACS “some college, no degree” category records current educational attainment and does not establish that every person in the group permanently left college. Results describe Massachusetts in 2024. The specification is retrospective rather than externally preregistered.</p>
 <p><strong>Conclusion.</strong> Completing an associate degree is associated with higher earnings than some college without a degree. The evidence supports a completion association, not a causal effect or a measure of intergenerational mobility.</p>
 <p class="small"><strong>Disclosure.</strong> {DISCLOSURE}</p>
-<p class="small"><strong>Further materials.</strong> Working paper: {REPO}/blob/main/paper/output/main_working_paper.pdf. Technical appendix: {REPO}/blob/main/paper/output/technical_appendix.pdf. GitHub repository: {REPO}. Research website: {SITE}.</p>
+<p class="small"><strong>Further materials.</strong> <a href="{SITE}">Research website</a>. <a href="{SITE}main_working_paper.pdf">Main working paper</a>. <a href="{SITE}technical_appendix.pdf">Technical appendix</a>. <a href="{REPO}">GitHub repository</a>. <a href="{REPO}/releases/tag/v5.2.1">Release v5.2.1</a>.</p>
 """
     return wrap_html(f"{TITLE}: Executive Research Brief", body, css_href, "brief")
 
@@ -73,7 +73,7 @@ def paper_html(ctx: dict, css_href: str, fig_forest: str) -> str:
 <h2>2. Introduction</h2>
 <p>Education is a central human-capital investment. Labor-market summaries often compare bachelor’s degrees with high school diplomas, but a large group of adults have some college credit and no degree. For community colleges, the relevant margin is frequently completion versus some college without a credential. The ACS some-college category records current educational attainment; it includes both adults who left college without a credential and some who may be currently enrolled or temporarily paused.</p>
 <p>Massachusetts is a high-attainment state: {ctx['ba_plus']:.2f}% of adults aged 25 and older hold a bachelor’s degree or higher, and {ctx['aa_share']:.2f}% hold an associate degree. Full-time, full-year associate-degree holders have a weighted median wage of {usd(ctx['aa_ftfy_med'])}, compared with {usd(ctx['sc_ftfy_med'])} for some college without a degree and {usd(ctx['hs_ftfy_med'])} for high school or GED. Those descriptive gaps mix hours, demographics, and local labor markets. Regression adjustment is needed before comparing workers who look similar on observed characteristics.</p>
-<p>The central research question is: among prime-age Massachusetts workers, how strongly is associate-degree completion associated with earnings and employment relative to some college without a degree, and relative to high school or GED completion? The contribution is a transparent, survey-design-consistent estimate of that completion margin, accompanied by employment, robustness, and regional evidence. The paper does not claim a new causal estimator. Related administrative and experimental studies are discussed in Section 3 and remain the appropriate source for causal interpretation.</p>
+<p>The central research question is: among working-age Massachusetts workers, how strongly is associate-degree completion associated with earnings and employment relative to some college without a degree, and relative to high school or GED completion? The contribution is a transparent, survey-design-consistent estimate of that completion margin, accompanied by employment, robustness, and regional evidence. The paper does not claim a new causal estimator. Related administrative and experimental studies are discussed in Section 3 and remain the appropriate source for causal interpretation.</p>
 <p>Two distinctions organize the remainder of the paper. First, descriptive median gaps are reported separately from regression-adjusted associations. Second, empirical estimates are reported separately from hypothetical net-present-value scenarios. A reader who needs only the headline comparison can begin with Table 3 and Figure 1; the technical appendix supplies the complete coefficient tables and robustness evidence.</p>
 
 <h2>3. Literature Review</h2>
@@ -91,10 +91,10 @@ def paper_html(ctx: dict, css_href: str, fig_forest: str) -> str:
     [
         ["Massachusetts ACS person records, 2024", num(ctx['n_raw']), "Raw PUMS file"],
         ["Adults aged 25–64 with known education", num(ctx['n_emp']), "Employment universe"],
-        ["Prime-age employed workers, real wages ≥ $1,000", num(ctx['n_workers']), "Main earnings sample"],
+        ["Working-age employed workers, real wages ≥ $1,000", num(ctx['n_workers']), "Main earnings sample"],
         ["Full-time, full-year workers", num(ctx['n_ftfy']), "FTFY robustness sample"],
         ["Pooled MA person records, 2019 and 2021–2024", num(ctx['n_pooled']), "Descriptive trends"],
-        ["Pooled prime-age workers, 2019 and 2021–2024", num(ctx['n_pooled_workers']), "Multi-year descriptive sample"],
+        ["Pooled working-age workers, 2019 and 2021–2024", num(ctx['n_pooled_workers']), "Multi-year descriptive sample"],
     ],
     numeric_cols={1},
     caption="Table 1. Sample construction, Massachusetts ACS PUMS",
@@ -102,7 +102,7 @@ def paper_html(ctx: dict, css_href: str, fig_forest: str) -> str:
 )}
 <p>Person weights PWGTP are used in descriptive statistics and in the weighted regressions. Standard errors for the primary Massachusetts models use the official 80-replicate successive difference replication estimator described in Section 5. Complete variable definitions appear in Appendix A and in <em>docs/data_dictionary.md</em>.</p>
 {html_table(
-    ["Education tier", "Prime-age N", "FTFY N", "FTFY median", "Prime-age median"],
+    ["Education tier", "Working-age N", "FTFY N", "FTFY median", "Working-age median"],
     [
         ["Less than high school", num(ctx['desc']['Less than High School']['prime_n']), num(ctx['desc']['Less than High School']['ftfy_n']), usd(ctx['desc']['Less than High School']['ftfy_median']), usd(ctx['desc']['Less than High School']['prime_median'])],
         ["High school / GED", num(ctx['desc']['High School / GED']['prime_n']), num(ctx['desc']['High School / GED']['ftfy_n']), usd(ctx['hs_ftfy_med']), usd(ctx['desc']['High School / GED']['prime_median'])],
@@ -153,7 +153,7 @@ def paper_html(ctx: dict, css_href: str, fig_forest: str) -> str:
 <figcaption><strong>Figure 1.</strong> Associate-degree versus some-college earnings associations across the primary and companion specifications. The filled circle is the primary M3 estimate. Source: ACS 1-Year PUMS, Massachusetts 2024; verified repository outputs.</figcaption>
 </figure>
 <p>The Massachusetts M3 estimate of {pct(m3['aa_vs_sc_hp_pct'])} differs from the harmonized New England specification estimate of {pct(rec['ne_harmonized_no_region_fe']['aa_vs_sc_hp_pct'])} by {rec['delta_pp']:.2f} percentage points. The verified reconciliation attributes that difference solely to the inclusion of Massachusetts region indicators in M3. Sample, weights, dependent variable, and other controls are otherwise identical.</p>
-<p>Employment results use the broader age 25–64 universe. Associate-degree completion is associated with a {pp(emp['lpm_aa_vs_hs_pp'])} higher employment probability relative to high school or GED (SDR SE = {emp['lpm_aa_vs_hs_sdr_se_pp']:.2f} pp). Some college without a degree is associated with {pp(emp['lpm_sc_vs_hs_pp'])} (SDR SE = {emp['lpm_sc_vs_hs_sdr_se_pp']:.2f} pp). The unweighted logit odds ratio for associate versus high school is {emp['logit_or_aa_vs_hs']:.3f}. Descriptive employment rates are {ctx['emp_aa']:.2f}% for associate-degree holders, {ctx['emp_sc']:.2f}% for some college, and {ctx['emp_hs']:.2f}% for high school or GED. These employment figures describe a higher probability of employment in the cross section. They do not measure employment stability over time. Appendix I reports the full employment-rate table.</p>
+<p>Employment results use the broader age 25–64 universe. The {pp(emp['lpm_aa_vs_hs_pp'])} employment association compares associate-degree completion with high school or GED, not with some college (SDR SE = {emp['lpm_aa_vs_hs_sdr_se_pp']:.2f} pp). Some college without a degree is associated with {pp(emp['lpm_sc_vs_hs_pp'])} (SDR SE = {emp['lpm_sc_vs_hs_sdr_se_pp']:.2f} pp). The unweighted logit odds ratio for associate versus high school is {emp['logit_or_aa_vs_hs']:.3f}. Descriptive employment rates are {ctx['emp_aa']:.2f}% for associate-degree holders, {ctx['emp_sc']:.2f}% for some college, and {ctx['emp_hs']:.2f}% for high school or GED. These employment figures describe a higher probability of employment in the cross section. They do not measure employment stability over time. Appendix I reports the full employment-rate table.</p>
 <p>The adjusted earnings associations are smaller than some unadjusted comparisons and larger than others, which is expected once hours, demographics, and region are held constant. The primary {pct(m3['aa_vs_sc_hp_pct'])} estimate should therefore be read as a conditional association among employed workers who meet the sample restrictions, not as the raw median gap in Table 2 and not as a causal return.</p>
 <p>A 95% confidence interval that excludes zero indicates that the estimated association is statistically distinguishable from no difference under the stated sampling model. It does not indicate that every associate-degree holder earns 9.94% more than a matched non-completer, and it does not convert the estimate into a predicted gain for a particular student. The weeks-worked, hourly, and full-time/full-year intervals likewise exclude zero, which is why the paper treats the positive completion association as robust in sign even though the point estimates are not identical.</p>
 
@@ -163,7 +163,7 @@ def paper_html(ctx: dict, css_href: str, fig_forest: str) -> str:
 
 <h2>8. Economic Interpretation</h2>
 <p>The estimates indicate that, in the 2024 Massachusetts cross section, workers who completed an associate degree earn more, on average, than observationally similar workers who attended college without completing a degree. Possible mechanisms include skill accumulation, occupational sorting, and credential signaling. The ACS design used here does not identify which mechanism is operating, and it does not identify a causal completion effect.</p>
-<p>A separate hypothetical simulator on the accompanying platform illustrates net present value under stated assumptions. Those projections are not empirical findings and are not statistical confidence intervals. The published baseline scenario compares an associate-degree pathway with high school completion over a 35-year horizon and reports a simulated net advantage of {usd(ctx['npv_base'])}. Conservative and optimistic presets use different horizons and assumptions—30 years and 40 years—and report {usd(ctx['npv_cons'])} and {usd(ctx['npv_opt'])}. Appendix K records tuition, grant, growth, inflation, and discount assumptions. The simulator uses 2024 full-time/full-year median wages, counts opportunity cost during school years, and applies exact Fisher real discounting. It omits taxes, unemployment spells, and debt-service paths, and it does not convert the regression associations in Table 3 into lifetime returns.</p>
+<p>A separate hypothetical simulator on the accompanying platform illustrates net present value under stated assumptions. Those projections are not empirical findings and are not statistical confidence intervals. The published baseline scenario compares an associate-degree pathway with high school or GED completion over a 35-year horizon and reports a simulated net advantage of {usd(ctx['npv_base'])}. That hypothetical NPV is not the primary earnings comparison, which is associate degree versus some college. Conservative and optimistic presets use different horizons and assumptions—30 years and 40 years—and report {usd(ctx['npv_cons'])} and {usd(ctx['npv_opt'])}. Appendix K records tuition, grant, growth, inflation, and discount assumptions. The simulator uses 2024 full-time/full-year median wages, counts opportunity cost during school years, and applies exact Fisher real discounting. It omits taxes, unemployment spells, and debt-service paths, and it does not convert the regression associations in Table 3 into lifetime returns.</p>
 <p>College Scorecard figures provide institutional context rather than worker-level estimates. Among 16 Massachusetts public associate-degree institutions, median completer debt is {usd(9000)} and median in-state tuition is {usd(6105)}. Those institutional medians help explain why a completion pathway can be inexpensive relative to bachelor’s programs, but they do not identify the earnings association in Table 3. Appendix J reports the sector medians.</p>
 <p>National BLS benchmarks are contextual only. In 2024, the annualized U.S. median for full-time associate-degree workers is $57,148, while the Massachusetts full-time/full-year associate-degree median is {usd(ctx['aa_ftfy_med'])}. That comparison describes a high-wage state labor market. It is not a harmonized ACS-to-CPS treatment effect and is not used as a regression outcome.</p>
 <p>The New England comparison is also supplementary. Using the harmonized specification without Massachusetts region indicators, the Massachusetts associate-versus-some-college association is {pct(ctx['rec']['ne_harmonized_no_region_fe']['aa_vs_sc_hp_pct'])}. Appendix E reports the other five New England states. Those estimates use smaller samples and wider intervals; Rhode Island’s reported interval crosses zero.</p>
@@ -344,8 +344,8 @@ def appendix_html(ctx: dict, css_href: str, figs: dict[str, str]) -> str:
                 num(row["n_schools"]),
                 usd(row["median_earnings_10yr"]),
                 usd(row["median_debt_completers"]),
-                usd(row["median_tuition_in_state"]),
-                f"{row['median_completion_pct']:.1f}%",
+                "—" if float(row["median_tuition_in_state"]) == 0.0 else usd(row["median_tuition_in_state"]),
+                "—" if float(row["median_completion_pct"]) == 0.0 else f"{row['median_completion_pct']:.1f}%",
             ]
         )
     pct_rows = []
@@ -428,13 +428,13 @@ def appendix_html(ctx: dict, css_href: str, figs: dict[str, str]) -> str:
 </figure>
 
 <h2>Appendix E. New England State Comparisons</h2>
-<p>Table E1 applies the harmonized specification without Massachusetts-specific region indicators. Intervals in this table are the verified New England comparison intervals. For Massachusetts, that table reports {pct(9.52)} with interval {ci_pct(4.27, 15.03)}. The SDR interval for the same harmonized point estimate is {ci_pct(4.99, 14.25)} and is the interval used in the working-paper reconciliation.</p>
+<p>Table E1 applies the harmonized specification without Massachusetts-specific region indicators. Intervals in this table use heteroskedasticity-robust HC3 standard errors, matching <em>scripts/09_replicate_weights_and_ne.py</em> and the website New England comparison. For Massachusetts, that table reports {pct(9.52)} with HC3 interval {ci_pct(4.27, 15.03)}. The SDR interval for the same harmonized point estimate is {ci_pct(4.99, 14.25)} and is the interval used in the working-paper reconciliation.</p>
 {html_table(
-    ["State", "Prime N", "AA FTFY median", "SC FTFY median", "AA vs. SC", "95% CI", "R²"],
+    ["State", "Working-age N", "AA FTFY median", "SC FTFY median", "AA vs. SC", "95% CI", "R²"],
     ne_rows,
     numeric_cols={1, 2, 3, 4, 5, 6},
     caption="Table E1. Harmonized New England comparison, 2024",
-    note="Source: data/processed/v3/new_england_comparison_2024.csv. Rhode Island’s reported interval crosses zero.",
+    note="Source: data/processed/v3/new_england_comparison_2024.csv. All Table E1 intervals use HC3 standard errors. Rhode Island’s reported interval crosses zero.",
     allow_break=True,
 )}
 <figure>
@@ -459,7 +459,7 @@ def appendix_html(ctx: dict, css_href: str, figs: dict[str, str]) -> str:
     ["Region", "Worker N", "BA+ share", "Median earnings", "AA median"],
     region_rows,
     numeric_cols={1, 2, 3, 4},
-    caption="Table G1. Massachusetts regional descriptive statistics, prime-age workers, 2024",
+    caption="Table G1. Massachusetts regional descriptive statistics, working-age workers, 2024",
     note="Source: data/processed/ma_region_analysis_2024.csv.",
 )}
 
@@ -502,7 +502,7 @@ def appendix_html(ctx: dict, css_href: str, figs: dict[str, str]) -> str:
     sc_rows,
     numeric_cols={1, 2, 3, 4, 5},
     caption="Table J1. Massachusetts College Scorecard sector medians",
-    note="Source: platform_data_v4.json, scorecard_debt. Zero tuition or completion entries reflect stored sector medians, including sectors with suppressed or inapplicable fields.",
+    note="Source: platform_data_v4.json, scorecard_debt, checked against data/raw/v4/ma_college_scorecard_debt_v4.json. An em dash marks a sector field that is suppressed or missing for every institution in that sector, including Private Nonprofit Associate completion and certificate-sector in-state tuition.",
     allow_break=True,
 )}
 
@@ -526,7 +526,7 @@ def appendix_html(ctx: dict, css_href: str, figs: dict[str, str]) -> str:
 M3 + ln(WKWN) AA vs. SC: diff = 0.093420, SDR SE = 0.019933, HP = +9.79%.<br/>
 Employment LPM AA vs. HS: +11.11 pp, SDR SE = 0.96 pp, N = 37,349.</p>
 <p>Pinned regeneration versions recorded on 25 December 2026 include pandas 3.1.2, NumPy 2.5.5, SciPy 1.18.1, statsmodels 0.15.0, scikit-learn 1.10.0, matplotlib 3.11.2, pypdf 7.4.2, WeasyPrint 70.0, pytest 9.2.0, and ruff 0.17.8. The repository test suite checks sample totals, replicate-weight code, the $1,000 real-wage cutoff, the weeks-worked estimates, three-state subgroup labeling, atlas arithmetic, Scorecard missingness, retrospective-specification wording, and privacy constraints.</p>
-<p>Cinelli–Hazlett sensitivity values stored with the primary contrast are RV = 2.54% for associate versus some college and RV = 3.83% for associate versus high school. Five-fold cross-validation for M3 reports mean RMSE 0.6889 and mean <em>R</em><sup>2</sup> 0.4265. Top-coding at a nominal wage of $740,000 affects 371 prime-age earners (1.301%). Excluding those earners leaves the associate-versus-high-school M3 association at +17.74%.</p>
+<p>Cinelli–Hazlett sensitivity values stored with the primary contrast are RV = 2.54% for associate versus some college and RV = 3.83% for associate versus high school. An unobserved confounder that explains roughly 2.5% of the residual variance in both education and earnings could reduce the associate-versus-some-college estimate to zero. These robustness values therefore reinforce that the findings are observational associations rather than causal proof. Five-fold cross-validation for M3 reports mean RMSE 0.6889 and mean <em>R</em><sup>2</sup> 0.4265. Top-coding at a nominal wage of $740,000 affects 371 working-age earners (1.301%). Excluding those earners leaves the associate-versus-high-school M3 association at +17.74%.</p>
 
 <h2>Appendix M. Supplementary Figure Notes</h2>
 <p>Figures C1, D1, E1, and H1 are regenerated for print and grayscale readability from the verified tables in this appendix. Earlier dashboard-style figures remain in <em>paper/figures/</em> for provenance. Descriptive median earnings by education also appear in the executive brief as Figure 2.</p>

@@ -2,17 +2,12 @@
 
 All notable changes to this applied economics research project are documented here.
 
-## [Unreleased]
-### Fixed
-- Prevented 320px horizontal overflow when opening the mobile navigation menu by keeping the header brand and menu button within the viewport and containing Recharts tooltip layout.
-- Split the Vite production bundle with route-level lazy loading and vendor/chart/map chunks so no output chunk exceeds the default 500 kB warning limit.
-
+## [5.2.1] - 2026-12-26
 ### Changed
-- Pre-outreach website cleanup: Overview now leads with the primary +9.94% adjusted earnings association and 95% CI [+5.35%, +14.74%]; the simulated $172,916 NPV moved to the Data Explorer simulator and is labeled hypothetical; Findings presents earnings before employment; Methodology follows the six-section sequence and distinguishes `make all` from `make reproduce`; Publications lists the current brief, working paper, and technical appendix with local PDF downloads.
-- Replaced “isolates the completion margin” with “focuses on the completion margin” in the executive research brief sources so the website and publications use the same wording.
-- Reorganized the academic publications into an executive research brief, a main working paper, and a technical appendix, each with PDF and editable DOCX files in `paper/output/`.
-- Archived the superseded v4 working-paper PDF, research-brief PDF, and v4 HTML manuscript under `paper/archive/`.
-- Added `scripts/14_build_academic_publications.py` so the three publications can be regenerated from verified repository outputs without changing the website or statistical models.
+- Final review corrections: author attribution is Wilfred Assolloh, Bunker Hill Community College; the Learning Lab subgroup quiz matches the 12 / 3 / 12 Benjamini-Hochberg classification; Findings states that the full-time, full-year companion restricts the sample from 28,508 to 22,821; and the ACS some-college category is described without implying permanent college abandonment.
+- Academic publication suite: current executive research brief, main working paper, and technical appendix remain available as PDF and DOCX in `paper/output/`, with clickable brief links, HC3 labeling for New England intervals, suppressed Scorecard fields shown as em dashes, and Cinelli–Hazlett interpretation.
+- Pre-outreach website polish: mobile navigation overflow fix, Vite bundle split, employment and simulated NPV comparison groups labeled against high school or GED, favicon, and Open Graph / Twitter preview tags.
+- One-click access: the README now links the live web app and the three publication PDFs at the top of the repository.
 
 ## [5.2.0] - 2026-12-25
 ### Changed & Fixed (Final Remaining Corrections)
@@ -27,7 +22,7 @@ All notable changes to this applied economics research project are documented he
 - **Earnings Specifications & BLS Context:** Presented annual, hourly, and FTFY earnings side by side with contextual BLS labeling.
 - **Terminology & Data Hygiene:** Replaced sheepskin phrasing with observed credential-completion premium terminology across active docs, scripts, tests, and processed outputs; fixed legacy `wage_outlier_high` flag scoping to `worker_mask` in `scripts/02_clean_and_validate.py`; updated MEHOINUS series labels in `scripts/01_acquire_data.py` to constant 2025 C-CPI-U dollars via FRED.
 - **Archive & Version Sync:** Archived v1.0 `paper/manuscript.md` to `paper/archive/manuscript_v1.0.md` with updated `paper/README.md`, and synchronized version `5.2.0` across `web-react/package.json`, `pyproject.toml`, `CITATION.cff`, `CHANGELOG.md`, and `web-react/src/constants.ts`.
-- 
+
 ## [5.1.0] - 2026-12-25
 
 ### Fixed & Clarified (Final Corrections Release — No New Models or Datasets)

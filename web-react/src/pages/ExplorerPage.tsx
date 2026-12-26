@@ -92,7 +92,7 @@ const QUIZ_ITEMS: QuizItem[] = [
   {
     id: 'q4',
     level: 'Advanced',
-    prompt: 'Across the 27 Massachusetts 80-replicate SDR subgroup tests, how many stay significant after Benjamini-Hochberg FDR control (q_BH < 0.05)?',
+    prompt: 'Across the 27 Massachusetts 80-replicate SDR subgroup tests, what is the Benjamini-Hochberg FDR classification breakdown?',
     options: ['All 27', '20 significant', '12 significant, 3 nominally significant, and 12 inconclusive', '5 significant'],
     correct: 2,
     explanation: 'Correct. After Benjamini-Hochberg FDR control across 27 tests, 12 associations remain significant, 3 are nominally significant but fail FDR control, and 12 are inconclusive.',
@@ -601,7 +601,7 @@ export function ExplorerPage({ initialSub }: { initialSub?: string }) {
               Hypothetical · Simulated economic value
             </p>
             <p className="text-[14px] font-medium text-[#A3B0C2]">
-              Baseline associate-degree pathway vs. high school, 35-year horizon
+              Baseline associate-degree pathway vs. high school or GED, 35-year horizon
             </p>
             <p className="mt-2 text-[36px] sm:text-[42px] font-bold text-[#E8B856] leading-none tabular-nums">
               +$172,916

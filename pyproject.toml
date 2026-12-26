@@ -1,6 +1,6 @@
 [project]
 name = "ma-education-earnings"
-version = "5.2.0"
+version = "5.2.1"
 description = "Educational Attainment, Earnings, and Economic Mobility: An Empirical Analysis of Massachusetts"
 readme = "README.md"
 requires-python = ">=3.11"

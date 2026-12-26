@@ -295,7 +295,7 @@ export function FindingsPage({ initialSub }: { initialSub?: string }) {
           <div className="space-y-4">
             <h2 className="text-[22px] font-bold text-[#E6E9EF]">Employment associations</h2>
             <p className="text-[14px] text-[#A3B0C2] prose-measure">
-              Employment results use the broader 2024 Massachusetts sample of adults aged 25–64 and are reported in percentage points, not percentages.
+              Employment results use the broader 2024 Massachusetts sample of adults aged 25–64 and are reported in percentage points, not percentages. The +11.11 percentage-point employment association compares associate-degree holders with high school or GED; it is distinct from the primary earnings headline, which compares associate degrees with some college.
             </p>
             <div className="grid md:grid-cols-3 gap-4">
               <div className="rounded-xl bg-[#1C222B] border border-[#2D3543] p-5">
