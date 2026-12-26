@@ -3,7 +3,7 @@ import { Download } from 'lucide-react'
 import v4 from '../data/platform_data_v4.json'
 import { SPEC_META } from '../constants'
 import { Callout, Collapsible, ForestPlot, type ForestRow, TermTip } from '../components/ui'
-import { downloadCsv, fmtInt, fmtPercentile, fmtPp, fmtUsd } from '../utils'
+import { downloadCsv, fmtInt, fmtPercentile, fmtUsd } from '../utils'
 
 type FindingsSub = 'earnings' | 'subgroups' | 'stability' | 'new-england'
 
@@ -134,7 +134,7 @@ export function FindingsPage({ initialSub }: { initialSub?: string }) {
           Empirical Findings
         </h1>
         <p className="text-[16px] text-[#A3B0C2] prose-measure">
-          Explore Massachusetts earnings and employment gaps, subgroup comparisons across 27 groups, model stability checks, and harmonized results for all six New England states.
+          Primary 2024 Massachusetts adjusted earnings results appear first, followed by employment associations. Subgroup analysis, robustness testing, and New England comparisons remain in the supplementary tabs.
         </p>
       </div>
 
@@ -159,133 +159,178 @@ export function FindingsPage({ initialSub }: { initialSub?: string }) {
 
       {sub === 'earnings' && (
         <section className="space-y-6">
-          <div className="grid md:grid-cols-3 gap-4">
-            <div className="rounded-xl bg-[#1C222B] border border-[#2D3543] p-5 shadow-none">
-              <p className="text-[14px] text-[#A3B0C2] font-medium">Employment gap (AA vs. high school)</p>
-              <p className="text-[34px] font-bold text-[#4FC3B9] mt-1 tabular-nums">
-                +{v4.employment_model_verified.lpm_aa_vs_hs_pp.toFixed(2)} pp
-              </p>
-              <p className="text-[13px] text-[#A3B0C2] mt-1 tabular-nums">
-                {fmtPp(v4.employment_model_verified.lpm_aa_vs_hs_pp, 2, true)} · SDR SE: {v4.employment_model_verified.lpm_aa_vs_hs_sdr_se_pp.toFixed(2)} pp
-              </p>
-            </div>
-            <div className="rounded-xl bg-[#1C222B] border border-[#2D3543] p-5 shadow-none">
-              <p className="text-[14px] text-[#A3B0C2] font-medium">Employment gap (some college vs. high school)</p>
-              <p className="text-[34px] font-bold text-[#E6E9EF] mt-1 tabular-nums">
-                +{v4.employment_model_verified.lpm_sc_vs_hs_pp.toFixed(2)} pp
-              </p>
-              <p className="text-[13px] text-[#A3B0C2] mt-1 tabular-nums">
-                {fmtPp(v4.employment_model_verified.lpm_sc_vs_hs_pp, 2, true)} · SDR SE: {v4.employment_model_verified.lpm_sc_vs_hs_sdr_se_pp.toFixed(2)} pp
-              </p>
-            </div>
-            <div className="rounded-xl bg-[#1C222B] border border-[#2D3543] p-5 shadow-none">
-              <p className="text-[14px] text-[#A3B0C2] font-medium">Logit odds ratio (AA vs. high school)</p>
-              <p className="text-[34px] font-bold text-[#E6E9EF] mt-1 tabular-nums">
-                {v4.employment_model_verified.logit_or_aa_vs_hs.toFixed(3)}×
-              </p>
-              <p className="text-[13px] text-[#A3B0C2] mt-1 tabular-nums">
-                Unweighted MLE (no survey/replicate weights) · n = {fmtInt(v4.employment_model_verified.n_obs)} (ages 25–64)
-              </p>
-            </div>
-          </div>
+          {(() => {
+            const r1 = v4.econometrics_lab.robustness_matrix.find((r) => r.spec_id === 'R1') ?? v4.econometrics_lab.robustness_matrix[0]
+            const r5 = v4.econometrics_lab.robustness_matrix.find((r) => r.spec_id === 'R5')
+            const r6 = v4.econometrics_lab.robustness_matrix.find((r) => r.spec_id === 'R6')
+            const fmtCi = (lo: number, hi: number) => `[${lo >= 0 ? '+' : ''}${lo.toFixed(2)}%, ${hi >= 0 ? '+' : ''}${hi.toFixed(2)}%]`
+            return (
+              <>
+                <div className="rounded-2xl bg-[#193033] border border-[#255754] p-6 sm:p-8">
+                  <p className="text-[12px] font-semibold uppercase tracking-wide text-[#4FC3B9] mb-2">
+                    Primary estimate · Adjusted earnings
+                  </p>
+                  <h2 className="text-[22px] sm:text-[24px] font-bold text-[#E6E9EF]">
+                    Associate degree vs. some college, no degree
+                  </h2>
+                  <p className="mt-3 text-[42px] sm:text-[52px] font-bold text-[#4FC3B9] leading-none tabular-nums">
+                    +{r1.aa_vs_sc_hp.toFixed(2)}%
+                  </p>
+                  <p className="mt-3 text-[16px] text-[#D4DBE6] tabular-nums">
+                    95% confidence interval {fmtCi(r1.aa_vs_sc_ci[0], r1.aa_vs_sc_ci[1])} · N = {fmtInt(r1.n_obs)} · SDR-80
+                  </p>
+                  <p className="mt-2 text-[14px] text-[#A3B0C2] leading-relaxed prose-measure">
+                    This is the primary regression-adjusted earnings association. It is distinct from the descriptive median earnings differences reported below, and it is not a causal return.
+                  </p>
+                </div>
 
-          <div className="rounded-xl bg-[#1C222B] border border-[#2D3543] p-5 sm:p-6 shadow-none space-y-4">
-            <h2 className="text-[20px] font-bold text-[#E6E9EF]">Comparing Earnings Specifications (2024 MA)</h2>
-            <div className="overflow-x-auto">
-              <table className="w-full text-left border-collapse text-[14px]">
-                <thead>
-                  <tr className="border-b border-[#2D3543] text-[#A3B0C2]">
-                    <th className="py-2.5 pr-4 font-semibold">Specification</th>
-                    <th className="py-2.5 px-4 font-semibold">AA vs. High School / GED</th>
-                    <th className="py-2.5 px-4 font-semibold">AA vs. Some College</th>
-                    <th className="py-2.5 pl-4 font-semibold">Sample &amp; R²</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-[#252C38] tabular-nums text-[#E6E9EF]">
-                  <tr>
-                    <td className="py-2.5 pr-4 font-medium">Annual earnings (M3 / R1, WLS + SDR-80)</td>
-                    <td className="py-2.5 px-4">+17.69% [+12.12%, +23.53%]</td>
-                    <td className="py-2.5 px-4 text-[#4FC3B9] font-semibold">+9.94% [+5.35%, +14.74%]</td>
-                    <td className="py-2.5 pl-4 text-[#A3B0C2]">N = 28,508 · R² = 0.4285</td>
-                  </tr>
-                  <tr>
-                    <td className="py-2.5 pr-4 font-medium">Hourly earnings (R6, ln_hourly, SDR-80)</td>
-                    <td className="py-2.5 px-4">+16.94% [+11.93%, +22.18%]</td>
-                    <td className="py-2.5 px-4 text-[#4FC3B9] font-semibold">+9.81% [+5.62%, +14.17%]</td>
-                    <td className="py-2.5 pl-4 text-[#A3B0C2]">N = 28,508 · R² = 0.2402</td>
-                  </tr>
-                  <tr>
-                    <td className="py-2.5 pr-4 font-medium">Full-time, full-year (R5, WKHP ≥ 35, WKWN ≥ 50)</td>
-                    <td className="py-2.5 px-4">+15.27% [+10.34%, +20.41%]</td>
-                    <td className="py-2.5 px-4 text-[#E8B856] font-semibold">+7.44% [+3.50%, +11.52%]</td>
-                    <td className="py-2.5 pl-4 text-[#A3B0C2]">N = 22,821 · R² = 0.3117</td>
-                  </tr>
-                  <tr>
-                    <td className="py-2.5 pr-4 font-medium">Annual earnings + ln(WKWN) (M3 weeks-worked control, SDR-80)</td>
-                    <td className="py-2.5 px-4">+{v4.weeks_worked_model.aa_vs_hs_hp_pct.toFixed(2)}% [{v4.weeks_worked_model.aa_vs_hs_ci95_lo >= 0 ? '+' : ''}{v4.weeks_worked_model.aa_vs_hs_ci95_lo.toFixed(2)}%, +{v4.weeks_worked_model.aa_vs_hs_ci95_hi.toFixed(2)}%]</td>
-                    <td className="py-2.5 px-4 text-[#4FC3B9] font-semibold">+{v4.weeks_worked_model.aa_vs_sc_hp_pct.toFixed(2)}% [{v4.weeks_worked_model.aa_vs_sc_ci95_lo >= 0 ? '+' : ''}{v4.weeks_worked_model.aa_vs_sc_ci95_lo.toFixed(2)}%, +{v4.weeks_worked_model.aa_vs_sc_ci95_hi.toFixed(2)}%]</td>
-                    <td className="py-2.5 pl-4 text-[#A3B0C2]">N = {fmtInt(v4.weeks_worked_model.n_obs)} · R² = {v4.weeks_worked_model.r2.toFixed(4)}</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-            <p className="text-[13px] text-[#A3B0C2] leading-relaxed border-t border-[#252C38] pt-3">
-              These rows report conditional earnings associations under alternative sample restrictions and controls. The annual, hourly, full-time/full-year, and weeks-worked specifications answer different questions and should not be subtracted from one another to assign a share of the earnings gap to work intensity. After adding ln(WKWN) to the existing M3 regression, the associate-degree association remains positive and similar: +{v4.weeks_worked_model.aa_vs_sc_hp_pct.toFixed(2)}% versus some college (95% SDR CI +{v4.weeks_worked_model.aa_vs_sc_ci95_lo.toFixed(2)}% to +{v4.weeks_worked_model.aa_vs_sc_ci95_hi.toFixed(2)}%) and +{v4.weeks_worked_model.aa_vs_hs_hp_pct.toFixed(2)}% versus high school / GED (95% SDR CI +{v4.weeks_worked_model.aa_vs_hs_ci95_lo.toFixed(2)}% to +{v4.weeks_worked_model.aa_vs_hs_ci95_hi.toFixed(2)}%), with N = {fmtInt(v4.weeks_worked_model.n_obs)} and R² = {v4.weeks_worked_model.r2.toFixed(4)}. Standard errors use all 80 Census replicate weights. Any BLS weekly-earnings comparison shown in this project is contextual only, not a harmonized ACS PUMS estimate.
+                <div className="rounded-xl bg-[#1C222B] border border-[#2D3543] p-5 sm:p-6 space-y-4">
+                  <h2 className="text-[22px] font-bold text-[#E6E9EF]">Supporting adjusted earnings specifications</h2>
+                  <p className="text-[14px] text-[#A3B0C2] leading-relaxed prose-measure">
+                    These companion estimates use the same 2024 Massachusetts workers, with alternative earnings concepts or an added weeks-worked control. They support the primary estimate and are not interchangeable with it.
+                  </p>
+                  <div className="overflow-x-auto">
+                    <table className="w-full text-left border-collapse text-[14px] min-w-[640px]">
+                      <thead>
+                        <tr className="border-b border-[#2D3543] text-[#A3B0C2]">
+                          <th className="py-2.5 pr-4 font-semibold">Specification</th>
+                          <th className="py-2.5 px-4 font-semibold">Adjusted earnings, AA vs. high school / GED</th>
+                          <th className="py-2.5 px-4 font-semibold">Adjusted earnings, AA vs. some college</th>
+                          <th className="py-2.5 pl-4 font-semibold">Sample &amp; R²</th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-[#252C38] tabular-nums text-[#E6E9EF]">
+                        <tr>
+                          <td className="py-2.5 pr-4 font-medium">Primary annual earnings (M3 / R1)</td>
+                          <td className="py-2.5 px-4">+{r1.aa_vs_hs_hp.toFixed(2)}% {fmtCi(r1.aa_vs_hs_ci[0], r1.aa_vs_hs_ci[1])}</td>
+                          <td className="py-2.5 px-4 text-[#4FC3B9] font-semibold">+{r1.aa_vs_sc_hp.toFixed(2)}% {fmtCi(r1.aa_vs_sc_ci[0], r1.aa_vs_sc_ci[1])}</td>
+                          <td className="py-2.5 pl-4 text-[#A3B0C2]">N = {fmtInt(r1.n_obs)} · R² = {r1.r2.toFixed(4)}</td>
+                        </tr>
+                        {r6 && (
+                          <tr>
+                            <td className="py-2.5 pr-4 font-medium">Hourly earnings (R6)</td>
+                            <td className="py-2.5 px-4">+{r6.aa_vs_hs_hp.toFixed(2)}% {fmtCi(r6.aa_vs_hs_ci[0], r6.aa_vs_hs_ci[1])}</td>
+                            <td className="py-2.5 px-4">+{r6.aa_vs_sc_hp.toFixed(2)}% {fmtCi(r6.aa_vs_sc_ci[0], r6.aa_vs_sc_ci[1])}</td>
+                            <td className="py-2.5 pl-4 text-[#A3B0C2]">N = {fmtInt(r6.n_obs)} · R² = {r6.r2.toFixed(4)}</td>
+                          </tr>
+                        )}
+                        {r5 && (
+                          <tr>
+                            <td className="py-2.5 pr-4 font-medium">Full-time, full-year (R5)</td>
+                            <td className="py-2.5 px-4">+{r5.aa_vs_hs_hp.toFixed(2)}% {fmtCi(r5.aa_vs_hs_ci[0], r5.aa_vs_hs_ci[1])}</td>
+                            <td className="py-2.5 px-4">+{r5.aa_vs_sc_hp.toFixed(2)}% {fmtCi(r5.aa_vs_sc_ci[0], r5.aa_vs_sc_ci[1])}</td>
+                            <td className="py-2.5 pl-4 text-[#A3B0C2]">N = {fmtInt(r5.n_obs)} · R² = {r5.r2.toFixed(4)}</td>
+                          </tr>
+                        )}
+                        <tr>
+                          <td className="py-2.5 pr-4 font-medium">Annual earnings + ln(WKWN)</td>
+                          <td className="py-2.5 px-4">+{v4.weeks_worked_model.aa_vs_hs_hp_pct.toFixed(2)}% {fmtCi(v4.weeks_worked_model.aa_vs_hs_ci95_lo, v4.weeks_worked_model.aa_vs_hs_ci95_hi)}</td>
+                          <td className="py-2.5 px-4">+{v4.weeks_worked_model.aa_vs_sc_hp_pct.toFixed(2)}% {fmtCi(v4.weeks_worked_model.aa_vs_sc_ci95_lo, v4.weeks_worked_model.aa_vs_sc_ci95_hi)}</td>
+                          <td className="py-2.5 pl-4 text-[#A3B0C2]">N = {fmtInt(v4.weeks_worked_model.n_obs)} · R² = {v4.weeks_worked_model.r2.toFixed(4)}</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                  <Collapsible title="How to read these supporting specifications">
+                    <p className="text-[14px] text-[#C0CAD8] leading-relaxed">
+                      These rows report conditional adjusted earnings associations under alternative sample restrictions and controls. The annual, hourly, full-time/full-year, and weeks-worked specifications answer different questions and should not be subtracted from one another to assign a share of the earnings gap to work intensity. After adding ln(WKWN) to the existing M3 regression, the associate-degree association remains positive and similar: +{v4.weeks_worked_model.aa_vs_sc_hp_pct.toFixed(2)}% versus some college (95% SDR CI +{v4.weeks_worked_model.aa_vs_sc_ci95_lo.toFixed(2)}% to +{v4.weeks_worked_model.aa_vs_sc_ci95_hi.toFixed(2)}%) and +{v4.weeks_worked_model.aa_vs_hs_hp_pct.toFixed(2)}% versus high school / GED (95% SDR CI +{v4.weeks_worked_model.aa_vs_hs_ci95_lo.toFixed(2)}% to +{v4.weeks_worked_model.aa_vs_hs_ci95_hi.toFixed(2)}%), with N = {fmtInt(v4.weeks_worked_model.n_obs)} and R² = {v4.weeks_worked_model.r2.toFixed(4)}. Standard errors use all 80 Census replicate weights. Any BLS weekly-earnings comparison shown in this project is contextual only, not a harmonized ACS PUMS estimate.
+                    </p>
+                  </Collapsible>
+                </div>
+
+                <div className="rounded-xl bg-[#1C222B] border border-[#2D3543] p-5 sm:p-6 space-y-4">
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                      <h2 className="text-[22px] font-bold text-[#E6E9EF]">
+                        Descriptive earnings distribution (2024 Massachusetts)
+                      </h2>
+                      <p className="text-[14px] text-[#A3B0C2]">
+                        Unadjusted earnings across the distribution, from lower earners (10th percentile) to higher earners (90th percentile). These descriptive percentages are not the adjusted earnings estimates above.
+                      </p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => downloadCsv('ma_2024_weighted_percentile_gaps.csv', v4.weighted_percentile_gaps)}
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#3A4454] bg-[#1C222B] hover:bg-[#252C38] text-[13px] font-medium text-[#E6E9EF]"
+                    >
+                      <Download className="w-4 h-4" aria-hidden="true" />
+                      Export CSV
+                    </button>
+                  </div>
+
+                  <div className="overflow-x-auto">
+                    <table className="w-full text-[14px] tabular-nums min-w-[720px]">
+                      <thead className="bg-[#252C38] border-y border-[#2D3543] text-[#A3B0C2]">
+                        <tr>
+                          <th className="text-left p-3 font-semibold">Earnings percentile</th>
+                          <th className="text-right p-3 font-semibold">Associate degree</th>
+                          <th className="text-right p-3 font-semibold">Some college, no degree</th>
+                          <th className="text-right p-3 font-semibold">High school diploma / GED</th>
+                          <th className="text-right p-3 font-semibold">Descriptive AA vs. some college</th>
+                          <th className="text-right p-3 font-semibold">Descriptive AA vs. high school</th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-[#252C38]">
+                        {v4.weighted_percentile_gaps.map((g) => (
+                          <tr key={g.quantile} className="hover:bg-[#252C38]">
+                            <td className="p-3 font-medium text-[#E6E9EF]">{fmtPercentile(g.quantile)}</td>
+                            <td className="p-3 text-right font-semibold">{fmtUsd(g.aa_usd)}</td>
+                            <td className="p-3 text-right">{fmtUsd(g.sc_usd)}</td>
+                            <td className="p-3 text-right">{fmtUsd(g.hs_usd)}</td>
+                            <td className="p-3 text-right text-[#4FC3B9] font-semibold">+{g.aa_vs_sc_pct.toFixed(1)}%</td>
+                            <td className="p-3 text-right">+{g.aa_vs_hs_pct.toFixed(1)}%</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                  <p className="text-[13px] text-[#A3B0C2] leading-relaxed">
+                    Source: 2024 ACS 1-Year PUMS (Massachusetts workers aged 25–64, weighted by PWGTP). Descriptive percentiles do not control for hours worked, age, demographics, or region.
+                  </p>
+                </div>
+              </>
+            )
+          })()}
+
+          <div className="space-y-4">
+            <h2 className="text-[22px] font-bold text-[#E6E9EF]">Employment associations</h2>
+            <p className="text-[14px] text-[#A3B0C2] prose-measure">
+              Employment results use the broader 2024 Massachusetts sample of adults aged 25–64 and are reported in percentage points, not percentages.
             </p>
-          </div><Callout tone="navy" title="Percentage vs. percentage points">
-            Earnings gaps are reported as <strong>relative percentages (%)</strong>—for example, +9.94% higher pay. Employment gaps are reported in <strong>percentage points (pp)</strong>—the direct arithmetic difference in employment probability between two groups.
-          </Callout>
-
-          <div className="rounded-xl bg-[#1C222B] border border-[#2D3543] p-5 sm:p-6 shadow-none space-y-4">
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <div>
-                <h2 className="text-[22px] font-bold text-[#E6E9EF]">
-                  Weighted Earnings Distribution (2024 Massachusetts)
-                </h2>
-                <p className="text-[14px] text-[#A3B0C2]">
-                  Unadjusted earnings across the distribution, from lower earners (10th percentile) to higher earners (90th percentile).
+            <div className="grid md:grid-cols-3 gap-4">
+              <div className="rounded-xl bg-[#1C222B] border border-[#2D3543] p-5">
+                <p className="text-[14px] text-[#A3B0C2] font-medium">Employment, associate degree vs. high school</p>
+                <p className="text-[32px] font-bold text-[#4FC3B9] mt-1 tabular-nums">
+                  +{v4.employment_model_verified.lpm_aa_vs_hs_pp.toFixed(2)} percentage points
+                </p>
+                <p className="text-[13px] text-[#A3B0C2] mt-1 tabular-nums">
+                  SDR SE: {v4.employment_model_verified.lpm_aa_vs_hs_sdr_se_pp.toFixed(2)} percentage points · N = {fmtInt(v4.employment_model_verified.n_obs)}
                 </p>
               </div>
-              <button
-                type="button"
-                onClick={() => downloadCsv('ma_2024_weighted_percentile_gaps.csv', v4.weighted_percentile_gaps)}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#3A4454] bg-[#1C222B] hover:bg-[#252C38] text-[13px] font-medium text-[#E6E9EF]"
-              >
-                <Download className="w-4 h-4" aria-hidden="true" />
-                Export CSV
-              </button>
+              <div className="rounded-xl bg-[#1C222B] border border-[#2D3543] p-5">
+                <p className="text-[14px] text-[#A3B0C2] font-medium">Employment, some college vs. high school</p>
+                <p className="text-[32px] font-bold text-[#E6E9EF] mt-1 tabular-nums">
+                  +{v4.employment_model_verified.lpm_sc_vs_hs_pp.toFixed(2)} percentage points
+                </p>
+                <p className="text-[13px] text-[#A3B0C2] mt-1 tabular-nums">
+                  SDR SE: {v4.employment_model_verified.lpm_sc_vs_hs_sdr_se_pp.toFixed(2)} percentage points
+                </p>
+              </div>
+              <div className="rounded-xl bg-[#1C222B] border border-[#2D3543] p-5">
+                <p className="text-[14px] text-[#A3B0C2] font-medium">Logit odds ratio, associate degree vs. high school</p>
+                <p className="text-[32px] font-bold text-[#E6E9EF] mt-1 tabular-nums">
+                  {v4.employment_model_verified.logit_or_aa_vs_hs.toFixed(3)}×
+                </p>
+                <p className="text-[13px] text-[#A3B0C2] mt-1 tabular-nums">
+                  Unweighted MLE · N = {fmtInt(v4.employment_model_verified.n_obs)}
+                </p>
+              </div>
             </div>
-
-            <div className="overflow-x-auto">
-              <table className="w-full text-[14px] tabular-nums">
-                <thead className="bg-[#252C38] border-y border-[#2D3543] text-[#A3B0C2]">
-                  <tr>
-                    <th className="text-left p-3 font-semibold">Earnings percentile</th>
-                    <th className="text-right p-3 font-semibold">Associate degree</th>
-                    <th className="text-right p-3 font-semibold">Some college, no degree</th>
-                    <th className="text-right p-3 font-semibold">High school diploma / GED</th>
-                    <th className="text-right p-3 font-semibold">AA vs. some college</th>
-                    <th className="text-right p-3 font-semibold">AA vs. high school</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-[#252C38]">
-                  {v4.weighted_percentile_gaps.map((g) => (
-                    <tr key={g.quantile} className="hover:bg-[#252C38]">
-                      <td className="p-3 font-medium text-[#E6E9EF]">{fmtPercentile(g.quantile)}</td>
-                      <td className="p-3 text-right font-semibold">{fmtUsd(g.aa_usd)}</td>
-                      <td className="p-3 text-right">{fmtUsd(g.sc_usd)}</td>
-                      <td className="p-3 text-right">{fmtUsd(g.hs_usd)}</td>
-                      <td className="p-3 text-right text-[#4FC3B9] font-semibold">+{g.aa_vs_sc_pct.toFixed(1)}%</td>
-                      <td className="p-3 text-right">+{g.aa_vs_hs_pct.toFixed(1)}%</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-            <p className="text-[13px] text-[#A3B0C2] leading-relaxed">
-              Source: 2024 ACS 1-Year PUMS (Massachusetts workers aged 25–64, weighted by PWGTP; 80 official Census SDR replicate weights). Descriptive percentiles do not control for hours worked, age, demographics, or region.
-            </p>
           </div>
+
+          <Callout tone="navy" title="Percentages and percentage points">
+            Adjusted and descriptive earnings differences are reported as <strong>relative percentages (%)</strong>, such as +9.94% higher pay. Employment differences are reported in <strong>percentage points</strong>, the arithmetic difference in employment probability between two groups.
+          </Callout>
         </section>
       )}
 
@@ -306,12 +351,12 @@ export function FindingsPage({ initialSub }: { initialSub?: string }) {
 
           <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-[#1C222B] border border-[#2D3543] p-4">
             <div className="flex flex-wrap items-center gap-3">
-              <label className="text-[14px] text-[#A3B0C2] flex items-center gap-2">
+              <label className="text-[14px] text-[#A3B0C2] flex flex-wrap items-center gap-2 min-w-0 max-w-full">
                 <span className="font-medium text-[#E6E9EF]">Group category:</span>
                 <select
                   value={subDim}
                   onChange={(e) => setSubDim(e.target.value)}
-                  className="rounded-lg border border-[#3A4454] bg-[#1C222B] px-3 py-1.5 text-[14px] text-[#E6E9EF]"
+                  className="max-w-full min-w-0 rounded-lg border border-[#3A4454] bg-[#1C222B] px-3 py-1.5 text-[14px] text-[#E6E9EF]"
                 >
                   {subDims.map((d) => (
                     <option key={d} value={d}>{d}</option>
@@ -319,17 +364,17 @@ export function FindingsPage({ initialSub }: { initialSub?: string }) {
                 </select>
               </label>
 
-              <label className="text-[14px] text-[#A3B0C2] flex items-center gap-2">
+              <label className="text-[14px] text-[#A3B0C2] flex flex-wrap items-center gap-2 min-w-0 max-w-full">
                 <span className="font-medium text-[#E6E9EF]">Evidence status:</span>
                 <select
                   value={statusFilter}
                   onChange={(e) => setStatusFilter(e.target.value as typeof statusFilter)}
-                  className="rounded-lg border border-[#3A4454] bg-[#1C222B] px-3 py-1.5 text-[14px] text-[#E6E9EF]"
+                  className="max-w-full min-w-0 rounded-lg border border-[#3A4454] bg-[#1C222B] px-3 py-1.5 text-[14px] text-[#E6E9EF]"
                 >
                   <option value="all">All {subgroupCounts.total} subgroups</option>
-                  <option value="fdr_sig">Significant — BH-FDR q &lt; 0.05 ({subgroupCounts.fdr_sig})</option>
-                  <option value="nominal_only">Nominal only — p &lt; 0.05; fails BH-FDR ({subgroupCounts.nominal_only})</option>
-                  <option value="inconclusive">Inconclusive — 95% CI crosses 0 ({subgroupCounts.inconclusive})</option>
+                  <option value="fdr_sig">Significant, BH-FDR ({subgroupCounts.fdr_sig})</option>
+                  <option value="nominal_only">Nominal only ({subgroupCounts.nominal_only})</option>
+                  <option value="inconclusive">Inconclusive ({subgroupCounts.inconclusive})</option>
                 </select>
               </label>
             </div>
