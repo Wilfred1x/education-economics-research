@@ -211,7 +211,6 @@ figcaption {{ font-family: 'DejaVu Sans', sans-serif; font-size: 7.6pt; color: #
 
 <h2>6. Author Contributions &amp; Disclaimers</h2>
 <p><strong>Author Contributions:</strong> Wilfred conceived the research design, acquired and audited all public datasets, implemented the Python and pure-NumPy econometric pipelines, generated all figures and JSON payloads, and wrote and reviewed this working paper.</p>
-<p><strong>AI Tools Disclosure:</strong> AI tools were used to assist with code, documentation, and editorial revisions. Wilfred remains responsible for the research question, statistical verification, interpretation, and published findings.</p>
 <p><strong>Disclaimers:</strong> All estimates reflect observational cross-sectional conditional earnings associations, not causal treatment effects or measures of intergenerational economic mobility. Simulated NPV figures, where discussed on the accompanying platform, are scenario illustrations with distinct time horizons and assumptions; they are not empirical findings and are not statistical confidence intervals.</p>
 </body></html>"""
 

@@ -773,7 +773,7 @@ def main() -> None:
     pd.DataFrame(cv_rows).to_csv(OUT_V3 / "ma_2024_cv5_results.csv", index=False)
 
     # ------------------------------------------------------------------
-    # 10. EXPORT platform_data_v3.json (NO PII, FIRST NAME ONLY, NO AI MENTION)
+    # 10. EXPORT platform_data_v3.json (NO PII, FIRST NAME ONLY)
     # ------------------------------------------------------------------
     payload = {
         "version": "3.0",
