@@ -319,4 +319,7 @@ def html_file_to_docx(html_path: Path, docx_path: Path, header: str) -> None:
     parser = _HtmlToDocx(doc)
     parser.feed(html_path.read_text(encoding="utf-8"))
     parser.close()
+    doc.core_properties.author = "Wilfred Assolloh"
+    doc.core_properties.subject = "Bunker Hill Community College"
+    doc.core_properties.title = header
     doc.save(docx_path)

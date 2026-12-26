@@ -122,8 +122,21 @@ def archive_superseded() -> None:
         shutil.move(str(html_src), str(dest))
 
 
-def render_pdf(html_path: Path, pdf_path: Path) -> int:
+def render_pdf(html_path: Path, pdf_path: Path, title: str) -> int:
     weasyprint.HTML(filename=str(html_path), base_url=str(html_path.parent)).write_pdf(str(pdf_path))
+    reader = pypdf.PdfReader(str(pdf_path))
+    writer = pypdf.PdfWriter()
+    writer.append(reader)
+    writer.add_metadata(
+        {
+            "/Title": title,
+            "/Author": "Wilfred Assolloh, Bunker Hill Community College",
+            "/Subject": "Bunker Hill Community College",
+            "/Creator": "Wilfred Assolloh",
+        }
+    )
+    with pdf_path.open("wb") as handle:
+        writer.write(handle)
     return len(pypdf.PdfReader(str(pdf_path)).pages)
 
 
@@ -218,11 +231,19 @@ def main() -> None:
 
     pages = {
         "executive_research_brief.pdf": render_pdf(
-            brief_html_path, OUT_DIR / "executive_research_brief.pdf"
+            brief_html_path,
+            OUT_DIR / "executive_research_brief.pdf",
+            "The Economic Value of Completing an Associate Degree: Executive Research Brief",
         ),
-        "main_working_paper.pdf": render_pdf(paper_html_path, OUT_DIR / "main_working_paper.pdf"),
+        "main_working_paper.pdf": render_pdf(
+            paper_html_path,
+            OUT_DIR / "main_working_paper.pdf",
+            "The Economic Value of Completing an Associate Degree: Academic Working Paper",
+        ),
         "technical_appendix.pdf": render_pdf(
-            appendix_html_path, OUT_DIR / "technical_appendix.pdf"
+            appendix_html_path,
+            OUT_DIR / "technical_appendix.pdf",
+            "The Economic Value of Completing an Associate Degree: Technical Appendix",
         ),
     }
 

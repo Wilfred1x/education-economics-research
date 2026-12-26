@@ -79,6 +79,7 @@ def wrap_html(title: str, body: str, css_href: str, body_class: str = "") -> str
 <head>
   <meta charset="utf-8"/>
   <title>{esc(title)}</title>
+  <meta name="author" content="Wilfred Assolloh, Bunker Hill Community College"/>
   <link rel="stylesheet" href="{esc(css_href)}"/>
 </head>
 <body{cls}>

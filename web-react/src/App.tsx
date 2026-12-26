@@ -60,7 +60,7 @@ export default function App() {
               Education Economics Research
             </span>
             <span className="block text-[12px] min-[360px]:text-[13px] text-[#A3B0C2] italic leading-tight">
-              Independent research by Wilfred
+              Independent research by Wilfred Assolloh
             </span>
           </button>
 
@@ -154,7 +154,7 @@ export default function App() {
       <footer className="border-t border-[#2D3543] bg-[#1C222B] mt-8">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-6 flex flex-wrap items-center justify-between gap-3 text-[13px] text-[#A3B0C2]">
           <p>
-            © 2026 Wilfred · Unpublished working paper · 2024 ACS 1-Year PUMS (80 SDR replicates) &amp; BEA 2024 RPP
+            © 2026 Wilfred Assolloh · Bunker Hill Community College · Unpublished working paper · 2024 ACS 1-Year PUMS (80 SDR replicates) &amp; BEA 2024 RPP
           </p>
           <a
             href={REPO_URL}

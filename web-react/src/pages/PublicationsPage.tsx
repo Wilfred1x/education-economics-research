@@ -100,7 +100,7 @@ export function PublicationsPage() {
       pdfFilename: 'executive_research_brief.pdf',
       driveUrl: BRIEF_DRIVE_URL,
       citation:
-        'Wilfred (2026). "The Economic Value of Completing an Associate Degree: Executive Research Brief." Unpublished. https://wilfred1x.github.io/education-economics-research/',
+        'Assolloh, Wilfred (2026). "The Economic Value of Completing an Associate Degree: Executive Research Brief." Bunker Hill Community College. Unpublished. https://wilfred1x.github.io/education-economics-research/',
     },
     {
       id: 'paper',
@@ -112,7 +112,7 @@ export function PublicationsPage() {
       pdfFilename: 'main_working_paper.pdf',
       driveUrl: PAPER_DRIVE_URL,
       citation:
-        'Wilfred (2026). "The Economic Value of Completing an Associate Degree." Unpublished working paper. https://wilfred1x.github.io/education-economics-research/',
+        'Assolloh, Wilfred (2026). "The Economic Value of Completing an Associate Degree." Bunker Hill Community College. Unpublished working paper. https://wilfred1x.github.io/education-economics-research/',
     },
     {
       id: 'appendix',
@@ -124,7 +124,7 @@ export function PublicationsPage() {
       pdfFilename: 'technical_appendix.pdf',
       driveUrl: APPENDIX_DRIVE_URL,
       citation:
-        'Wilfred (2026). "The Economic Value of Completing an Associate Degree: Technical and Statistical Appendix." Unpublished. https://wilfred1x.github.io/education-economics-research/',
+        'Assolloh, Wilfred (2026). "The Economic Value of Completing an Associate Degree: Technical and Statistical Appendix." Bunker Hill Community College. Unpublished. https://wilfred1x.github.io/education-economics-research/',
     },
   ]
 

@@ -1,6 +1,7 @@
 # Manuscripts & Publications (Platform v5.2.0)
 
-**Author:** Wilfred  
+**Author:** Wilfred Assolloh  
+**Affiliation:** Bunker Hill Community College  
 **Status:** Unpublished Working Paper (v4.0 empirical model, v5.2 disclosures)
 
 ## Current publications

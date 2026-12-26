@@ -15,7 +15,7 @@ export function AboutPage() {
 
       <section className="rounded-xl bg-[#1C222B] border border-[#2D3543] p-6 sm:p-8 space-y-5 text-[16px] text-[#C0CAD8] leading-relaxed">
         <div>
-          <h2 className="text-[24px] font-bold text-[#E6E9EF]">Wilfred</h2>
+          <h2 className="text-[24px] font-bold text-[#E6E9EF]">Wilfred Assolloh</h2>
           <p className="text-[15px] text-[#A3B0C2] mt-0.5">
             Student at Bunker Hill Community College · Massachusetts
           </p>
@@ -38,7 +38,7 @@ export function AboutPage() {
         <div className="space-y-2">
           <h3 className="text-[18px] font-semibold text-[#E6E9EF]">Individual Contributions</h3>
           <p className="text-[15px]">
-            Wilfred is the sole author responsible for the research question, study design, econometric specification, microdata verification across Massachusetts, New England, and the 51-jurisdiction National Atlas, manuscript writing, and publication of the executive research brief, working paper, technical appendix, and this research website.
+            Wilfred Assolloh is the sole author responsible for the research question, study design, econometric specification, microdata verification across Massachusetts, New England, and the 51-jurisdiction National Atlas, manuscript writing, and publication of the executive research brief, working paper, technical appendix, and this research website.
           </p>
         </div>
 

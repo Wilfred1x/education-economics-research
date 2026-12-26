@@ -1,9 +1,10 @@
 # The Economic Value of Completing an Associate Degree (v5.2.0)
 
-**Author:** Wilfred  
+**Author:** Wilfred Assolloh  
+**Affiliation:** Bunker Hill Community College  
 **Disclosure:** AI-assisted tools were used during project development, including programming, debugging, statistical implementation, cross-checking numerical results, and document preparation.  
 **Platform Version:** 5.2.0 (December 25, 2026) · **Working Paper / Model Version:** v4.0 (v5.2 Disclosures) · **Status:** Unpublished Working Paper  
-**License:** MIT (`Copyright (c) 2026 Wilfred`)  
+**License:** MIT (`Copyright (c) 2026 Wilfred Assolloh`)  
 **Live Platform:** https://wilfred1x.github.io/education-economics-research/  
 **Current publications (PDF + editable DOCX):** `paper/output/executive_research_brief.pdf`, `paper/output/main_working_paper.pdf`, and `paper/output/technical_appendix.pdf`  
 **Archived prior PDFs:** `paper/archive/ma_education_earnings_manuscript_v4.pdf` and `paper/archive/MA_Research_Brief_1_AA_vs_Some_College.pdf`

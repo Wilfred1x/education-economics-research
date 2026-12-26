@@ -8,7 +8,8 @@ SITE = "https://wilfred1x.github.io/education-economics-research/"
 REPO = "https://github.com/Wilfred1x/education-economics-research"
 TITLE = "The Economic Value of Completing an Associate Degree"
 DATE = "December 25, 2026"
-AUTHOR = "Wilfred"
+AUTHOR = "Wilfred Assolloh"
+AFFILIATION = "Bunker Hill Community College"
 DISCLOSURE = (
     "AI-assisted tools were used during project development, including programming, "
     "debugging, statistical implementation, cross-checking numerical results, and "
@@ -21,7 +22,7 @@ def _header(kind: str, subtitle: str) -> str:
 <p class="kicker">{kind}</p>
 <h1>{TITLE}</h1>
 <p class="subtitle">{subtitle}</p>
-<p class="meta"><strong>Author:</strong> {AUTHOR}<br/>
+<p class="meta"><strong>Author:</strong> {AUTHOR}, {AFFILIATION}<br/>
 <strong>Date:</strong> {DATE}<br/>
 <strong>Status:</strong> Unpublished working paper<br/>
 <strong>Empirical release:</strong> Platform v5.2.0; manuscript series based on verified v4.0 estimates</p>
@@ -35,7 +36,7 @@ def brief_html(ctx: dict, css_href: str, fig_forest: str, fig_medians: str) -> s
     body = f"""
 {_header("Executive Research Brief", "Conditional earnings and employment associations in Massachusetts")}
 <p><strong>Research question.</strong> Among prime-age workers in Massachusetts, how strongly is completing an associate degree associated with annual earnings and employment probability, relative to attending some college without completing a degree?</p>
-<p><strong>Economic relevance.</strong> Many community-college students leave with credits but no credential. Comparing completers with workers who attended college without finishing focuses on the completion margin most relevant for persistence policy. The estimates are conditional associations from observational survey data, not causal returns.</p>
+<p><strong>Economic relevance.</strong> Many adults have some college credit and no degree. The ACS cross-sectional category captures that current attainment, including both individuals who left college without a credential and some who may be currently enrolled or temporarily paused. Comparing associate-degree completers with workers in this category focuses on the completion margin most relevant for persistence policy. The estimates are conditional associations from observational survey data, not causal returns.</p>
 <p><strong>Data and sample.</strong> The primary source is the 2024 ACS 1-Year PUMS for Massachusetts, including 80 official replicate weights. The main earnings sample contains {num(ctx['n_workers'])} employed adults aged 25–64 with real wages of at least $1,000. The employment sample contains {num(ctx['n_emp'])} adults aged 25–64. Descriptive files also cover {num(ctx['n_pooled'])} pooled Massachusetts records from 2019 and 2021–2024.</p>
 <p><strong>Principal findings.</strong> In Model M3, associate-degree completion is associated with {pct(m3['aa_vs_sc_hp_pct'])} higher annual earnings than some college without a degree (95% SDR CI {ci_pct(m3['aa_vs_sc_ci95_lo'], m3['aa_vs_sc_ci95_hi'])}). Adding ln(WKWN) yields {pct(wk['aa_vs_sc_hp_pct'])} {ci_pct(wk['aa_vs_sc_ci95_lo'], wk['aa_vs_sc_ci95_hi'])}. Hourly and full-time/full-year associations are {pct(ctx['hourly_sc'])} and {pct(ctx['ftfy_sc'])}. Relative to high school or GED, the M3 association is {pct(ctx['aa_hs'])}. Associate-degree completion is also associated with a {pp(emp['lpm_aa_vs_hs_pp'])} higher employment probability relative to high school or GED (SDR SE = {emp['lpm_aa_vs_hs_sdr_se_pp']:.2f} pp).</p>
 <figure>
@@ -47,8 +48,8 @@ def brief_html(ctx: dict, css_href: str, fig_forest: str, fig_medians: str) -> s
 <figcaption><strong>Figure 2.</strong> Full-time, full-year median annual earnings by education. These descriptive medians are not regression-adjusted. Source: ACS 1-Year PUMS.</figcaption>
 </figure>
 <p><strong>Methods.</strong> Survey-weighted log-earnings regressions control for experience, demographics, hours, and region. Standard errors use official Census SDR. Employment uses a weighted linear probability model.</p>
-<p><strong>Limitations.</strong> The design is observational and cross-sectional. Unmeasured ability, motivation, and family resources may explain part of the gap. Results describe Massachusetts in 2024. The specification is retrospective rather than externally preregistered.</p>
-<p><strong>Conclusion.</strong> Completing an associate degree is associated with higher earnings than stopping at some college without a degree. The evidence supports a completion association, not a causal effect or a measure of intergenerational mobility.</p>
+<p><strong>Limitations.</strong> The design is observational and cross-sectional. Unmeasured ability, motivation, and family resources may explain part of the gap. The ACS “some college, no degree” category records current educational attainment and does not establish that every person in the group permanently left college. Results describe Massachusetts in 2024. The specification is retrospective rather than externally preregistered.</p>
+<p><strong>Conclusion.</strong> Completing an associate degree is associated with higher earnings than some college without a degree. The evidence supports a completion association, not a causal effect or a measure of intergenerational mobility.</p>
 <p class="small"><strong>Disclosure.</strong> {DISCLOSURE}</p>
 <p class="small"><strong>Further materials.</strong> Working paper: {REPO}/blob/main/paper/output/main_working_paper.pdf. Technical appendix: {REPO}/blob/main/paper/output/technical_appendix.pdf. GitHub repository: {REPO}. Research website: {SITE}.</p>
 """
@@ -70,7 +71,7 @@ def paper_html(ctx: dict, css_href: str, fig_forest: str) -> str:
 </div>
 
 <h2>2. Introduction</h2>
-<p>Education is a central human-capital investment. Labor-market summaries often compare bachelor’s degrees with high school diplomas, but a large group of adults attend college without completing a credential. For community colleges, the relevant margin is frequently completion versus departure after some coursework.</p>
+<p>Education is a central human-capital investment. Labor-market summaries often compare bachelor’s degrees with high school diplomas, but a large group of adults have some college credit and no degree. For community colleges, the relevant margin is frequently completion versus some college without a credential. The ACS some-college category records current educational attainment; it includes both adults who left college without a credential and some who may be currently enrolled or temporarily paused.</p>
 <p>Massachusetts is a high-attainment state: {ctx['ba_plus']:.2f}% of adults aged 25 and older hold a bachelor’s degree or higher, and {ctx['aa_share']:.2f}% hold an associate degree. Full-time, full-year associate-degree holders have a weighted median wage of {usd(ctx['aa_ftfy_med'])}, compared with {usd(ctx['sc_ftfy_med'])} for some college without a degree and {usd(ctx['hs_ftfy_med'])} for high school or GED. Those descriptive gaps mix hours, demographics, and local labor markets. Regression adjustment is needed before comparing workers who look similar on observed characteristics.</p>
 <p>The central research question is: among prime-age Massachusetts workers, how strongly is associate-degree completion associated with earnings and employment relative to some college without a degree, and relative to high school or GED completion? The contribution is a transparent, survey-design-consistent estimate of that completion margin, accompanied by employment, robustness, and regional evidence. The paper does not claim a new causal estimator. Related administrative and experimental studies are discussed in Section 3 and remain the appropriate source for causal interpretation.</p>
 <p>Two distinctions organize the remainder of the paper. First, descriptive median gaps are reported separately from regression-adjusted associations. Second, empirical estimates are reported separately from hypothetical net-present-value scenarios. A reader who needs only the headline comparison can begin with Table 3 and Figure 1; the technical appendix supplies the complete coefficient tables and robustness evidence.</p>
@@ -79,7 +80,7 @@ def paper_html(ctx: dict, css_href: str, fig_forest: str) -> str:
 <p>Human-capital theory treats schooling as an investment that raises productivity and earnings (Becker, 1964; Mincer, 1974). Signaling models emphasize that credentials may also convey information about worker attributes (Spence, 1973). Card (1999) reviews the difficulty of recovering causal returns to schooling from observational wage equations. Autor, Katz, and Kearney (2008) and Goldin and Katz (2008) document how technological change and the supply of educated workers shape wage inequality.</p>
 <p>A separate literature studies community colleges and sub-baccalaureate credentials. Kane and Rouse (1995) estimate labor-market returns to two-year and four-year college. Belfield and Bailey (2011) review evidence on the benefits of attending community college. Jepsen, Troske, and Coomes (2014) estimate returns to community-college degrees, diplomas, and certificates using administrative records. Scott-Clayton and Wen (2019) compare survey and administrative estimates of returns to college attainment. Minaya and Scott-Clayton (2022) trace earnings trajectories after certificates and associate degrees. More recent CCRC and MDRC reports examine degree completion at CUNY community colleges, long-run ASAP effects, and related accountability metrics (Minaya, Scott-Clayton, and Thomas, 2026; Weiss et al., 2026; Minaya and Scott-Clayton, 2016; Scott-Clayton et al., 2024). Wu and Liu (2026) study educational attainment and wage growth in New England using administrative wage records.</p>
 <p>This study differs from those designs. It uses publicly available ACS PUMS microdata rather than linked transcripts or wage records, and it reports conditional associations rather than quasi-experimental or experimental effects. Its narrower contribution is to document the Massachusetts associate-degree versus some-college margin with official replicate-weight inference, explicit robustness checks, and a clear separation between empirical estimates and hypothetical financial projections.</p>
-<p>The comparison group matters for interpretation. A contrast between associate-degree holders and high school graduates mixes college attendance with credential completion. A contrast between associate-degree holders and workers with some college but no degree holds college attendance more nearly constant, although it still does not hold constant the reasons students stop or finish. That is why the paper treats the some-college comparison as the primary result and the high-school comparison as a secondary benchmark.</p>
+<p>The comparison group matters for interpretation. A contrast between associate-degree holders and high school graduates mixes college attendance with credential completion. A contrast between associate-degree holders and workers with some college but no degree holds college attendance more nearly constant, although it still does not hold constant the reasons students complete a credential, remain enrolled, pause, or leave without a degree. That is why the paper treats the some-college comparison as the primary result and the high-school comparison as a secondary benchmark.</p>
 
 <h2>4. Data and Sample Construction</h2>
 <p>The primary microdata are U.S. Census Bureau ACS 1-Year PUMS files for Massachusetts. The 2024 file contains {num(ctx['n_raw'])} person records and includes person weights PWGTP and replicate weights PWGTP1–PWGTP80. Pooled descriptive files cover 2019 and 2021–2024 ({num(ctx['n_pooled'])} records). The Census Bureau did not release a standard 2020 1-Year PUMS file.</p>
@@ -170,7 +171,8 @@ def paper_html(ctx: dict, css_href: str, fig_forest: str) -> str:
 <h2>9. Limitations</h2>
 <ul>
 <li>The research design is observational and cross-sectional. It cannot support causal claims about the effect of completing an associate degree.</li>
-<li>Selection bias and omitted variables remain. Completers and non-completers may differ in prior ability, motivation, health, and socioeconomic circumstances.</li>
+<li>The ACS “some college, no degree” category records current educational attainment. It includes both adults who left college without a credential and some who may be currently enrolled or temporarily paused. The category does not establish that every person in the group permanently abandoned college.</li>
+<li>Selection bias and omitted variables remain. Completers and workers with some college but no degree may differ in prior ability, motivation, health, and socioeconomic circumstances.</li>
 <li>Earnings models condition on employment and on real wages of at least $1,000. Employment selection is examined separately, but the earnings contrast is not an unconditional population gap.</li>
 <li>ACS education, hours, and earnings are survey reports. Top-coding at a nominal wage of $740,000 affects a small share of earners. Field of study is not available for associate degrees.</li>
 <li>The primary estimates describe Massachusetts in 2024. New England and national atlas results are supplementary and use different samples or household-income concepts.</li>
@@ -182,7 +184,7 @@ def paper_html(ctx: dict, css_href: str, fig_forest: str) -> str:
 <p>In verified 2024 Massachusetts ACS estimates, completing an associate degree is associated with higher earnings than some college without a degree and with a higher probability of employment than high school completion. Companion specifications that account for weeks worked, hourly pay, or full-time full-year status remain positive. The evidence supports a completion association in this cross section. It does not establish that finishing an associate degree would raise earnings for a randomly selected non-completer, and it does not measure intergenerational mobility. Causal interpretation requires designs that observe students before enrollment and follow them into the labor market.</p>
 
 <h2>11. Author Contributions &amp; Disclosure</h2>
-<p>Wilfred is the sole author responsible for the research question, study design, econometric specification, microdata verification, manuscript writing, and publication of this working paper. {DISCLOSURE}</p>
+<p>Wilfred Assolloh is the sole author responsible for the research question, study design, econometric specification, microdata verification, manuscript writing, and publication of this working paper. {DISCLOSURE}</p>
 
 <h2>12. References</h2>
 <div class="refs">

@@ -56,15 +56,19 @@ body.brief h2 {
 
 body.brief p,
 body.brief li {
-  margin-bottom: 0.32em;
+  margin-bottom: 0.28em;
+}
+
+body.brief .meta {
+  margin-bottom: 0.55em;
 }
 
 body.brief figure {
-  margin: 0.3em 0 0.4em 0;
+  margin: 0.22em 0 0.28em 0;
 }
 
 body.brief figure img {
-  max-height: 2.55in;
+  max-height: 2.32in;
   width: auto;
 }
 

@@ -177,7 +177,7 @@ export function MethodologyPage() {
         <Callout tone="amber" title="Uncertainty and limitations">
           <ul className="list-disc pl-5 space-y-1.5 text-[15px]">
             <li><strong>No causal claim:</strong> Cross-sectional regressions compare different people observed in the same year and cannot fully separate degree completion from unobserved ability, career motivation, prior academic preparation, or family wealth. Observed earnings differences do not establish causation.</li>
-            <li><strong>Some college, no degree:</strong> This category records current educational attainment. It does not establish that every person in the group permanently left college.</li>
+            <li><strong>Some college, no degree:</strong> This ACS cross-sectional category captures adults with some college credit and no degree, including both individuals who left college without a credential and some who may be currently enrolled or temporarily paused. It does not establish that every person in the group permanently left college.</li>
             <li><strong>Not intergenerational mobility:</strong> {v4.meta.disclaimers.mobility}</li>
             <li><strong>Small-group precision:</strong> Some subgroup cells in Massachusetts and smaller New England states (such as Rhode Island and Vermont) have wide confidence intervals crossing zero.</li>
             <li><strong>Primary versus supplementary samples:</strong> The primary estimates use the 2024 Massachusetts regression sample. The pooled 2019 and 2021–2024 records support supplementary multiyear descriptive analysis.</li>

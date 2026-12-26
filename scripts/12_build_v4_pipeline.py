@@ -3,7 +3,7 @@
 Version 4.0 Master Statistical, 80-Replicate SDR Subgroup, 50-State+DC RPP Atlas,
 Robustness Matrix, and Zero-NaN Web Payload Engine.
 
-Author: Wilfred (first name only).
+Author: Wilfred Assolloh.
 """
 
 from __future__ import annotations
@@ -607,7 +607,7 @@ def main() -> None:
     payload = {
         "meta": {
             "version": "4.0.0",
-            "author": "Wilfred",
+            "author": "Wilfred Assolloh",
             "title": "Completing the Associate Degree: Earnings, Employment, and Regional Purchasing Power in Massachusetts and the United States (2019–2024)",
             "released": "2026-12-25",
             "publication_status": "Unpublished Working Paper",
@@ -656,7 +656,7 @@ def main() -> None:
         "publications": {
             "working_paper": {
                 "title": "Completing the Associate Degree: Earnings, Employment, and Regional Purchasing Power in Massachusetts and the United States (2019–2024)",
-                "author": "Wilfred",
+                "author": "Wilfred Assolloh",
                 "version": "4.0.0",
                 "status": "Unpublished Working Paper",
             },

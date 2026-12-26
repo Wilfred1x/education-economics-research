@@ -187,7 +187,7 @@ export function FindingsPage({ initialSub }: { initialSub?: string }) {
                 <div className="rounded-xl bg-[#1C222B] border border-[#2D3543] p-5 sm:p-6 space-y-4">
                   <h2 className="text-[22px] font-bold text-[#E6E9EF]">Supporting adjusted earnings specifications</h2>
                   <p className="text-[14px] text-[#A3B0C2] leading-relaxed prose-measure">
-                    These companion estimates use the same 2024 Massachusetts workers, with alternative earnings concepts or an added weeks-worked control. They support the primary estimate and are not interchangeable with it.
+                    These companion estimates draw from the same 2024 Massachusetts ACS PUMS analytic sample (N = {fmtInt(r1.n_obs)}). The hourly and weeks-worked specifications use that full sample. The full-time, full-year specification restricts the sample from {fmtInt(r1.n_obs)} to {r5 ? fmtInt(r5.n_obs) : '22,821'}. They support the primary estimate and are not interchangeable with it.
                   </p>
                   <div className="overflow-x-auto">
                     <table className="w-full text-left border-collapse text-[14px] min-w-[640px]">

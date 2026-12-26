@@ -6,7 +6,7 @@ Independently reproduces & asserts exact agreement (< 1e-6) on:
   2. M3 Reconciled Associate vs. Some College (beta_diff = 0.09478, +9.94%, SDR SE = 0.02179)
   3. Employment LPM Associate vs. HS/GED (+11.11 pp, SDR SE = 0.96 pp, N = 37,349)
   4. M3 + ln(WKWN) Associate vs. HS/GED and vs. Some College (SDR-80)
-Author: Wilfred
+Author: Wilfred Assolloh
 """
 
 from __future__ import annotations

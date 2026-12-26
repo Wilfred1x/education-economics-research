@@ -28,7 +28,7 @@ export function OverviewPage({ onNavigate }: { onNavigate: (route: RouteId, sub?
     <div className="space-y-8 sm:space-y-10">
       <section className="rounded-2xl bg-[#1C222B] border border-[#2D3543] p-6 sm:p-8">
         <p className="text-[14px] font-medium text-[#A3B0C2] mb-2">
-          Wilfred · Massachusetts · Unpublished working paper
+          Wilfred Assolloh · Bunker Hill Community College · Massachusetts · Unpublished working paper
         </p>
         <h1 className="text-[32px] sm:text-[40px] font-bold tracking-tight text-[#E6E9EF] leading-[1.15] max-w-3xl">
           The Economic Value of Completing an Associate Degree

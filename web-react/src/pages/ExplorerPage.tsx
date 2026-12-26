@@ -93,9 +93,9 @@ const QUIZ_ITEMS: QuizItem[] = [
     id: 'q4',
     level: 'Advanced',
     prompt: 'Across the 27 Massachusetts 80-replicate SDR subgroup tests, how many stay significant after Benjamini-Hochberg FDR control (q_BH < 0.05)?',
-    options: ['All 27', '20 significant', '12 significant, 15 inconclusive', '5 significant'],
+    options: ['All 27', '20 significant', '12 significant, 3 nominally significant, and 12 inconclusive', '5 significant'],
     correct: 2,
-    explanation: 'Correct. After controlling for multiple comparisons across 27 tests, 12 remain statistically distinct from zero and 15 are inconclusive.',
+    explanation: 'Correct. After Benjamini-Hochberg FDR control across 27 tests, 12 associations remain significant, 3 are nominally significant but fail FDR control, and 12 are inconclusive.',
     wrongReasons: {
       0: 'Several smaller or lower-return subgroups have confidence intervals crossing zero.',
       1: 'Controlling the false discovery rate filters out marginal unadjusted results.',
@@ -127,7 +127,7 @@ const LAB_CONTENT = {
     intuition:
       'Complex household surveys like ACS require replicate weights to estimate variance accurately. Official 80-replicate Successive Difference Replication (SDR) captures clustering and stratification without relying solely on homoskedastic or naive HC3 assumptions. Adding sub-state region fixed effects absorbs Boston vs. non-Boston pay levels.',
     example:
-      'Running 27 subgroup tests raises the chance of false positives. Benjamini-Hochberg FDR control keeps 12 significant findings and classifies 15 as inconclusive—preventing over-interpretation of noisy cells.',
+      'Running 27 subgroup tests raises the chance of false positives. Benjamini-Hochberg FDR control keeps 12 significant findings, classifies 3 as nominally significant, and classifies 12 as inconclusive—preventing over-interpretation of noisy cells.',
   },
 }
 

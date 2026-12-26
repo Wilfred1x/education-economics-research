@@ -173,8 +173,8 @@ def test_weeks_worked_m3_sdr_specification():
     assert "range(1, 81)" in src or "PWGTP1" in src
 
 
-def test_privacy_no_last_name_or_agency():
-    banned = re.compile(r"\b(assolloh|xgate)\b", re.IGNORECASE)
+def test_privacy_no_agency():
+    banned = re.compile(r"\bxgate\b", re.IGNORECASE)
     for folder in ["web-react/src", "docs", "scripts"]:
         for path in (REPO / folder).rglob("*"):
             if path.is_file() and path.suffix in {".ts", ".tsx", ".md", ".py", ".css", ".html"}:
