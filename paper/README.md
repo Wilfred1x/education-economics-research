@@ -1,7 +1,8 @@
-# Manuscripts & Publications (Platform v5.2.1)
+# Manuscripts & Publications (Platform v5.2.2)
 
 **Author:** Wilfred Assolloh  
 **Affiliation:** Bunker Hill Community College  
+**Contact:** wilfred.assolloh@bhcc.edu  
 **Status:** Unpublished Working Paper (v4.0 empirical model, v5.2 disclosures)
 
 ## Current publications
@@ -30,7 +31,7 @@ Maintainable sources:
 
 The build reads committed statistical outputs. It does not re-estimate models or alter the website.
 
-- **Corresponding statistical release:** platform **v5.2.1**, manuscript **v4.0.0**, datasets `data/processed/v4/platform_data_v4.json` and `web-react/src/data/platform_data_v4.json`
+- **Corresponding statistical release:** platform **v5.2.2**, manuscript **v4.0.0**, datasets `data/processed/v4/platform_data_v4.json` and `web-react/src/data/platform_data_v4.json`
 - **Interactive Web Platform:** https://wilfred1x.github.io/education-economics-research/
 - **GitHub repository:** https://github.com/Wilfred1x/education-economics-research
 

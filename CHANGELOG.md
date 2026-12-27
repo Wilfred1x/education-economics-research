@@ -2,6 +2,10 @@
 
 All notable changes to this applied economics research project are documented here.
 
+## [5.2.2] - 2026-12-27
+### Changed
+- Public contact email is now `wilfred.assolloh@bhcc.edu` on the website, citation metadata, and regenerated publications.
+
 ## [5.2.1] - 2026-12-26
 ### Changed
 - Final review corrections: author attribution is Wilfred Assolloh, Bunker Hill Community College; the Learning Lab subgroup quiz matches the 12 / 3 / 12 Benjamini-Hochberg classification; Findings states that the full-time, full-year companion restricts the sample from 28,508 to 22,821; and the ACS some-college category is described without implying permanent college abandonment.

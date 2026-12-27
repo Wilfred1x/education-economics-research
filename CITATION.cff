@@ -1,13 +1,14 @@
 cff-version: 1.2.0
 message: "If you use this software, data pipeline, or working paper, please cite it as below."
 title: "The Economic Value of Completing an Associate Degree"
-version: 5.2.1
-date-released: 2026-12-26
+version: 5.2.2
+date-released: 2026-12-27
 license: MIT
 authors:
   - given-names: Wilfred
     family-names: Assolloh
     affiliation: Bunker Hill Community College
+    email: wilfred.assolloh@bhcc.edu
 keywords:
   - applied economics
   - educational attainment

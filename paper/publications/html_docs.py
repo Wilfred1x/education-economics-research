@@ -10,6 +10,7 @@ TITLE = "The Economic Value of Completing an Associate Degree"
 DATE = "December 25, 2026"
 AUTHOR = "Wilfred Assolloh"
 AFFILIATION = "Bunker Hill Community College"
+EMAIL = "wilfred.assolloh@bhcc.edu"
 DISCLOSURE = (
     "AI-assisted tools were used during project development, including programming, "
     "debugging, statistical implementation, cross-checking numerical results, and "
@@ -23,9 +24,10 @@ def _header(kind: str, subtitle: str) -> str:
 <h1>{TITLE}</h1>
 <p class="subtitle">{subtitle}</p>
 <p class="meta"><strong>Author:</strong> {AUTHOR}, {AFFILIATION}<br/>
+<strong>Contact:</strong> <a href="mailto:{EMAIL}">{EMAIL}</a><br/>
 <strong>Date:</strong> {DATE}<br/>
 <strong>Status:</strong> Unpublished working paper<br/>
-<strong>Empirical release:</strong> Platform v5.2.1; manuscript series based on verified v4.0 estimates</p>
+<strong>Empirical release:</strong> Platform v5.2.2; manuscript series based on verified v4.0 estimates</p>
 """
 
 
@@ -41,7 +43,7 @@ def brief_html(ctx: dict, css_href: str, fig_forest: str, fig_medians: str) -> s
 <p><strong>Principal findings.</strong> In Model M3, associate-degree completion is associated with {pct(m3['aa_vs_sc_hp_pct'])} higher annual earnings than some college without a degree (95% SDR CI {ci_pct(m3['aa_vs_sc_ci95_lo'], m3['aa_vs_sc_ci95_hi'])}). Adding ln(WKWN) yields {pct(wk['aa_vs_sc_hp_pct'])} {ci_pct(wk['aa_vs_sc_ci95_lo'], wk['aa_vs_sc_ci95_hi'])}. Hourly and full-time/full-year associations are {pct(ctx['hourly_sc'])} and {pct(ctx['ftfy_sc'])}. Relative to high school or GED, the M3 association is {pct(ctx['aa_hs'])}. Associate-degree completion is also associated with a {pp(emp['lpm_aa_vs_hs_pp'])} higher employment probability relative to high school or GED (SDR SE = {emp['lpm_aa_vs_hs_sdr_se_pp']:.2f} pp).</p>
 <figure>
 <img src="{fig_forest}" alt="Forest plot of associate versus some college earnings associations"/>
-<figcaption><strong>Figure 1.</strong> Conditional associate-degree versus some-college earnings associations, Massachusetts 2024. The filled circle is the primary M3 estimate. Source: ACS 1-Year PUMS; verified platform v5.2.1 outputs.</figcaption>
+<figcaption><strong>Figure 1.</strong> Conditional associate-degree versus some-college earnings associations, Massachusetts 2024. The filled circle is the primary M3 estimate. Source: ACS 1-Year PUMS; verified platform v5.2.2 outputs.</figcaption>
 </figure>
 <figure>
 <img src="{fig_medians}" alt="Full-time full-year median earnings by education"/>
@@ -51,7 +53,7 @@ def brief_html(ctx: dict, css_href: str, fig_forest: str, fig_medians: str) -> s
 <p><strong>Limitations.</strong> The design is observational and cross-sectional. Unmeasured ability, motivation, and family resources may explain part of the gap. The ACS “some college, no degree” category records current educational attainment and does not establish that every person in the group permanently left college. Results describe Massachusetts in 2024. The specification is retrospective rather than externally preregistered.</p>
 <p><strong>Conclusion.</strong> Completing an associate degree is associated with higher earnings than some college without a degree. The evidence supports a completion association, not a causal effect or a measure of intergenerational mobility.</p>
 <p class="small"><strong>Disclosure.</strong> {DISCLOSURE}</p>
-<p class="small"><strong>Further materials.</strong> <a href="{SITE}">Research website</a>. <a href="{SITE}main_working_paper.pdf">Main working paper</a>. <a href="{SITE}technical_appendix.pdf">Technical appendix</a>. <a href="{REPO}">GitHub repository</a>. <a href="{REPO}/releases/tag/v5.2.1">Release v5.2.1</a>.</p>
+<p class="small"><strong>Further materials.</strong> <a href="{SITE}">Research website</a>. <a href="{SITE}main_working_paper.pdf">Main working paper</a>. <a href="{SITE}technical_appendix.pdf">Technical appendix</a>. <a href="{REPO}">GitHub repository</a>. <a href="{REPO}/releases/tag/v5.2.2">Release v5.2.2</a>.</p>
 """
     return wrap_html(f"{TITLE}: Executive Research Brief", body, css_href, "brief")
 

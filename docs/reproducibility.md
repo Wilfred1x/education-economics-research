@@ -1,4 +1,4 @@
-# Reproducibility Guide (Platform v5.2.1)
+# Reproducibility Guide (Platform v5.2.2)
 
 This note records how to download the original Census microdata, which Python package versions were used for the 25 December 2026 regeneration, the commands that rebuild the statistical outputs, and the independent NumPy verification results from that run.
 
@@ -99,4 +99,4 @@ The trimmed legacy specification reproduced `N = 28,365` and `+17.63%` associate
 
 ## 5. Release readiness
 
-Platform v5.2.1 is the current tagged release. Current publication PDFs and DOCX files are in `paper/output/`. If the Google Drive publication PDFs are updated, re-upload the regenerated files in `paper/output/`.
+Platform v5.2.2 is the current tagged release. Current publication PDFs and DOCX files are in `paper/output/`. If the Google Drive publication PDFs are updated, re-upload the regenerated files in `paper/output/`.
