@@ -133,7 +133,10 @@ def map_ma_region(puma: pd.Series) -> np.ndarray:
     )
     clean_24 = clean_24[clean_24["ACS_YEAR"] == 2024].drop_duplicates("PUMA")
     lut = dict(zip(clean_24["PUMA"].astype(int), clean_24["ma_region"]))
-    return p.map(lut).fillna("Central & Western MA").to_numpy()
+    mapped = p.map(lut)
+    if mapped.isna().any():
+        raise ValueError(f"Unmapped Massachusetts PUMAs: {sorted(p[mapped.isna()].unique())}")
+    return mapped.to_numpy()
 
 
 def w_mean(x: np.ndarray, w: np.ndarray) -> float:
@@ -474,7 +477,7 @@ def main() -> None:
     # 3. INCOME TOP-CODING AUDIT & SENSITIVITY CHECK
     # ------------------------------------------------------------------
     print("\n=== 3. INCOME TOP-CODING AUDIT ===")
-    top_val_nom = float(df24["WAGP"].max())
+    top_val_nom = 740000.0  # Census 2024 MA T_WAG; threshold WAGTPCT = 485000
     n_top = int((df24["WAGP"] == top_val_nom).sum())
     pct_top = n_top / len(df24) * 100.0
     p99_val = float(df24["wagp_real2024"].quantile(0.99))
@@ -483,14 +486,17 @@ def main() -> None:
     df_win["ln_wage_win"] = np.log(df_win["wagp_real2024"].clip(upper=p99_val))
     m_win = smf.wls(formulas["M3"].replace("ln_wage", "ln_wage_win"), data=df_win, weights=df_win["w_norm"]).fit(cov_type="HC3")
     # Sensitivity B: exclude top-coded earners
-    df_notop = df24[df24["WAGP"] < top_val_nom].copy()
+    df_notop = df24[df24["WAGP"] != top_val_nom].copy()
     df_notop["w_norm"] = df_notop["PWGTP"] / df_notop["PWGTP"].mean()
     m_notop = smf.wls(formulas["M3"], data=df_notop, weights=df_notop["w_norm"]).fit(cov_type="HC3")
 
     aa_key = "C(edu_cat)[T.Associate Degree]"
     ba_key = "C(edu_cat)[T.Bachelor's Degree]"
     topcode_audit = {
-        "max_nominal_wagp_2024": top_val_nom,
+        "max_nominal_wagp_2024": float(df24["WAGP"].max()),
+        "official_threshold_nominal": 485000,
+        "official_replacement_nominal": top_val_nom,
+        "official_source": "https://www2.census.gov/programs-surveys/acs/tech_docs/pums/top_coded_values/2024_pums_top_and_bottom_coded_values.csv",
         "n_at_max": n_top,
         "pct_at_max": round(pct_top, 3),
         "p99_real2024_wagp": round(p99_val, 2),

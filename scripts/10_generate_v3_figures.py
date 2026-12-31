@@ -173,7 +173,7 @@ def main() -> None:
     emp = d["employment_selection_2024"]["by_edu"]
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(9.4, 4.1), dpi=300)
 
-    labels_tc = ["Full Sample\n(n=28,508)", "Winsorized 99th\n(n=28,508)", "Excl. $740k Top-Code\n(n=28,137)"]
+    labels_tc = ["Full Sample\n(n=28,508)", "Winsorized 99th\n(n=28,508)", "Excl. $740k Replacement\n(n=28,137)"]
     aa_vals = [tc["m3_aa_full_hp"], tc["m3_aa_winsor99_hp"], tc["m3_aa_excl_top_hp"]]
     ba_vals = [tc["m3_ba_full_hp"], tc["m3_ba_winsor99_hp"], tc["m3_ba_excl_top_hp"]]
     x = np.arange(3)
@@ -186,7 +186,7 @@ def main() -> None:
     ax1.set_xticks(x)
     ax1.set_xticklabels(labels_tc, fontsize=8.0)
     ax1.set_ylabel("M3 Conditional Premium vs. HS (%)")
-    ax1.set_title("A. Top-Coding Sensitivity (1.30% at $740k)")
+    ax1.set_title("A. Sensitivity (1.30% at $740k replacement)")
     ax1.set_ylim(0, 78)
     ax1.legend(loc="upper right", fontsize=8.0, frameon=True)
     ax1.grid(axis="y", color="#e2e8f0", linewidth=0.7)

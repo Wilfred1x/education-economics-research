@@ -7,7 +7,7 @@ from paper.publications.formatters import ci_pct, html_table, num, pct, pp, usd,
 SITE = "https://wilfred1x.github.io/education-economics-research/"
 REPO = "https://github.com/Wilfred1x/education-economics-research"
 TITLE = "The Economic Value of Completing an Associate Degree"
-DATE = "December 25, 2026"
+DATE = "December 31, 2026"
 AUTHOR = "Wilfred Assolloh"
 AFFILIATION = "Bunker Hill Community College"
 EMAIL = "wilfred.assolloh@bhcc.edu"
@@ -27,7 +27,7 @@ def _header(kind: str, subtitle: str) -> str:
 <strong>Contact:</strong> <a href="mailto:{EMAIL}">{EMAIL}</a><br/>
 <strong>Date:</strong> {DATE}<br/>
 <strong>Status:</strong> Unpublished working paper<br/>
-<strong>Empirical release:</strong> Platform v5.2.2; manuscript series based on verified v4.0 estimates</p>
+<strong>Empirical release:</strong> Platform v5.2.3; manuscript series based on verified v4.0 estimates</p>
 """
 
 
@@ -43,17 +43,17 @@ def brief_html(ctx: dict, css_href: str, fig_forest: str, fig_medians: str) -> s
 <p><strong>Principal findings.</strong> In Model M3, associate-degree completion is associated with {pct(m3['aa_vs_sc_hp_pct'])} higher annual earnings than some college without a degree (95% SDR CI {ci_pct(m3['aa_vs_sc_ci95_lo'], m3['aa_vs_sc_ci95_hi'])}). Adding ln(WKWN) yields {pct(wk['aa_vs_sc_hp_pct'])} {ci_pct(wk['aa_vs_sc_ci95_lo'], wk['aa_vs_sc_ci95_hi'])}. Hourly and full-time/full-year associations are {pct(ctx['hourly_sc'])} and {pct(ctx['ftfy_sc'])}. Relative to high school or GED, the M3 association is {pct(ctx['aa_hs'])}. Associate-degree completion is also associated with a {pp(emp['lpm_aa_vs_hs_pp'])} higher employment probability relative to high school or GED (SDR SE = {emp['lpm_aa_vs_hs_sdr_se_pp']:.2f} pp).</p>
 <figure>
 <img src="{fig_forest}" alt="Forest plot of associate versus some college earnings associations"/>
-<figcaption><strong>Figure 1.</strong> Conditional associate-degree versus some-college earnings associations, Massachusetts 2024. The filled circle is the primary M3 estimate. Source: ACS 1-Year PUMS; verified platform v5.2.2 outputs.</figcaption>
+<figcaption><strong>Figure 1.</strong> Conditional associate-degree versus some-college earnings associations, Massachusetts 2024. The filled circle is the primary M3 estimate. Source: ACS 1-Year PUMS; verified platform v5.2.3 outputs.</figcaption>
 </figure>
 <figure>
 <img src="{fig_medians}" alt="Full-time full-year median earnings by education"/>
 <figcaption><strong>Figure 2.</strong> Full-time, full-year median annual earnings by education. These descriptive medians are not regression-adjusted. Source: ACS 1-Year PUMS.</figcaption>
 </figure>
 <p><strong>Methods.</strong> Survey-weighted log-earnings regressions control for experience, demographics, hours, and region. Standard errors use official Census SDR. Employment uses a weighted linear probability model.</p>
-<p><strong>Limitations.</strong> The design is observational and cross-sectional. Unmeasured ability, motivation, and family resources may explain part of the gap. The ACS “some college, no degree” category records current educational attainment and does not establish that every person in the group permanently left college. Results describe Massachusetts in 2024. The specification is retrospective rather than externally preregistered.</p>
+<p><strong>Limitations.</strong> The design is observational and cross-sectional. Unmeasured ability, motivation, and family resources may explain part of the gap. The ACS “some college, no degree” category records current educational attainment and does not establish that every person in the group permanently left college. The ACS does not report graduation dates or specifically identify community college attendance; age-group differences cannot identify earnings trajectories after graduation. WAGP measures wage and salary income, excluding self-employment and other income. Exponentiated log-earnings coefficients describe adjusted conditional geometric mean differences, not arithmetic mean earnings or an individual causal gain. Results describe Massachusetts in 2024. The specification is retrospective rather than externally preregistered.</p>
 <p><strong>Conclusion.</strong> Completing an associate degree is associated with higher earnings than some college without a degree. The evidence supports a completion association, not a causal effect or a measure of intergenerational mobility.</p>
 <p class="small"><strong>Disclosure.</strong> {DISCLOSURE}</p>
-<p class="small"><strong>Further materials.</strong> <a href="{SITE}">Research website</a>. <a href="{SITE}main_working_paper.pdf">Main working paper</a>. <a href="{SITE}technical_appendix.pdf">Technical appendix</a>. <a href="{REPO}">GitHub repository</a>. <a href="{REPO}/releases/tag/v5.2.2">Release v5.2.2</a>.</p>
+<p class="small"><strong>Further materials.</strong> <a href="{SITE}">Research website</a>. <a href="{SITE}main_working_paper.pdf">Main working paper</a>. <a href="{SITE}technical_appendix.pdf">Technical appendix</a>. <a href="{REPO}">GitHub repository</a>. <a href="{REPO}/releases/tag/v5.2.3">Release v5.2.3</a>.</p>
 """
     return wrap_html(f"{TITLE}: Executive Research Brief", body, css_href, "brief")
 
@@ -161,7 +161,7 @@ def paper_html(ctx: dict, css_href: str, fig_forest: str) -> str:
 
 <h2>7. Robustness and Sensitivity</h2>
 <p>Appendix C reports the nine verified robustness specifications R1–R9 and the additional weeks-worked specification. Across those checks, the associate-versus-some-college association remains positive. Point estimates range from {pct(ctx['ftfy_sc'])} in the full-time/full-year sample to {pct(ctx['unweighted_sc'])} in the unweighted model. HC3 intervals are wider than SDR intervals for the same M3 point estimate, but they still exclude zero for the primary contrast: {ci_pct(ctx['hc3_sc_lo'], ctx['hc3_sc_hi'])}.</p>
-<p>The main conclusion is therefore stable in sign: after the reported controls, associate-degree completion remains associated with higher earnings than some college without a degree. Magnitudes vary with weighting, sample restrictions, and the earnings concept. The unweighted estimate is larger than the weighted estimate, which is why the paper treats the survey-weighted M3 result as primary. Subgroup estimates are more mixed. After Benjamini–Hochberg control across 27 tests, 12 associations remain significant at <em>q</em> &lt; 0.05, 3 are nominally significant but fail FDR control, and 12 are inconclusive (Appendix D, Table D1 and Figure D1). Healthcare occupations and several regional cells show larger associations; several office, management, and Boston-area cells are inconclusive. New England comparisons appear in Appendix E. Quantile and percentile results appear in Appendix H. Cinelli–Hazlett sensitivity values and top-coding checks are summarized in Appendix L.</p>
+<p>The main conclusion is therefore stable in sign: after the reported controls, associate-degree completion remains associated with higher earnings than some college without a degree. Magnitudes vary with weighting, sample restrictions, and the earnings concept. The unweighted estimate is larger than the weighted estimate, which is why the paper treats the survey-weighted M3 result as primary. Subgroup estimates are more mixed. After Benjamini–Hochberg control across {len(ctx["subgroups"])} tests, {sum(r["q_bh_fdr"] < .05 for r in ctx["subgroups"])} associations remain significant at <em>q</em> &lt; 0.05, {sum(r["q_bh_fdr"] >= .05 and r["p_raw"] < .05 for r in ctx["subgroups"])} are nominally significant but fail FDR control, and {sum(r["p_raw"] >= .05 for r in ctx["subgroups"])} are inconclusive (Appendix D, Table D1 and Figure D1). Healthcare occupations and several regional cells show larger associations; several office, management, and Boston-area cells are inconclusive. New England comparisons appear in Appendix E. Quantile and percentile results appear in Appendix H. Cinelli–Hazlett sensitivity values and top-coding checks are summarized in Appendix L.</p>
 
 <h2>8. Economic Interpretation</h2>
 <p>The estimates indicate that, in the 2024 Massachusetts cross section, workers who completed an associate degree earn more, on average, than observationally similar workers who attended college without completing a degree. Possible mechanisms include skill accumulation, occupational sorting, and credential signaling. The ACS design used here does not identify which mechanism is operating, and it does not identify a causal completion effect.</p>
@@ -176,7 +176,8 @@ def paper_html(ctx: dict, css_href: str, fig_forest: str) -> str:
 <li>The ACS “some college, no degree” category records current educational attainment. It includes both adults who left college without a credential and some who may be currently enrolled or temporarily paused. The category does not establish that every person in the group permanently abandoned college.</li>
 <li>Selection bias and omitted variables remain. Completers and workers with some college but no degree may differ in prior ability, motivation, health, and socioeconomic circumstances.</li>
 <li>Earnings models condition on employment and on real wages of at least $1,000. Employment selection is examined separately, but the earnings contrast is not an unconditional population gap.</li>
-<li>ACS education, hours, and earnings are survey reports. Top-coding at a nominal wage of $740,000 affects a small share of earners. Field of study is not available for associate degrees.</li>
+<li>ACS education, hours, and earnings are survey reports. The Census 2024 Massachusetts WAGP top-code threshold is $485,000 and the published replacement is $740,000. These are nominal amounts; the sample sensitivity drops records at the replacement value, not a general wage cap. Field of study is not available for associate degrees.</li>
+<li>The ACS does not observe the date of associate-degree completion; age groups cannot substitute for time since graduation.</li>
 <li>The primary estimates describe Massachusetts in 2024. New England and national atlas results are supplementary and use different samples or household-income concepts.</li>
 <li>The analysis specification is retrospective. It was not externally preregistered before the 2019–2024 ACS files were inspected.</li>
 <li>Hypothetical financial projections depend on assumed horizons, wage growth, discount rates, tuition, and grants. They are scenario illustrations, not estimated treatment effects.</li>
@@ -218,6 +219,20 @@ def paper_html(ctx: dict, css_href: str, fig_forest: str) -> str:
 
 
 def appendix_html(ctx: dict, css_href: str, figs: dict[str, str]) -> str:
+    wald_tests = ctx.get("wald_tests", [])
+    if wald_tests and all(w.get("method") == "paired_sdr_80" for w in wald_tests):
+        wald_note = "; ".join(
+            f"{w['contrast']}: z = {w['z']:.3f}, p = {w['p_fmt'].replace('<', '&lt;')}"
+            for w in wald_tests
+        )
+        wald_note = "Paired 80-replicate SDR difference tests: " + wald_note + "."
+    else:
+        wald_note = (
+            "The previously reported difference tests assumed zero covariance between the "
+            "subgroup estimates. Their p-values are provisional and are withdrawn pending "
+            "regeneration with paired Census replicates. Group-level estimates and their "
+            "individual confidence intervals remain unchanged."
+        )
     m3_rows = []
     for coef in ctx["m3_coefs"]:
         hp = "" if coef.get("hp_pct") in (None, "") else pct(coef["hp_pct"])
@@ -364,7 +379,7 @@ def appendix_html(ctx: dict, css_href: str, figs: dict[str, str]) -> str:
 
     body = f"""
 {_header("Technical and Statistical Appendix", "Complete specifications, robustness evidence, and reproducibility notes")}
-<p>This appendix reports the verified technical evidence that accompanies the working paper. All statistics are taken from committed repository outputs. No additional models were estimated for this publication revision.</p>
+<p>This appendix reports the verified technical evidence that accompanies the working paper. All statistics are taken from committed repository outputs. The statistical pipeline was rerun from original Census microdata for this revision; the paired subgroup inference and industry classification were corrected without adding model specifications.</p>
 
 <h2>Appendix A. Model Specifications and Variable Definitions</h2>
 <p>Table A1 lists the specifications used in the working paper. Reference categories are high school or GED, White non-Hispanic, and Suffolk/Boston Metro unless a specification omits region indicators.</p>
@@ -414,19 +429,19 @@ def appendix_html(ctx: dict, css_href: str, figs: dict[str, str]) -> str:
 <p>The weeks-worked companion yields {pct(wk['aa_vs_sc_hp_pct'])} versus some college {ci_pct(wk['aa_vs_sc_ci95_lo'], wk['aa_vs_sc_ci95_hi'])} and {pct(wk['aa_vs_hs_hp_pct'])} versus high school {ci_pct(wk['aa_vs_hs_ci95_lo'], wk['aa_vs_hs_ci95_hi'])}. The ln(WKWN) coefficient is {wk['ln_wkwn_beta']:.6f}.</p>
 
 <h2>Appendix D. Twenty-Seven Subgroup Associations and Multiple Testing</h2>
-<p>Table D1 reports all 27 verified subgroup estimates. Status follows the three-way rule used in the v5.2 release: Significant if BH-FDR <em>q</em> &lt; 0.05; Nominal only if <em>p</em> &lt; 0.05 and the interval excludes zero but <em>q</em> ≥ 0.05; otherwise Inconclusive. Wald tests do not reject equality of the age-group associations (<em>z</em> = 1.016, <em>p</em> = 0.3098) or the male-female associations (<em>z</em> = 0.344, <em>p</em> = 0.7310).</p>
+<p>Table D1 reports all {len(ctx["subgroups"])} subgroup estimates with unadjusted confidence intervals. Status follows the three-way rule used in the v5.2 release: Significant if BH-FDR <em>q</em> &lt; 0.05; Nominal only if <em>p</em> &lt; 0.05 but <em>q</em> ≥ 0.05; otherwise Inconclusive. Subgroup regressions use only associate and some-college workers, controlling for potential experience and its square, usual weekly hours, and sex (except in sex-specific models). They do not reproduce the full M3 control set. The ACS does not report degree-completion dates; age-group differences cannot identify earnings trajectories after graduation. {wald_note}</p>
 {html_table(
     ["Dimension", "Subgroup", "N AA+SC", "HP %", "95% CI", "p", "q BH", "Status"],
     sub_rows,
     numeric_cols={2, 3, 4, 5, 6},
     caption="Table D1. Associate versus some college by subgroup, SDR-80",
-    note="Source: platform_data_v4.json, ma_sdr_subgroups. Counts are unweighted associate plus some-college workers in the subgroup regression. FDR sig. = BH-FDR q &lt; 0.05; Nominal = p &lt; 0.05 and the interval excludes zero but q ≥ 0.05; Inconcl. = otherwise.",
+    note="Source: platform_data_v4.json, ma_sdr_subgroups. Counts are unweighted associate plus some-college workers in the subgroup regression. FDR sig. = BH-FDR q &lt; 0.05; Nominal = p &lt; 0.05 but q ≥ 0.05; Inconcl. = otherwise.",
     allow_break=True,
     compact=True,
 )}
 <figure>
 <img src="{figs['subgroups']}" alt="Subgroup forest plot"/>
-<figcaption><strong>Figure D1.</strong> Subgroup forest plot. Filled circles are FDR-significant; open diamonds are nominal only; open squares are inconclusive. Source: verified 27-subgroup SDR estimates.</figcaption>
+<figcaption><strong>Figure D1.</strong> Subgroup forest plot. Filled circles are FDR-significant; open diamonds are nominal only; open squares are inconclusive. Source: 2024 Census PUMS SDR estimates; intervals are not adjusted for multiple testing.</figcaption>
 </figure>
 
 <h2>Appendix E. New England State Comparisons</h2>
@@ -528,7 +543,7 @@ def appendix_html(ctx: dict, css_href: str, figs: dict[str, str]) -> str:
 M3 + ln(WKWN) AA vs. SC: diff = 0.093420, SDR SE = 0.019933, HP = +9.79%.<br/>
 Employment LPM AA vs. HS: +11.11 pp, SDR SE = 0.96 pp, N = 37,349.</p>
 <p>Pinned regeneration versions recorded on 25 December 2026 include pandas 3.1.2, NumPy 2.5.5, SciPy 1.18.1, statsmodels 0.15.0, scikit-learn 1.10.0, matplotlib 3.11.2, pypdf 7.4.2, WeasyPrint 70.0, pytest 9.2.0, and ruff 0.17.8. The repository test suite checks sample totals, replicate-weight code, the $1,000 real-wage cutoff, the weeks-worked estimates, three-state subgroup labeling, atlas arithmetic, Scorecard missingness, retrospective-specification wording, and privacy constraints.</p>
-<p>Cinelli–Hazlett sensitivity values stored with the primary contrast are RV = 2.54% for associate versus some college and RV = 3.83% for associate versus high school. An unobserved confounder that explains roughly 2.5% of the residual variance in both education and earnings could reduce the associate-versus-some-college estimate to zero. These robustness values therefore reinforce that the findings are observational associations rather than causal proof. Five-fold cross-validation for M3 reports mean RMSE 0.6889 and mean <em>R</em><sup>2</sup> 0.4265. Top-coding at a nominal wage of $740,000 affects 371 working-age earners (1.301%). Excluding those earners leaves the associate-versus-high-school M3 association at +17.74%.</p>
+<p>Cinelli–Hazlett sensitivity values stored with the primary contrast are RV = 2.54% for associate versus some college and RV = 3.83% for associate versus high school. An unobserved confounder that explains roughly 2.5% of the residual variance in both education and earnings could reduce the associate-versus-some-college estimate to zero. These robustness values therefore reinforce that the findings are observational associations rather than causal proof. Five-fold cross-validation for M3 reports mean RMSE 0.6889 and mean <em>R</em><sup>2</sup> 0.4265. The official Census Massachusetts WAGP threshold is $485,000 and the replacement value is $740,000 (2024 PUMS Top &amp; Bottom Coded Values, WAGTPCT and T_WAG). In this sample, {num(ctx["v3"]["topcoding_audit"]["n_at_max"])} records ({ctx["v3"]["topcoding_audit"]["pct_at_max"]:.3f}%) have the replacement value. Excluding those records leaves the associate-versus-high-school M3 association at {pct(ctx["v3"]["topcoding_audit"]["m3_aa_excl_top_hp"])}.</p>
 
 <h2>Appendix M. Supplementary Figure Notes</h2>
 <p>Figures C1, D1, E1, and H1 are regenerated for print and grayscale readability from the verified tables in this appendix. Earlier dashboard-style figures remain in <em>paper/figures/</em> for provenance. Descriptive median earnings by education also appear in the executive brief as Figure 2.</p>

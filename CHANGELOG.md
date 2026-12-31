@@ -2,6 +2,13 @@
 
 All notable changes to this applied economics research project are documented here.
 
+## [5.2.3] - 2026-12-31
+
+- Paired 80-replicate subgroup contrasts; independent NumPy QR verification.
+- Corrected 2024 utility industry classification and official wage top-code threshold/replacement terminology.
+- Reject unknown PUMAs rather than assigning them to Central & Western MA.
+- Regenerated academic publications; PR CI includes a frontend build without deployment.
+
 ## [5.2.2] - 2026-12-27
 ### Changed
 - Public contact email is now `wilfred.assolloh@bhcc.edu` on the website, citation metadata, and regenerated publications.

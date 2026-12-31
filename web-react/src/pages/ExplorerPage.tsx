@@ -34,6 +34,14 @@ interface QuizItem {
   wrongReasons: Record<number, string>
 }
 
+const fdrCounts = {
+  total: v4.ma_sdr_subgroups.subgroups.length,
+  significant: v4.ma_sdr_subgroups.subgroups.filter(r => r.q_bh_fdr < 0.05).length,
+  nominal: v4.ma_sdr_subgroups.subgroups.filter(r => r.q_bh_fdr >= 0.05 && r.p_raw < 0.05).length,
+  inconclusive: v4.ma_sdr_subgroups.subgroups.filter(r => r.p_raw >= 0.05).length,
+}
+const fdrBreakdown = `${fdrCounts.significant} significant, ${fdrCounts.nominal} nominally significant, and ${fdrCounts.inconclusive} inconclusive`
+
 const QUIZ_ITEMS: QuizItem[] = [
   {
     id: 'q1',
@@ -92,10 +100,10 @@ const QUIZ_ITEMS: QuizItem[] = [
   {
     id: 'q4',
     level: 'Advanced',
-    prompt: 'Across the 27 Massachusetts 80-replicate SDR subgroup tests, what is the Benjamini-Hochberg FDR classification breakdown?',
-    options: ['All 27', '20 significant', '12 significant, 3 nominally significant, and 12 inconclusive', '5 significant'],
+    prompt: `Across the ${fdrCounts.total} Massachusetts 80-replicate SDR subgroup tests, what is the Benjamini-Hochberg FDR classification breakdown?`,
+    options: ['All 27', '20 significant', fdrBreakdown, '5 significant'],
     correct: 2,
-    explanation: 'Correct. After Benjamini-Hochberg FDR control across 27 tests, 12 associations remain significant, 3 are nominally significant but fail FDR control, and 12 are inconclusive.',
+    explanation: `Correct. After Benjamini-Hochberg FDR control: ${fdrBreakdown}.`,
     wrongReasons: {
       0: 'Several smaller or lower-return subgroups have confidence intervals crossing zero.',
       1: 'Controlling the false discovery rate filters out marginal unadjusted results.',
@@ -127,7 +135,7 @@ const LAB_CONTENT = {
     intuition:
       'Complex household surveys like ACS require replicate weights to estimate variance accurately. Official 80-replicate Successive Difference Replication (SDR) captures clustering and stratification without relying solely on homoskedastic or naive HC3 assumptions. Adding sub-state region fixed effects absorbs Boston vs. non-Boston pay levels.',
     example:
-      'Running 27 subgroup tests raises the chance of false positives. Benjamini-Hochberg FDR control keeps 12 significant findings, classifies 3 as nominally significant, and classifies 12 as inconclusive—preventing over-interpretation of noisy cells.',
+      `Running ${fdrCounts.total} subgroup tests raises the chance of false positives. Benjamini-Hochberg results: ${fdrBreakdown}.`,
   },
 }
 

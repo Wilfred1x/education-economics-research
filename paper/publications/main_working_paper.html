@@ -4,7 +4,7 @@
   <meta charset="utf-8"/>
   <title>The Economic Value of Completing an Associate Degree: Academic Working Paper</title>
   <meta name="author" content="Wilfred Assolloh, Bunker Hill Community College"/>
-  <link rel="stylesheet" href="file:///agent/repos/education-economics-research/paper/publications/academic.css"/>
+  <link rel="stylesheet" href="academic.css"/>
 </head>
 <body>
 
@@ -14,9 +14,9 @@
 <p class="subtitle">Earnings, employment, and the associate-degree completion margin</p>
 <p class="meta"><strong>Author:</strong> Wilfred Assolloh, Bunker Hill Community College<br/>
 <strong>Contact:</strong> <a href="mailto:wilfred.assolloh@bhcc.edu">wilfred.assolloh@bhcc.edu</a><br/>
-<strong>Date:</strong> December 25, 2026<br/>
+<strong>Date:</strong> December 31, 2026<br/>
 <strong>Status:</strong> Unpublished working paper<br/>
-<strong>Empirical release:</strong> Platform v5.2.2; manuscript series based on verified v4.0 estimates</p>
+<strong>Empirical release:</strong> Platform v5.2.3; manuscript series based on verified v4.0 estimates</p>
 
 
 <h2>1. Abstract</h2>
@@ -65,7 +65,7 @@
 <p>Adding ln(WKWN) produces +9.79% versus some college (95% SDR CI [+5.59%, +14.17%]; <em>R</em><sup>2</sup> = 0.4906). The hourly-earnings association is +9.81% [+5.62%, +14.17%]. Restricting to full-time, full-year workers produces +7.44% [+3.50%, +11.52%]. The smaller full-time/full-year estimate is consistent with part of the annual gap reflecting hours and weeks, but the remaining association is still positive and statistically distinguishable from zero.</p>
 <table class=""><caption>Table 3. Associate degree versus some college, no degree: verified earnings associations</caption><thead><tr><th>Specification</th><th class="num">AA vs. some college</th><th class="num">95% CI</th><th class="num">N</th><th>SE method</th></tr></thead><tbody><tr><td>Annual earnings, M3 (primary)</td><td class="num">+9.94%</td><td class="num">[+5.35%, +14.74%]</td><td class="num">28,508</td><td>SDR-80</td></tr><tr><td>M3 + ln(WKWN)</td><td class="num">+9.79%</td><td class="num">[+5.59%, +14.17%]</td><td class="num">28,508</td><td>SDR-80</td></tr><tr><td>Hourly earnings</td><td class="num">+9.81%</td><td class="num">[+5.62%, +14.17%]</td><td class="num">28,508</td><td>SDR-80</td></tr><tr><td>Full-time, full-year only</td><td class="num">+7.44%</td><td class="num">[+3.50%, +11.52%]</td><td class="num">22,821</td><td>SDR-80</td></tr><tr><td>Harmonized, no region FE</td><td class="num">+9.52%</td><td class="num">[+4.99%, +14.25%]</td><td class="num">28,508</td><td>SDR-80</td></tr></tbody></table><p class="note">Percentage associations use the Halvorsen–Palmquist transformation. Source: verified v4.0/v5.2 outputs. These are conditional associations, not causal effects.</p>
 <figure>
-<img src="file:///agent/repos/education-economics-research/paper/publications/figures/fig_main_specs_forest.png" alt="Forest plot of main earnings specifications"/>
+<img src="figures/fig_main_specs_forest.png" alt="Forest plot of main earnings specifications"/>
 <figcaption><strong>Figure 1.</strong> Associate-degree versus some-college earnings associations across the primary and companion specifications. The filled circle is the primary M3 estimate. Source: ACS 1-Year PUMS, Massachusetts 2024; verified repository outputs.</figcaption>
 </figure>
 <p>The Massachusetts M3 estimate of +9.94% differs from the harmonized New England specification estimate of +9.52% by 0.42 percentage points. The verified reconciliation attributes that difference solely to the inclusion of Massachusetts region indicators in M3. Sample, weights, dependent variable, and other controls are otherwise identical.</p>
@@ -90,7 +90,8 @@
 <li>The ACS “some college, no degree” category records current educational attainment. It includes both adults who left college without a credential and some who may be currently enrolled or temporarily paused. The category does not establish that every person in the group permanently abandoned college.</li>
 <li>Selection bias and omitted variables remain. Completers and workers with some college but no degree may differ in prior ability, motivation, health, and socioeconomic circumstances.</li>
 <li>Earnings models condition on employment and on real wages of at least $1,000. Employment selection is examined separately, but the earnings contrast is not an unconditional population gap.</li>
-<li>ACS education, hours, and earnings are survey reports. Top-coding at a nominal wage of $740,000 affects a small share of earners. Field of study is not available for associate degrees.</li>
+<li>ACS education, hours, and earnings are survey reports. The Census 2024 Massachusetts WAGP top-code threshold is $485,000 and the published replacement is $740,000. These are nominal amounts; the sample sensitivity drops records at the replacement value, not a general wage cap. Field of study is not available for associate degrees.</li>
+<li>The ACS does not observe the date of associate-degree completion; age groups cannot substitute for time since graduation.</li>
 <li>The primary estimates describe Massachusetts in 2024. New England and national atlas results are supplementary and use different samples or household-income concepts.</li>
 <li>The analysis specification is retrospective. It was not externally preregistered before the 2019–2024 ACS files were inspected.</li>
 <li>Hypothetical financial projections depend on assumed horizons, wage growth, discount rates, tuition, and grants. They are scenario illustrations, not estimated treatment effects.</li>

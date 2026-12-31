@@ -1,4 +1,4 @@
-# Reproducibility Guide (Platform v5.2.2)
+# Reproducibility Guide (Platform v5.2.3)
 
 This note records how to download the original Census microdata, which Python package versions were used for the 25 December 2026 regeneration, the commands that rebuild the statistical outputs, and the independent NumPy verification results from that run.
 
@@ -19,11 +19,11 @@ Raw multi-MB `.csv.gz` files are omitted from git. Download the official person 
 | RI 2024 | https://www2.census.gov/programs-surveys/acs/data/pums/2024/1-Year/csv_pri.zip | `data/raw/pums_v3/psam_p44_2024_ne_core.csv.gz` |
 | VT 2024 | https://www2.census.gov/programs-surveys/acs/data/pums/2024/1-Year/csv_pvt.zip | `data/raw/pums_v3/psam_p50_2024_ne_core.csv.gz` |
 
-Preparation steps used for the 25 December 2026 regeneration:
+Preparation steps used for the 25 and 31 December 2026 regenerations:
 
 1. Download each ZIP listed above.
 2. Extract the person CSV (`psam_pXX.csv`).
-3. For the five Massachusetts waves used by `scripts/02_clean_and_validate.py`, keep the selected columns already listed in `scripts/01_acquire_data.py` and write `data/raw/pums_ma/psam_p25_{year}_selected.csv.gz`. The 25 December 2026 download produced 70,579 / 73,108 / 73,077 / 73,126 / 74,617 rows for 2019 / 2021 / 2022 / 2023 / 2024, matching `data/raw/acquisition_manifest.json`.
+3. For the five Massachusetts waves used by `scripts/02_clean_and_validate.py`, keep the selected columns already listed in `scripts/01_acquire_data.py` and write `data/raw/pums_ma/psam_p25_{year}_selected.csv.gz` (the cleaning script derives and validates ACS_YEAR from each filename). The 25 December 2026 download produced 70,579 / 73,108 / 73,077 / 73,126 / 74,617 rows for 2019 / 2021 / 2022 / 2023 / 2024, matching `data/raw/acquisition_manifest.json`.
 4. For 2024 Massachusetts SDR estimation, keep the selected person columns plus `PWGTP1`–`PWGTP80` and write `data/raw/pums_v3/psam_p25_2024_with_reps.csv.gz`.
 5. For the other New England states, keep `ADJINC`, `PWGTP`, `AGEP`, `SEX`, `RAC1P`, `HISP`, `SCHL`, `ESR`, `WKHP`, `WKWN`, `WAGP`, `MAR`, `NATIVITY`, `PUMA`, `SOCP`, and `INDP`.
 6. Run `python3 scripts/02_clean_and_validate.py` to write `data/processed/ma_pums_clean_all_years.csv.gz`.
@@ -97,6 +97,19 @@ The weeks-worked specification reproduced `N = 28,508`, associate vs. some colle
 
 The trimmed legacy specification reproduced `N = 28,365` and `+17.63%` associate versus high school.
 
-## 5. Release readiness
+## 5. Final academic audit (31 December 2026)
 
-Platform v5.2.2 is the current tagged release. Current publication PDFs and DOCX files are in `paper/output/`. If the Google Drive publication PDFs are updated, re-upload the regenerated files in `paper/output/`.
+The ten original Census ZIP files above were downloaded again and the complete statistical pipeline rerun. An independent NumPy weighted QR check reproduced the primary estimates listed above and the corrected paired-replicate subgroup contrasts:
+
+| Contrast | Difference in log coefficients | SDR SE | Two-sided p |
+|---|---:|---:|---:|
+| Age 25–39 minus 40–64 | 0.053371 | 0.059866 | 0.372658 |
+| Male minus female | 0.014449 | 0.043681 | 0.740801 |
+
+The corrected industry classification includes utility codes 0570, 0580, 0590, 0670, 0680, and 0690 in trade/transport/utilities; the estimate is +10.15% (p = 0.0345, BH q = 0.0666). Across 27 subgroup tests, 12 meet FDR q < 0.05, three are nominal only, and 12 are inconclusive. Neither between-age nor between-sex contrast is significant. The headline completion association is unchanged.
+
+Official documentation: [2024 PUMS data dictionary](https://www2.census.gov/programs-surveys/acs/tech_docs/pums/data_dict/PUMS_Data_Dictionary_2024.pdf), [2024 top and bottom coded values](https://www2.census.gov/programs-surveys/acs/tech_docs/pums/top_coded_values/2024_pums_top_and_bottom_coded_values.csv), and [2020 PUMA names](https://www2.census.gov/geo/pdfs/reference/puma2020/2020_PUMA_Names.pdf). The WAGP top-code threshold is $485,000, with replacement value $740,000; the exclusion sensitivity removes the 371 records at the replacement value. The worker sample requires positive weekly hours and weeks worked.
+
+## 6. Release readiness
+
+v5.2.3 is the final academic audit release. Current publication PDFs and DOCX files are in `paper/output/`. If the Google Drive publication PDFs are updated, re-upload the regenerated files in `paper/output/`.

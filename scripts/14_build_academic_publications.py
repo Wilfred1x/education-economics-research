@@ -89,6 +89,7 @@ def load_context() -> dict:
         "m3_coefs": v4["econometrics_lab"]["models_sdr"]["M3"]["coefficients"],
         "robust": v4["econometrics_lab"]["robustness_matrix"],
         "subgroups": v4["ma_sdr_subgroups"]["subgroups"],
+        "wald_tests": v4["ma_sdr_subgroups"]["wald_difference_tests"],
         "ne": v4["ne_comparison"],
         "atlas": v4["national_atlas"],
         "regions": regions,
@@ -200,16 +201,16 @@ def main() -> None:
     new_england_forest(fig_ne, ctx["ne"])
     percentile_gaps(fig_pct, ctx["percentiles"])
 
-    css_href = CSS_PATH.resolve().as_uri()
+    css_href = CSS_PATH.relative_to(SRC_DIR).as_posix()
     brief_html_path = SRC_DIR / "executive_research_brief.html"
     paper_html_path = SRC_DIR / "main_working_paper.html"
     appendix_html_path = SRC_DIR / "technical_appendix.html"
     brief_html_path.write_text(
-        brief_html(ctx, css_href, fig_forest.resolve().as_uri(), fig_medians.resolve().as_uri()),
+        brief_html(ctx, css_href, fig_forest.relative_to(SRC_DIR).as_posix(), fig_medians.relative_to(SRC_DIR).as_posix()),
         encoding="utf-8",
     )
     paper_html_path.write_text(
-        paper_html(ctx, css_href, fig_forest.resolve().as_uri()),
+        paper_html(ctx, css_href, fig_forest.relative_to(SRC_DIR).as_posix()),
         encoding="utf-8",
     )
     appendix_html_path.write_text(
@@ -217,11 +218,11 @@ def main() -> None:
             ctx,
             css_href,
             {
-                "robust": fig_robust.resolve().as_uri(),
-                "subgroups": fig_sub.resolve().as_uri(),
-                "ne": fig_ne.resolve().as_uri(),
-                "percentiles": fig_pct.resolve().as_uri(),
-                "medians": fig_medians.resolve().as_uri(),
+                "robust": fig_robust.relative_to(SRC_DIR).as_posix(),
+                "subgroups": fig_sub.relative_to(SRC_DIR).as_posix(),
+                "ne": fig_ne.relative_to(SRC_DIR).as_posix(),
+                "percentiles": fig_pct.relative_to(SRC_DIR).as_posix(),
+                "medians": fig_medians.relative_to(SRC_DIR).as_posix(),
             },
         ),
         encoding="utf-8",
@@ -267,6 +268,7 @@ def main() -> None:
     )
 
     for name, n_pages in pages.items():
+        shutil.copyfile(OUT_DIR / name, REPO_ROOT / "web-react" / "public" / name)
         print(f"Wrote {OUT_DIR / name}: {n_pages} pages")
     for name in (
         "executive_research_brief.docx",

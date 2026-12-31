@@ -89,9 +89,10 @@ def _img_path(src: str) -> Path:
 
 
 class _HtmlToDocx(HTMLParser):
-    def __init__(self, doc: Document) -> None:
+    def __init__(self, doc: Document, base_dir: Path) -> None:
         super().__init__(convert_charrefs=True)
         self.doc = doc
+        self.base_dir = base_dir
         self.in_body = False
         self.skip = False
         self.stack: list[str] = []
@@ -299,7 +300,7 @@ class _HtmlToDocx(HTMLParser):
 
     def _flush_figure(self) -> None:
         if self.figure_src:
-            path = _img_path(self.figure_src)
+            path = self.base_dir / _img_path(self.figure_src)
             if path.exists():
                 para = self.doc.add_paragraph()
                 para.alignment = WD_ALIGN_PARAGRAPH.CENTER
@@ -317,10 +318,10 @@ class _HtmlToDocx(HTMLParser):
 def html_file_to_docx(html_path: Path, docx_path: Path, header: str, title: str | None = None) -> None:
     doc = Document()
     _setup(doc, header)
-    parser = _HtmlToDocx(doc)
+    parser = _HtmlToDocx(doc, html_path.parent)
     parser.feed(html_path.read_text(encoding="utf-8"))
     parser.close()
-    release = datetime(2026, 12, 27, 0, 0, 0)
+    release = datetime(2026, 12, 31, 0, 0, 0)
     doc.core_properties.author = "Wilfred Assolloh"
     doc.core_properties.subject = "Bunker Hill Community College"
     doc.core_properties.title = title or header

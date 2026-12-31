@@ -33,7 +33,7 @@ export function FindingsPage({ initialSub }: { initialSub?: string }) {
     [],
   )
 
-  const classifySubgroup = (r: { q_bh_fdr: number; p_raw: number }) =>
+  const classifySubgroup = (r: { q_bh_fdr: number; p_raw: number; hp_ci95_lo: number; hp_ci95_hi: number }) =>
     r.q_bh_fdr < 0.05 ? 'fdr_sig' : r.p_raw < 0.05 ? 'nominal_only' : 'inconclusive'
 
   const subgroupCounts = useMemo(() => {
@@ -341,7 +341,7 @@ export function FindingsPage({ initialSub }: { initialSub?: string }) {
               Earnings Differences Across Population Groups
             </h2>
             <p className="text-[16px] text-[#A3B0C2] leading-relaxed">
-              Not every worker experiences the same earnings gap between an associate degree and some college without a degree. Across 27 Massachusetts subgroup tests using 80 official Census <TermTip term="SDR" label="SDR" /> replicate weights, <strong>15 groups</strong> reach ordinary unadjusted significance (<code>p_raw &lt; 0.05</code>), and <strong>{v4.ma_sdr_subgroups.significant_count_fdr05} groups</strong> remain significant after Benjamini-Hochberg multiple-testing adjustment (<TermTip term="FDR" label="q_BH < 0.05" />). Three groups cross from unadjusted significance to inconclusive after FDR adjustment: Hispanic / Latino (<code>p_raw = 0.0273</code>, <code>q_BH = 0.0527</code>), Construction &amp; Manufacturing (<code>p_raw = 0.0478</code>, <code>q_BH = 0.0860</code>), and Trade, Transport &amp; Utilities (<code>p_raw = 0.0241</code>, <code>q_BH = 0.0501</code>). Note: a significant estimate within a subgroup does not imply it differs significantly from another subgroup.
+              Across {subgroupCounts.total} Massachusetts subgroup tests using 80 official Census <TermTip term="SDR" label="SDR" /> replicate weights, <strong>{subgroupCounts.fdr_sig + subgroupCounts.nominal_only} groups</strong> reach unadjusted significance, and <strong>{subgroupCounts.fdr_sig} groups</strong> remain significant after Benjamini-Hochberg adjustment. {subgroupCounts.nominal_only} are nominal only and {subgroupCounts.inconclusive} are not significant. Intervals are unadjusted. A significant estimate within a subgroup does not imply that it differs significantly from another subgroup.
             </p>
           </div>
 
@@ -393,7 +393,7 @@ export function FindingsPage({ initialSub }: { initialSub?: string }) {
             rows={subgroupForestRows}
             title={`Associate Degree vs. Some College, No Degree (${filteredSubgroups.length} shown)`}
             showThreeStateLegend
-            caption="Source: 2024 ACS 1-Year PUMS (Massachusetts workers aged 25–64, PWGTP-weighted, 80 official Census SDR replicate weights). Filled teal circles = Significant (BH-FDR q < 0.05, 12 groups). Amber squares = Nominal only (p < 0.05 and 95% CI excludes zero, but fails BH-FDR q ≥ 0.05, 3 groups). Hollow slate diamonds = Inconclusive (95% CI crosses zero, p ≥ 0.05, 12 groups)."
+            caption={`Source: 2024 ACS PUMS (PWGTP, SDR-80). Unadjusted 95% intervals. FDR significant: ${subgroupCounts.fdr_sig}; nominal only: ${subgroupCounts.nominal_only}; inconclusive: ${subgroupCounts.inconclusive}.`}
           />
 
           <Collapsible
@@ -401,12 +401,17 @@ export function FindingsPage({ initialSub }: { initialSub?: string }) {
             subtitle="Inspect exact p-values, Benjamini-Hochberg q-values, and formal contrast tests across age and sex."
           >
             <div className="space-y-4">
+              <p className="text-[13px] text-[#A3B0C2]">Subgroup models use associate and some-college workers only and adjust for potential experience, experience squared, usual weekly hours, and sex (except in sex-specific models). They do not use the full M3 controls. The ACS does not record graduation dates, so age differences do not identify changes over time since graduation.</p>
               <div className="flex flex-wrap gap-2">
                 {v4.ma_sdr_subgroups.wald_difference_tests.map((w) => (
                   <div key={w.contrast} className="rounded-lg border border-[#2D3543] bg-[#1C222B] px-3.5 py-2 text-[13px] tabular-nums">
                     <strong className="text-[#E6E9EF]">Wald {w.contrast}:</strong>{' '}
-                    Δβ = {w.delta_beta.toFixed(4)}, z = {w.z.toFixed(3)}, p = {w.p_fmt}{' '}
-                    <span className="text-[#A3B0C2]">({w.significant_05 ? 'significant at 5%' : 'not significant at 5%'})</span>
+                    Δβ = {w.delta_beta.toFixed(4)}{' '}
+                    {'method' in w && w.method === 'paired_sdr_80' ? (
+                      <>z = {w.z.toFixed(3)}, p = {w.p_fmt} <span className="text-[#A3B0C2]">({w.significant_05 ? 'significant at 5%' : 'not significant at 5%'})</span></>
+                    ) : (
+                      <span className="text-[#A3B0C2]">Paired-replicate inference pending; previous p-value assumed zero covariance.</span>
+                    )}
                   </div>
                 ))}
               </div>

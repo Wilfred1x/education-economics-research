@@ -249,8 +249,9 @@ figcaption {
 .refs p {
   padding-left: 1.4em;
   text-indent: -1.4em;
-  margin-bottom: 0.38em;
+  margin-bottom: 0.28em;
   font-size: 10.5pt;
+  line-height: 1.30;
 }
 
 .small {

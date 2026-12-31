@@ -3,7 +3,7 @@ quantile,edu_tier,beta,se,hp_pct,hp_ci95_lo,hp_ci95_hi,p_val_fmt
 0.1,Associate Degree,0.18872,0.0382,20.77,12.06,30.16,7.82e-07
 0.1,Bachelor's Degree,0.4263,0.02681,53.16,45.32,61.42,< 1e-10
 0.1,Graduate / Professional,0.63845,0.02766,89.35,79.36,99.9,< 1e-10
-0.25,"Some College, No Degree",0.05861,0.01832,6.04,2.3,9.91,0.0014
+0.25,"Some College, No Degree",0.0586,0.01832,6.04,2.3,9.91,0.0014
 0.25,Associate Degree,0.18232,0.02158,20.0,15.03,25.18,< 1e-10
 0.25,Bachelor's Degree,0.49712,0.0149,64.4,59.67,69.27,< 1e-10
 0.25,Graduate / Professional,0.72962,0.01529,107.43,101.31,113.74,< 1e-10
