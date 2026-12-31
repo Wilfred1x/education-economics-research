@@ -227,7 +227,11 @@ export function ForestPlot({
               const lowPct = Math.max(0, Math.min(100, pctPos(r.ciLow)))
               const highPct = Math.max(0, Math.min(100, pctPos(r.ciHigh)))
               const estPct = Math.max(0, Math.min(100, pctPos(r.estimate)))
-              const zeroPct = pctPos(0); const status: ForestStatus = r.status ?? (r.significant ? 'fdr_sig' : 'inconclusive'); const statusText = status === 'fdr_sig' ? 'Significant after BH-FDR correction (q < 0.05).' : status === 'nominal_only' ? 'Nominal only (p < 0.05; 95% CI excludes zero, fails BH-FDR).' : 'Inconclusive (95% CI crosses zero, p >= 0.05).'; const barColor = status === 'fdr_sig' ? 'bg-[#2DA89E]' : status === 'nominal_only' ? 'bg-[#D99B26]' : 'bg-[#8B98AB]'; const textColor = status === 'fdr_sig' ? 'text-[#4FC3B9]' : status === 'nominal_only' ? 'text-[#E8B855]' : 'text-[#A3B0C2]'
+              const zeroPct = pctPos(0); const status: ForestStatus = r.status ?? (r.significant ? 'fdr_sig' : 'inconclusive'); const statusText = !showThreeStateLegend
+                ? (r.ciLow > 0 || r.ciHigh < 0 ? 'Unadjusted 95% CI excludes zero.' : 'Unadjusted 95% CI includes zero.')
+                : status === 'fdr_sig' ? 'Significant after BH-FDR correction (q < 0.05).'
+                : status === 'nominal_only' ? 'Nominal only (p < 0.05; 95% CI excludes zero, fails BH-FDR).'
+                : 'Inconclusive (95% CI crosses zero, p >= 0.05).'; const barColor = status === 'fdr_sig' ? 'bg-[#2DA89E]' : status === 'nominal_only' ? 'bg-[#D99B26]' : 'bg-[#8B98AB]'; const textColor = status === 'fdr_sig' ? 'text-[#4FC3B9]' : status === 'nominal_only' ? 'text-[#E8B855]' : 'text-[#A3B0C2]'
               const ariaLabel = `${r.label}${r.n !== undefined ? `, sample size ${fmtInt(r.n)}` : ''}: estimate ${r.estimate > 0 ? '+' : ''}${r.estimate.toFixed(2)}${unit}, 95% confidence interval ${r.ciLow > 0 ? '+' : ''}${r.ciLow.toFixed(2)}${unit} to ${r.ciHigh > 0 ? '+' : ''}${r.ciHigh.toFixed(2)}${unit}. ${statusText}`
 
               return (

@@ -38,12 +38,12 @@ export function AboutPage() {
         <div className="space-y-2">
           <h3 className="text-[18px] font-semibold text-[#E6E9EF]">Individual Contributions</h3>
           <p className="text-[15px]">
-            Wilfred Assolloh is the sole author responsible for the research question, study design, econometric specification, microdata verification across Massachusetts, New England, and the 51-jurisdiction National Atlas, manuscript writing, and publication of the executive research brief, working paper, technical appendix, and this research website.
+            Wilfred Assolloh is the named author and directs the project’s research focus, requested revisions, and release decisions. Massachusetts and New England analyses use ACS PUMS microdata; the National Atlas uses published aggregate data, not individual microdata.
           </p>
         </div>
 
         <p className="text-[14px] text-[#A3B0C2]">
-          AI-assisted tools were used during project development, including programming, debugging, statistical implementation, cross-checking numerical results, and document preparation.
+          AI-assisted tools contributed to programming, debugging, statistical implementation, numerical cross-checks, drafting, and publication preparation.
         </p>
 
         <div className="pt-2 border-t border-[#2D3543] flex flex-wrap items-center gap-4 text-[14px]">

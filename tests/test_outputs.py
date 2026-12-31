@@ -271,14 +271,48 @@ def test_winsor99_zero_affected_disclosure():
     assert v4["econometrics_lab"]["topcoding_audit"] == tc
 
 
-def test_version_v524_metadata_synchronized():
-    assert "version: 5.2.4" in (REPO / "CITATION.cff").read_text(encoding="utf-8")
+def test_version_v525_metadata_synchronized():
+    assert "version: 5.2.5" in (REPO / "CITATION.cff").read_text(encoding="utf-8")
     assert "date-released: 2026-12-31" in (REPO / "CITATION.cff").read_text(encoding="utf-8")
-    assert 'version = "5.2.4"' in (REPO / "pyproject.toml").read_text(encoding="utf-8")
+    assert 'version = "5.2.5"' in (REPO / "pyproject.toml").read_text(encoding="utf-8")
     pkg = json.loads((REPO / "web-react" / "package.json").read_text(encoding="utf-8"))
-    assert pkg["version"] == "5.2.4"
+    assert pkg["version"] == "5.2.5"
     constants = (REPO / "web-react" / "src" / "constants.ts").read_text(encoding="utf-8")
-    assert "PLATFORM_VERSION = '5.2.4'" in constants
+    assert "PLATFORM_VERSION = '5.2.5'" in constants
     for name in ("executive_research_brief", "main_working_paper", "technical_appendix"):
         html = (REPO / "paper" / "publications" / f"{name}.html").read_text(encoding="utf-8")
-        assert "Platform v5.2.4" in html
+        assert "Platform v5.2.5" in html
+
+
+def test_chart_accessibility_distinguishes_adjusted_and_unadjusted():
+    ui = (REPO / "web-react/src/components/ui.tsx").read_text()
+    findings = (REPO / "web-react/src/pages/FindingsPage.tsx").read_text()
+    assert "const statusText = !showThreeStateLegend" in ui
+    assert "Unadjusted 95% CI excludes zero." in ui
+    assert "Unadjusted 95% CI includes zero." in ui
+    assert "Significant after BH-FDR correction (q < 0.05)." in ui
+    assert findings.count("showThreeStateLegend") == 1
+
+
+def test_export_schema_and_fdr_definition():
+    explorer = (REPO / "web-react/src/pages/ExplorerPage.tsx").read_text()
+    assert "median_hh_income_constant_2025_usd_before_rpp: median_hh_income_nom_2024" in explorer
+    assert "median_hh_income_constant_2025_usd_rpp_adjusted: median_hh_income_rpp_2024" in explorer
+    assert "hh_rank_before_rpp: hh_rank_nom" in explorer
+    assert "simScenarios.map(({ id, label, yrsSchool, baseWage, npv, netVsHs, mcP10, mcP90, breakEven })" in explorer
+    constants = (REPO / "web-react/src/constants.ts").read_text()
+    assert "expected proportion of false discoveries among rejected hypotheses" in constants
+    assert "independent or appropriately positively dependent" in constants
+
+
+def test_documentation_and_author_disclosure_consistency():
+    plan = (REPO / "docs/pre_analysis_plan.md").read_text()
+    assert all(term in plan for term in ("WKHP > 0", "WKWN > 0", "zero observations", "not externally preregistered", "Holm"))
+    summary = (REPO / "docs/executive_summary.md").read_text()
+    assert "+9.94%" in summary and "[+5.35%, +14.74%]" in summary
+    assert "not adjusted for regional prices" in summary
+    for name in ("executive_research_brief", "main_working_paper", "technical_appendix"):
+        html = (REPO / "paper/publications" / f"{name}.html").read_text()
+        assert "AI-assisted tools contributed" in html
+        assert "National Atlas uses published aggregate data" in html
+        assert "sole author responsible" not in html

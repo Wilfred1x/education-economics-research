@@ -2,7 +2,7 @@
 
 PYTHON ?= python3
 
-# Default target: validates committed saved outputs (lint + 23/23 pytest + Vite build).
+# Default target: validates committed saved outputs (lint + 26/26 pytest + Vite build).
 # Does NOT regenerate models from raw Census PUMS microdata (omitted from git due to size).
 all: ci
 

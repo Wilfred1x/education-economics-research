@@ -1,4 +1,4 @@
-# Reproducibility Guide (Platform v5.2.4)
+# Reproducibility Guide (Platform v5.2.5)
 
 This note records how to download the original Census microdata, which Python package versions were used for the 25 December 2026 regeneration, the commands that rebuild the statistical outputs, and the independent NumPy verification results from that run.
 
@@ -112,6 +112,9 @@ Official documentation: [2024 PUMS data dictionary](https://www2.census.gov/prog
 
 ## 6. Release readiness
 
-v5.2.4 is the academic maintenance release following v5.2.3. It corrects the Cinelli–Hazlett (2020) robustness-value calculation to use consistent conventional WLS `t`-statistics and residual degrees of freedom (`df = 28,487`) from the same M3 model (clearly distinguished from official 80-replicate SDR primary inference), and explicitly discloses that 99th-percentile winsorization alters 0 observations because 371 records (`1.301%` unweighted; `1.113%` weighted) sit at the Census top-code replacement (`$740,000` nominal / `$751,285` real 2024 USD).  Current publication PDFs and DOCX files are in `paper/output/`. If the Google Drive publication PDFs are updated, re-upload the regenerated files in `paper/output/`.
+v5.2.4 was the academic maintenance release following v5.2.3. It corrects the Cinelli–Hazlett (2020) robustness-value calculation to use consistent conventional WLS `t`-statistics and residual degrees of freedom (`df = 28,487`) from the same M3 model (clearly distinguished from official 80-replicate SDR primary inference), and explicitly discloses that 99th-percentile winsorization alters 0 observations because 371 records (`1.301%` unweighted; `1.113%` weighted) sit at the Census top-code replacement (`$740,000` nominal / `$751,285` real 2024 USD).  Current publication PDFs and DOCX files are in `paper/output/`. If the Google Drive publication PDFs are updated, re-upload the regenerated files in `paper/output/`.
 
 **Inference conventions:** Reported 95% intervals use the large-sample normal multiplier 1.96; primary and subgroup coefficient p-values use a conservative t reference with 80 degrees of freedom. Between-subgroup paired Wald tests use the normal reference. No subgroup in the published family changes its nominal significance classification between the reported intervals and p-values.
+
+
+v5.2.5 is a correction-only maintenance version: the statistical data and estimates are unchanged from v5.2.4. Updated documentation, export schemas, accessible labels and author/AI disclosures are reflected in the regenerated publications.

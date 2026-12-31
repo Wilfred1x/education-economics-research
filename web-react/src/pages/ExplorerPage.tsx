@@ -426,7 +426,12 @@ export function ExplorerPage({ initialSub }: { initialSub?: string }) {
               </span>
               <button
                 type="button"
-                onClick={() => downloadCsv('national_atlas_51_jurisdictions_2024.csv', v4.national_atlas)}
+                onClick={() => downloadCsv('national_atlas_51_jurisdictions_2024.csv', v4.national_atlas.map(({ median_hh_income_nom_2024, median_hh_income_rpp_2024, hh_rank_nom, ...rest }) => ({
+                  ...rest,
+                  median_hh_income_constant_2025_usd_before_rpp: median_hh_income_nom_2024,
+                  median_hh_income_constant_2025_usd_rpp_adjusted: median_hh_income_rpp_2024,
+                  hh_rank_before_rpp: hh_rank_nom,
+                })))}
                 className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#243B55] hover:bg-[#2F4B6C] text-[#E6E9EF] text-[13px] font-medium"
               >
                 <Download className="w-4 h-4" aria-hidden="true" />
@@ -669,7 +674,9 @@ export function ExplorerPage({ initialSub }: { initialSub?: string }) {
                   <h2 className="text-[20px] font-bold text-[#E6E9EF]">Hypothetical cumulative discounted earnings</h2>
                   <button
                     type="button"
-                    onClick={() => downloadCsv('education_simulator_scenarios.csv', simScenarios)}
+                    onClick={() => downloadCsv('education_simulator_scenarios.csv', simScenarios.map(({ id, label, yrsSchool, baseWage, npv, netVsHs, mcP10, mcP90, breakEven }) => ({
+                      id, label, yrsSchool, baseWage, npv, netVsHs, mcP10, mcP90, breakEven,
+                    })))}
                     className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg border border-[#2D3543] bg-[#252C38] text-[13px] font-medium text-[#E6E9EF] hover:bg-[#2F3847] transition-colors"
                   >
                     <Download className="w-3.5 h-3.5" aria-hidden="true" />

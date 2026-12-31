@@ -1,23 +1,27 @@
-# The Economic Value of Completing an Associate Degree (v5.2.4)
+# The Economic Value of Completing an Associate Degree (v5.2.5)
 
 > **One-click access**
 >
 > - **Live Interactive Web App & Simulator:** [wilfred1x.github.io/education-economics-research](https://wilfred1x.github.io/education-economics-research/)
 > - **Publications (PDF, open directly in the browser):** [Executive Research Brief](https://wilfred1x.github.io/education-economics-research/executive_research_brief.pdf) · [Main Working Paper](https://wilfred1x.github.io/education-economics-research/main_working_paper.pdf) · [Technical Appendix](https://wilfred1x.github.io/education-economics-research/technical_appendix.pdf)
-> - **Release & PDF Downloads:** [v5.2.4 on GitHub](https://github.com/Wilfred1x/education-economics-research/releases/tag/v5.2.4)
+> - **Release & PDF Downloads:** [Published releases on GitHub](https://github.com/Wilfred1x/education-economics-research/releases)
 
 **Author:** Wilfred Assolloh  
 **Affiliation:** Bunker Hill Community College  
 **Contact:** wilfred.assolloh@bhcc.edu  
-**Disclosure:** AI-assisted tools were used during project development, including programming, debugging, statistical implementation, cross-checking numerical results, and document preparation.  
-**Platform Version:** 5.2.4 (December 31, 2026) · **Working Paper / Model Version:** v4.0 (v5.2 Disclosures) · **Status:** Unpublished Working Paper
+**Disclosure:** Wilfred Assolloh is the named author and directs the project’s research focus, requested revisions, and release decisions. AI-assisted tools contributed to programming, debugging, statistical implementation, numerical cross-checks, drafting, and publication preparation. Massachusetts and New England analyses use ACS PUMS microdata; the National Atlas uses published aggregate data, not individual microdata.
+**Platform Version:** 5.2.5 (December 31, 2026) · **Working Paper / Model Version:** v4.0 (v5.2 Disclosures) · **Status:** Unpublished Working Paper
 **License:** MIT (`Copyright (c) 2026 Wilfred Assolloh`)  
 **Current publications (PDF + editable DOCX):** `paper/output/executive_research_brief.pdf`, `paper/output/main_working_paper.pdf`, and `paper/output/technical_appendix.pdf`  
 **Archived prior PDFs:** `paper/archive/ma_education_earnings_manuscript_v4.pdf` and `paper/archive/MA_Research_Brief_1_AA_vs_Some_College.pdf`
 
 Reproducible applied economics research project, working paper, policy brief, and public-facing React/TypeScript/Vite static research platform deployed via GitHub Pages.
 
-## What's New in v5.2.0
+## What's New in v5.2.5
+
+Correction-only maintenance: chart accessibility, retrospective inclusion and inference disclosures, executive summary, author/AI attribution, CSV export labels and fields, FDR definition, and regenerated publication metadata. Verified statistical outputs are unchanged from v5.2.4.
+
+## Historical changes in v5.2.0
 
 Version 5.2.0 synchronizes all website disclosures, regenerated Google Drive PDFs, test invariants, and repository documentation without altering the underlying verified **v4.0** empirical estimates:
 
@@ -31,7 +35,7 @@ Version 5.2.0 synchronizes all website disclosures, regenerated Google Drive PDF
 
 - `web-react/src/` — React/TypeScript/Vite platform (`App.tsx`, `constants.ts`, `utils.ts`, `components/`, `pages/`, `data/`)
 - `scripts/` — Full pipeline scripts (`01`–`13`, `verify_independent.py`, `test_pipeline.py`)
-- `tests/test_outputs.py` — 23 pytest invariant, statistical, missingness, sensitivity, winsorization, publication-sync, and privacy checks
+- `tests/test_outputs.py` — 26 pytest invariant, statistical, missingness, sensitivity, winsorization, publication-sync, and privacy checks
 - `docs/` — Methodology & Retrospective Analysis Specification (`docs/pre_analysis_plan.md`)
 - `paper/` — Current academic publications in `paper/output/`, sources in `paper/publications/`, archive in `paper/archive/`, and bibliography (`references.bib`)
 - `data/raw/v4/` — Committed FRED/BEA state series and College Scorecard debt/tuition JSON snapshot
@@ -44,7 +48,7 @@ Version 5.2.0 synchronizes all website disclosures, regenerated Google Drive PDF
 ```bash
 git clone https://github.com/Wilfred1x/education-economics-research.git
 cd education-economics-research
-make all   # runs ruff lint, 23/23 pytest checks on saved outputs, and Vite production build
+make all   # runs ruff lint, 26/26 pytest checks on saved outputs, and Vite production build
 python3 scripts/14_build_academic_publications.py   # rebuilds the three current PDFs and DOCX files
 ```
 

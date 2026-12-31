@@ -12,9 +12,9 @@ AUTHOR = "Wilfred Assolloh"
 AFFILIATION = "Bunker Hill Community College"
 EMAIL = "wilfred.assolloh@bhcc.edu"
 DISCLOSURE = (
-    "AI-assisted tools were used during project development, including programming, "
-    "debugging, statistical implementation, cross-checking numerical results, and "
-    "document preparation."
+    "Wilfred Assolloh is the named author and directs the project’s research focus, requested revisions, and release decisions. "
+    "AI-assisted tools contributed to programming, debugging, statistical implementation, numerical cross-checks, drafting, and publication preparation. "
+    "Massachusetts and New England analyses use ACS PUMS microdata; the National Atlas uses published aggregate data, not individual microdata."
 )
 
 
@@ -27,7 +27,7 @@ def _header(kind: str, subtitle: str) -> str:
 <strong>Contact:</strong> <a href="mailto:{EMAIL}">{EMAIL}</a><br/>
 <strong>Date:</strong> {DATE}<br/>
 <strong>Status:</strong> Unpublished working paper<br/>
-<strong>Empirical release:</strong> Platform v5.2.4; manuscript series based on verified v4.0 estimates</p>
+<strong>Empirical release:</strong> Platform v5.2.5; manuscript series based on verified v4.0 estimates</p>
 """
 
 
@@ -43,7 +43,7 @@ def brief_html(ctx: dict, css_href: str, fig_forest: str, fig_medians: str) -> s
 <p><strong>Principal findings.</strong> In Model M3, associate-degree completion is associated with {pct(m3['aa_vs_sc_hp_pct'])} higher annual earnings than some college without a degree (95% SDR CI {ci_pct(m3['aa_vs_sc_ci95_lo'], m3['aa_vs_sc_ci95_hi'])}). Adding ln(WKWN) yields {pct(wk['aa_vs_sc_hp_pct'])} {ci_pct(wk['aa_vs_sc_ci95_lo'], wk['aa_vs_sc_ci95_hi'])}. Hourly and full-time/full-year associations are {pct(ctx['hourly_sc'])} and {pct(ctx['ftfy_sc'])}. Relative to high school or GED, the M3 association is {pct(ctx['aa_hs'])}. Associate-degree completion is also associated with a {pp(emp['lpm_aa_vs_hs_pp'])} higher employment probability relative to high school or GED (SDR SE = {emp['lpm_aa_vs_hs_sdr_se_pp']:.2f} pp).</p>
 <figure>
 <img src="{fig_forest}" alt="Forest plot of associate versus some college earnings associations"/>
-<figcaption><strong>Figure 1.</strong> Conditional associate-degree versus some-college earnings associations, Massachusetts 2024. The filled circle is the primary M3 estimate. Source: ACS 1-Year PUMS; verified platform v5.2.4 outputs.</figcaption>
+<figcaption><strong>Figure 1.</strong> Conditional associate-degree versus some-college earnings associations, Massachusetts 2024. The filled circle is the primary M3 estimate. Source: ACS 1-Year PUMS; verified platform v5.2.5 outputs.</figcaption>
 </figure>
 <figure>
 <img src="{fig_medians}" alt="Full-time full-year median earnings by education"/>
@@ -53,7 +53,7 @@ def brief_html(ctx: dict, css_href: str, fig_forest: str, fig_medians: str) -> s
 <p><strong>Limitations.</strong> The design is observational and cross-sectional. Unmeasured ability, motivation, and family resources may explain part of the gap. The ACS “some college, no degree” category records current educational attainment and does not establish that every person in the group permanently left college. The ACS does not report graduation dates or specifically identify community college attendance; age-group differences cannot identify earnings trajectories after graduation. WAGP measures wage and salary income, excluding self-employment and other income. Exponentiated log-earnings coefficients describe adjusted conditional geometric mean differences, not arithmetic mean earnings or an individual causal gain. Results describe Massachusetts in 2024. The specification is retrospective rather than externally preregistered.</p>
 <p><strong>Conclusion.</strong> Completing an associate degree is associated with higher earnings than some college without a degree. The evidence supports a completion association, not a causal effect or a measure of intergenerational mobility.</p>
 <p class="small"><strong>Disclosure.</strong> {DISCLOSURE}</p>
-<p class="small"><strong>Further materials.</strong> <a href="{SITE}">Research website</a>. <a href="{SITE}main_working_paper.pdf">Main working paper</a>. <a href="{SITE}technical_appendix.pdf">Technical appendix</a>. <a href="{REPO}">GitHub repository</a>. <a href="{REPO}/releases/tag/v5.2.4">Release v5.2.4</a>.</p>
+<p class="small"><strong>Further materials.</strong> <a href="{SITE}">Research website</a>. <a href="{SITE}main_working_paper.pdf">Main working paper</a>. <a href="{SITE}technical_appendix.pdf">Technical appendix</a>. <a href="{REPO}">GitHub repository</a>. <a href="{REPO}/releases">Published releases</a>.</p>
 """
     return wrap_html(f"{TITLE}: Executive Research Brief", body, css_href, "brief")
 
@@ -187,7 +187,7 @@ def paper_html(ctx: dict, css_href: str, fig_forest: str) -> str:
 <p>In verified 2024 Massachusetts ACS estimates, completing an associate degree is associated with higher earnings than some college without a degree and with a higher probability of employment than high school completion. Companion specifications that account for weeks worked, hourly pay, or full-time full-year status remain positive. The evidence supports a completion association in this cross section. It does not establish that finishing an associate degree would raise earnings for a randomly selected non-completer, and it does not measure intergenerational mobility. Causal interpretation requires designs that observe students before enrollment and follow them into the labor market.</p>
 
 <h2>11. Author Contributions &amp; Disclosure</h2>
-<p>Wilfred Assolloh is the sole author responsible for the research question, study design, econometric specification, microdata verification, manuscript writing, and publication of this working paper. {DISCLOSURE}</p>
+<p>{DISCLOSURE}</p>
 
 <h2>12. References</h2>
 <div class="refs">
