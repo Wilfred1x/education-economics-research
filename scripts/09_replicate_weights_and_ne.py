@@ -217,18 +217,45 @@ def wls_sdr_se(X: np.ndarray, y: np.ndarray, w0: np.ndarray, W_reps: np.ndarray)
     return b0, se_sdr, reps
 
 
-def cinelli_hazlett_rv(t_val: float, df_resid: int, q: float = 1.0) -> dict:
-    """Exact Cinelli-Hazlett (2020) robustness value RV_q from partial R^2."""
+def cinelli_hazlett_rv(
+    t_val: float,
+    df_resid: int,
+    q: float = 1.0,
+    alpha: float = 0.05,
+    wls_se: float | None = None,
+) -> dict:
+    """Exact Cinelli-Hazlett (2020, JRSS-B) robustness value RV_q and RV_{q,alpha}.
+
+    Per Cinelli & Hazlett (2020) and official sensemakr documentation, t_val and
+    df_resid MUST come from the same conventional WLS/OLS model. Do not mix
+    survey-design SDR standard errors with conventional residual df.
+    """
     r2_yd_x = (t_val ** 2) / (t_val ** 2 + df_resid)
     f_val = abs(t_val) / math.sqrt(df_resid)
     fq = q * f_val
     rv = 0.5 * (math.sqrt(fq ** 4 + 4 * fq ** 2) - fq ** 2)
-    return {
+    f_crit = abs(float(stats.t.ppf(alpha / 2.0, df_resid - 1))) / math.sqrt(df_resid - 1)
+    fqa = fq - f_crit
+    rv_alpha = 0.0 if fqa <= 0 else 0.5 * (math.sqrt(fqa ** 4 + 4 * fqa ** 2) - fqa ** 2)
+    out = {
+        "method": "conventional_wls_approximation",
+        "wls_t": round(float(t_val), 4),
+        "df_resid": int(df_resid),
         "partial_r2": round(float(r2_yd_x), 6),
         "cohen_f": round(float(f_val), 5),
         "rv_q1": round(float(rv), 5),
         "rv_pct": round(float(rv * 100.0), 2),
+        "rv_q1_a05": round(float(rv_alpha), 5),
+        "rv_q1_a05_pct": round(float(rv_alpha * 100.0), 2),
+        "inference_note": (
+            "Conventional WLS sensitivity approximation (consistent WLS t and residual df "
+            "from the same M3 model; ignores complex ACS survey design). Primary earnings "
+            "inference uses official 80-replicate Census SDR."
+        ),
     }
+    if wls_se is not None:
+        out["wls_se"] = round(float(wls_se), 6)
+    return out
 
 
 def main() -> None:
@@ -447,8 +474,37 @@ def main() -> None:
                 "t_sdr": round(t_diff, 3),
                 "p_sdr": p_diff,
                 "p_sdr_fmt": fmt_p(p_diff),
-                "sensitivity_aa_vs_hs": cinelli_hazlett_rv(b0[i_aa] / se_sdr[i_aa], int(m_ols.df_resid), q=1.0),
-                "sensitivity_aa_vs_sc": cinelli_hazlett_rv(t_diff, int(m_ols.df_resid), q=1.0),
+                "sensitivity_aa_vs_hs": cinelli_hazlett_rv(
+                    float(m_ols.tvalues.iloc[i_aa]),
+                    int(m_ols.df_resid),
+                    q=1.0,
+                    alpha=0.05,
+                    wls_se=float(m_ols.bse.iloc[i_aa]),
+                ),
+                "sensitivity_aa_vs_sc": cinelli_hazlett_rv(
+                    float(
+                        (m_ols.params.iloc[i_aa] - m_ols.params.iloc[i_sc])
+                        / math.sqrt(
+                            float(
+                                m_ols.cov_params().iloc[i_aa, i_aa]
+                                + m_ols.cov_params().iloc[i_sc, i_sc]
+                                - 2.0 * m_ols.cov_params().iloc[i_aa, i_sc]
+                            )
+                        )
+                    ),
+                    int(m_ols.df_resid),
+                    q=1.0,
+                    alpha=0.05,
+                    wls_se=float(
+                        math.sqrt(
+                            float(
+                                m_ols.cov_params().iloc[i_aa, i_aa]
+                                + m_ols.cov_params().iloc[i_sc, i_sc]
+                                - 2.0 * m_ols.cov_params().iloc[i_aa, i_sc]
+                            )
+                        )
+                    ),
+                ),
             }
             # Also save M3 FTFY-only comparison
             df_ft = df24[df24["ftfy"] == 1].copy()
@@ -480,8 +536,12 @@ def main() -> None:
     top_val_nom = 740000.0  # Census 2024 MA T_WAG; threshold WAGTPCT = 485000
     n_top = int((df24["WAGP"] == top_val_nom).sum())
     pct_top = n_top / len(df24) * 100.0
+    max_real_val = float(df24["wagp_real2024"].max())
     p99_val = float(df24["wagp_real2024"].quantile(0.99))
-    # Sensitivity A: winsorize at 99th percentile
+    p99_val_w = w_quantile(df24["wagp_real2024"].to_numpy(), w0, 0.99)
+    n_win99 = int((df24["wagp_real2024"] > p99_val).sum())
+    n_win99_w = int((df24["wagp_real2024"] > p99_val_w).sum())
+    # Sensitivity A: winsorize at 99th percentile (disclosed when Census top-coding leaves 0 rows capped)
     df_win = df24.copy()
     df_win["ln_wage_win"] = np.log(df_win["wagp_real2024"].clip(upper=p99_val))
     m_win = smf.wls(formulas["M3"].replace("ln_wage", "ln_wage_win"), data=df_win, weights=df_win["w_norm"]).fit(cov_type="HC3")
@@ -499,7 +559,20 @@ def main() -> None:
         "official_source": "https://www2.census.gov/programs-surveys/acs/tech_docs/pums/top_coded_values/2024_pums_top_and_bottom_coded_values.csv",
         "n_at_max": n_top,
         "pct_at_max": round(pct_top, 3),
+        "max_real2024_wagp": round(max_real_val, 2),
         "p99_real2024_wagp": round(p99_val, 2),
+        "p99_real2024_wagp_weighted": round(p99_val_w, 2),
+        "n_winsorized_99": n_win99,
+        "n_winsorized_99_weighted": n_win99_w,
+        "pct_at_max_weighted": round(float(df24.loc[df24["WAGP"] == top_val_nom, "PWGTP"].sum() / df24["PWGTP"].sum() * 100.0), 3),
+        "winsor99_provides_additional_evidence": bool(n_win99 > 0),
+        "winsor99_disclosure": (
+            f"Because {pct_top:.3f}% of unweighted observations ({n_top} records) sit at the Census top-code "
+            f"replacement (${top_val_nom:,.0f} nominal / ${max_real_val:,.0f} real 2024 USD), both the unweighted "
+            f"and weighted 99th percentiles equal the maximum observed wage (${p99_val:,.0f}). Clipping at the 99th "
+            f"percentile alters {n_win99} observations and therefore provides no additional robustness evidence "
+            f"beyond the full-sample regression. The top-code exclusion check (N={len(df_notop):,}) remains active."
+        ),
         "by_edu_pct_topcoded": {
             t: round(float((df24[df24["edu_tier"] == t]["WAGP"] == top_val_nom).mean() * 100.0), 3)
             for t in EDU_CATS

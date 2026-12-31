@@ -88,7 +88,7 @@ def median_earnings_bars(path: Path, labels: list[str], values: list[float]) -> 
         bar.set_hatch(hatch)
     ax.set_xticks(x)
     ax.set_xticklabels(labels, rotation=18, ha="right")
-    ax.set_ylabel("FTFY median annual earnings ($ thousands)")
+    ax.set_ylabel("FTFY median annual\nearnings ($ thousands)")
     ax.set_ylim(0, 130)
     ax.grid(axis="y", color=LIGHT, linewidth=0.6)
     fig.tight_layout()

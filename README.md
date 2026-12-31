@@ -1,16 +1,16 @@
-# The Economic Value of Completing an Associate Degree (v5.2.3)
+# The Economic Value of Completing an Associate Degree (v5.2.4)
 
 > **One-click access**
 >
 > - **Live Interactive Web App & Simulator:** [wilfred1x.github.io/education-economics-research](https://wilfred1x.github.io/education-economics-research/)
 > - **Publications (PDF, open directly in the browser):** [Executive Research Brief](https://wilfred1x.github.io/education-economics-research/executive_research_brief.pdf) · [Main Working Paper](https://wilfred1x.github.io/education-economics-research/main_working_paper.pdf) · [Technical Appendix](https://wilfred1x.github.io/education-economics-research/technical_appendix.pdf)
-> - **Release & PDF Downloads:** [v5.2.3 on GitHub](https://github.com/Wilfred1x/education-economics-research/releases/tag/v5.2.3)
+> - **Release & PDF Downloads:** [v5.2.4 on GitHub](https://github.com/Wilfred1x/education-economics-research/releases/tag/v5.2.4)
 
 **Author:** Wilfred Assolloh  
 **Affiliation:** Bunker Hill Community College  
 **Contact:** wilfred.assolloh@bhcc.edu  
 **Disclosure:** AI-assisted tools were used during project development, including programming, debugging, statistical implementation, cross-checking numerical results, and document preparation.  
-**Platform Version:** 5.2.3 (December 31, 2026) · **Working Paper / Model Version:** v4.0 (v5.2 Disclosures) · **Status:** Unpublished Working Paper
+**Platform Version:** 5.2.4 (December 31, 2026) · **Working Paper / Model Version:** v4.0 (v5.2 Disclosures) · **Status:** Unpublished Working Paper
 **License:** MIT (`Copyright (c) 2026 Wilfred Assolloh`)  
 **Current publications (PDF + editable DOCX):** `paper/output/executive_research_brief.pdf`, `paper/output/main_working_paper.pdf`, and `paper/output/technical_appendix.pdf`  
 **Archived prior PDFs:** `paper/archive/ma_education_earnings_manuscript_v4.pdf` and `paper/archive/MA_Research_Brief_1_AA_vs_Some_College.pdf`
@@ -24,14 +24,14 @@ Version 5.2.0 synchronizes all website disclosures, regenerated Google Drive PDF
 - **National Atlas & FRED Source Accuracy:** Clarifies that `MEHOINUS{ST}A672N` is U.S. Census **CPS ASEC** real median household income in **constant 2025 C-CPI-U dollars** via FRED (not nominal 2024 USD and not ACS), distinct from **individual worker earnings** in the MA/NE regressions.
 - **Statistical & Model Disclosures:** Reconciles Massachusetts `+9.52%` (`[+4.99%, +14.25%]` SDR-80, `SE = 0.02157` vs. `[+4.27%, +15.03%]` HC3, implied `SE ≈ 0.02505`), documents that the employment Logit (`OR = 1.993`) is **unweighted MLE** (`smf.logit`, no `weights=`) while the LPM (`+11.11 pp`, SDR SE `0.96 pp`) uses `PWGTP` + 80-rep SDR, specifies the exact `wagp_real2024 >= $1,000` cutoff, and uses **3-state BH-FDR** subgroup labeling (`12` Significant, `3` Nominal only where `p < 0.05` and CI excludes zero but fails BH-FDR, `12` Inconclusive).
 - **Wording & Retrospective Spec:** Replaces `"steadier employment"` / `"employment stability"` with `"higher probability of employment"`, updates `docs/pre_analysis_plan.md` to **Retrospective Analysis Specification** (explicitly not externally preregistered), and updates the Education Simulator to **exact Fisher real discounting**.
-- **Expanded Tests & Restored Scripts:** Restores `scripts/09`–`13` and `scripts/verify_independent.py` on `main`, adds `data/raw/v4/` and `data/processed/v3/`–`v4/` outputs, and expands `tests/test_outputs.py` to **16 automated invariant & privacy checks**.
+- **Expanded Tests & Restored Scripts:** Restores `scripts/09`–`13` and `scripts/verify_independent.py` on `main`, adds `data/raw/v4/` and `data/processed/v3/`–`v4/` outputs, and expands `tests/test_outputs.py` to **23 automated invariant & privacy checks**.
 - **Academic Dark Mode Default:** Soft charcoal backgrounds (`#14181F` / `#1C222B` / `#252C38`), off-white text (`#E6E9EF` / `#A3B0C2`), subtle borders (`#2D3543`), serif headings, calm teal (`#2DA89E`) and amber (`#D99B26`) accents, and `color-scheme: dark`.
 
 ## Repository Layout
 
 - `web-react/src/` — React/TypeScript/Vite platform (`App.tsx`, `constants.ts`, `utils.ts`, `components/`, `pages/`, `data/`)
 - `scripts/` — Full pipeline scripts (`01`–`13`, `verify_independent.py`, `test_pipeline.py`)
-- `tests/test_outputs.py` — 16 pytest invariant, statistical, missingness, and privacy checks
+- `tests/test_outputs.py` — 23 pytest invariant, statistical, missingness, sensitivity, winsorization, publication-sync, and privacy checks
 - `docs/` — Methodology & Retrospective Analysis Specification (`docs/pre_analysis_plan.md`)
 - `paper/` — Current academic publications in `paper/output/`, sources in `paper/publications/`, archive in `paper/archive/`, and bibliography (`references.bib`)
 - `data/raw/v4/` — Committed FRED/BEA state series and College Scorecard debt/tuition JSON snapshot
@@ -44,7 +44,7 @@ Version 5.2.0 synchronizes all website disclosures, regenerated Google Drive PDF
 ```bash
 git clone https://github.com/Wilfred1x/education-economics-research.git
 cd education-economics-research
-make all   # runs ruff lint, 16/16 pytest checks on saved outputs, and Vite production build
+make all   # runs ruff lint, 23/23 pytest checks on saved outputs, and Vite production build
 python3 scripts/14_build_academic_publications.py   # rebuilds the three current PDFs and DOCX files
 ```
 
@@ -59,6 +59,7 @@ python3 scripts/02_clean_and_validate.py
 python3 scripts/03_descriptive_stats.py
 python3 scripts/04_econometric_models.py
 make reproduce  # runs scripts 09 -> 12 -> verify_independent -> figures -> pytest
+python3 scripts/14_build_academic_publications.py  # rebuilds PDFs + DOCX and syncs web-react/public/
 ```
 
 ## Methodological Disclosure

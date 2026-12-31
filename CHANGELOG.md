@@ -2,6 +2,12 @@
 
 All notable changes to this applied economics research project are documented here.
 
+## [5.2.4] - 2026-12-31
+
+- **Cinelli–Hazlett sensitivity audit:** Corrected `scripts/09_replicate_weights_and_ne.py` to compute `RV_{q=1}` and `RV_{q=1,α=0.05}` from consistent conventional WLS `t`-statistics and residual degrees of freedom (`df = 28,487`) from the same M3 model, replacing the earlier mixed SDR-`t` / WLS-`df` calculation (AA vs. HS: `RV_{q=1} = 5.17%`, `RV_{q=1,α=0.05} = 4.06%`; AA vs. SC: `RV_{q=1} = 2.89%`, `RV_{q=1,α=0.05} = 1.75%`). Official 80-replicate Census SDR inference is preserved unchanged for all primary earnings estimates.
+- **99th-percentile winsorization disclosure:** Verified against authentic 2024 MA ACS 1-Year PUMS data that both the unweighted and weighted 99th percentiles equal the maximum observed adjusted wage (`$751,285.00`, corresponding to the `$740,000` Census top-code replacement covering 371 records / `1.301%` unweighted). Winsorizing at the 99th percentile alters 0 observations and provides no additional robustness evidence; disclosed across JSON, website, docs, and publications while preserving the active top-code exclusion check (`N = 28,137`).
+- **Metadata, tests & publications:** Updated `CITATION.cff` (`version: 5.2.4`, `date-released: 2026-12-31`), `pyproject.toml`, `web-react/package.json`, `README.md` test counts, and `docs/reproducibility.md`; added targeted regression tests; regenerated all three PDF and DOCX academic publications.
+
 ## [5.2.3] - 2026-12-31
 
 - Paired 80-replicate subgroup contrasts; independent NumPy QR verification.
