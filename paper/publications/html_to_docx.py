@@ -9,6 +9,7 @@ from urllib.parse import unquote, urlparse
 
 from docx import Document
 from docx.enum.text import WD_ALIGN_PARAGRAPH, WD_LINE_SPACING
+from docx.opc.constants import RELATIONSHIP_TYPE as RT
 from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
 from docx.shared import Inches, Pt, RGBColor
@@ -111,6 +112,7 @@ class _HtmlToDocx(HTMLParser):
         self.italic = 0
         self.sup = 0
         self.sub = 0
+        self.href: str | None = None
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         attr = {k: v or "" for k, v in attrs}
@@ -131,6 +133,8 @@ class _HtmlToDocx(HTMLParser):
             self.sup += 1
         elif tag == "sub":
             self.sub += 1
+        elif tag == "a":
+            self.href = attr.get("href") or None
         elif tag == "br":
             self._add_text("\n")
         elif tag in {"p", "h1", "h2", "h3", "li"}:
@@ -171,6 +175,8 @@ class _HtmlToDocx(HTMLParser):
             self.sup -= 1
         elif tag == "sub" and self.sub:
             self.sub -= 1
+        elif tag == "a":
+            self.href = None
         elif tag in {"p", "h1", "h2", "h3"}:
             self._flush_paragraph(tag)
         elif tag == "li":
@@ -224,6 +230,7 @@ class _HtmlToDocx(HTMLParser):
                     "italic": self.italic > 0,
                     "sup": self.sup > 0,
                     "sub": self.sub > 0,
+                    "href": self.href,
                 },
             )
         )
@@ -271,6 +278,12 @@ class _HtmlToDocx(HTMLParser):
             )
             run.font.superscript = flags["sup"]
             run.font.subscript = flags["sub"]
+            if flags["href"]:
+                link = OxmlElement("w:hyperlink")
+                link.set(qn("r:id"), para.part.relate_to(flags["href"], RT.HYPERLINK, is_external=True))
+                run.font.underline = True
+                link.append(run._r)
+                para._p.append(link)
         self.runs = []
         self.para_class = ""
 

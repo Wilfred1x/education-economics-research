@@ -2,6 +2,15 @@
 
 All notable changes to this applied economics research project are documented here.
 
+## [5.2.5] - 2026-12-31
+### Corrected
+- Scoped BH-FDR accessibility text to the 27 subgroup tests; robustness and New England charts describe unadjusted confidence intervals.
+- Reconciled retrospective sample restrictions, historical versus current multiple-testing methods, and zero-observation winsorization; updated executive summary with the +9.94% primary SDR estimate and benchmark comparability limitations.
+- Distinguished the named author's project direction from AI-assisted implementation, cross-checking, drafting and publication preparation; National Atlas uses aggregate data, not microdata.
+- Exported National Atlas income with constant-2025-dollar labels and simulator scenario results without internal functions or styling fields.
+- Corrected the FDR definition and synchronized current version metadata, regenerated the three PDF/DOCX publications, preserved source hyperlinks in DOCX, and retained historical archives.
+- No statistical estimates, model specifications, datasets, or website design changed.
+
 ## [5.2.4] - 2026-12-31
 
 - **Cinelli–Hazlett sensitivity audit:** Corrected `scripts/09_replicate_weights_and_ne.py` to compute `RV_{q=1}` and `RV_{q=1,α=0.05}` from consistent conventional WLS `t`-statistics and residual degrees of freedom (`df = 28,487`) from the same M3 model, replacing the earlier mixed SDR-`t` / WLS-`df` calculation (AA vs. HS: `RV_{q=1} = 5.17%`, `RV_{q=1,α=0.05} = 4.06%`; AA vs. SC: `RV_{q=1} = 2.89%`, `RV_{q=1,α=0.05} = 1.75%`). Official 80-replicate Census SDR inference is preserved unchanged for all primary earnings estimates.

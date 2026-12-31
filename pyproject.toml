@@ -1,7 +1,7 @@
 [project]
 name = "ma-education-earnings"
-version = "5.2.4"
-description = "Educational Attainment, Earnings, and Economic Mobility: An Empirical Analysis of Massachusetts"
+version = "5.2.5"
+description = "The Economic Value of Completing an Associate Degree"
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
