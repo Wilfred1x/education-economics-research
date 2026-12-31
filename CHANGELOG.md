@@ -2,7 +2,7 @@
 
 All notable changes to this applied economics research project are documented here.
 
-## [5.2.3] - 2026-12-31 (proposed)
+## [5.2.3] - 2026-12-31
 
 - Paired 80-replicate subgroup contrasts; independent NumPy QR verification.
 - Corrected 2024 utility industry classification and official wage top-code threshold/replacement terminology.

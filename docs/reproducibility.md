@@ -1,4 +1,4 @@
-# Reproducibility Guide (Platform v5.2.3, proposed)
+# Reproducibility Guide (Platform v5.2.3)
 
 This note records how to download the original Census microdata, which Python package versions were used for the 25 December 2026 regeneration, the commands that rebuild the statistical outputs, and the independent NumPy verification results from that run.
 
@@ -112,4 +112,4 @@ Official documentation: [2024 PUMS data dictionary](https://www2.census.gov/prog
 
 ## 6. Release readiness
 
-v5.2.3 is the proposed academic audit release; v5.2.2 remains the current public tag until review and release. Current publication PDFs and DOCX files are in `paper/output/`. If the Google Drive publication PDFs are updated, re-upload the regenerated files in `paper/output/`.
+v5.2.3 is the final academic audit release. Current publication PDFs and DOCX files are in `paper/output/`. If the Google Drive publication PDFs are updated, re-upload the regenerated files in `paper/output/`.
