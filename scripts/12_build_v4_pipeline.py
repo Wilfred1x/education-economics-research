@@ -661,6 +661,10 @@ def main() -> None:
             "quantile_regressions": v3["quantile_regressions"],
             "cv5_results": v3["cv5_results"],
             "topcoding_audit": v3["topcoding_audit"],
+            "sensitivity_wls_approx": {
+                "aa_vs_hs": v3["m3_associate_vs_some_college"]["sensitivity_aa_vs_hs"],
+                "aa_vs_sc": v3["m3_associate_vs_some_college"]["sensitivity_aa_vs_sc"],
+            },
         },
         "scorecard_debt": debt_summary,
         "simulator_defaults": {

@@ -105,7 +105,7 @@ export function PublicationsPage() {
     {
       id: 'paper',
       title: 'Main Working Paper',
-      pages: '10 pages',
+      pages: '11 pages',
       summary:
         'Full manuscript reporting the primary +9.94% adjusted earnings association (95% CI [+5.35%, +14.74%]), employment results, robustness evidence, and limitations. All estimates are observational conditional associations.',
       pdfPath: PAPER_PDF_PATH,

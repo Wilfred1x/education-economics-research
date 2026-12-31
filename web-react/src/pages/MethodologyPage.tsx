@@ -35,7 +35,7 @@ export function MethodologyPage() {
             </thead>
             <tbody className="divide-y divide-[#252C38]">
               <tr>
-                <td className="p-3 font-medium text-[#E6E9EF]">2024 MA working adults aged 25–64 (wagp_real2024 ≥ $1,000)</td>
+                <td className="p-3 font-medium text-[#E6E9EF]">2024 MA employed adults aged 25–64 (known education, wagp_real2024 ≥ $1,000, WKHP &gt; 0, WKWN &gt; 0)</td>
                 <td className="p-3 text-right font-semibold">{fmtInt(v4.meta.sample_sizes.ma_2024_prime_workers_n)}</td>
                 <td className="p-3 text-[#A3B0C2]">Primary 2024 earnings regression sample</td>
               </tr>
@@ -88,7 +88,7 @@ export function MethodologyPage() {
         <Collapsible title="Halvorsen-Palmquist conversion, SDR standard errors, and the weeks-worked companion">
           <div className="space-y-3 text-[14px] text-[#D4DBE6]">
             <p className="leading-relaxed">
-              Wages are adjusted using the Census ADJINC factor 1,015,250. Standard errors for the primary Massachusetts models use official Census successive difference replication.
+              Wages are adjusted using the Census ADJINC factor 1,015,250. Standard errors for the primary Massachusetts models use official Census successive difference replication. Reported 95% intervals use the large-sample normal multiplier 1.96; primary and subgroup coefficient p-values use a conservative t reference with 80 degrees of freedom. Paired between-subgroup Wald tests use the normal reference.
             </p>
             <code className="block bg-[#14181F] border border-[#2D3543] rounded-lg p-3 text-[13px] font-mono break-words">
               SDR SE = sqrt((4 / 80) × sum_r=1..80 (θ_r − θ_0)²)
@@ -141,7 +141,7 @@ export function MethodologyPage() {
         </p>
         <Collapsible title="Top-coding and outlier audit">
           <p className="text-[14px] text-[#C0CAD8] leading-relaxed tabular-nums">
-            In the 2024 Massachusetts regression sample, <strong>{fmtInt(tc.n_at_max)} observations ({tc.pct_at_max.toFixed(2)}%)</strong> report the official nominal WAGP replacement value of <strong>{fmtUsd(tc.official_replacement_nominal)}</strong>. The official threshold was {fmtUsd(tc.official_threshold_nominal)}. Excluding records at the replacement value leaves the associate degree estimate essentially unchanged (+{tc.m3_aa_excl_top_hp.toFixed(2)}% vs. +{tc.m3_aa_full_hp.toFixed(2)}% full sample; 99th-percentile winsorizing also yields +{tc.m3_aa_winsor99_hp.toFixed(2)}%).
+            In the 2024 Massachusetts regression sample, <strong>{fmtInt(tc.n_at_max)} observations ({tc.pct_at_max.toFixed(3)}% unweighted; {tc.pct_at_max_weighted.toFixed(3)}% weighted)</strong> report the official nominal WAGP replacement value of <strong>{fmtUsd(tc.official_replacement_nominal)}</strong> ({fmtUsd(tc.max_real2024_wagp)} real 2024 USD; official threshold {fmtUsd(tc.official_threshold_nominal)}). Because more than 1% of observations sit at the Census top-code replacement, both the unweighted and weighted 99th percentiles equal the maximum observed wage ({fmtUsd(tc.p99_real2024_wagp)}). 99th-percentile winsorizing therefore alters <strong>{fmtInt(tc.n_winsorized_99)} observations</strong> and provides no additional robustness evidence beyond the full sample (+{tc.m3_aa_full_hp.toFixed(2)}%). Excluding all {fmtInt(tc.n_at_max)} records at the replacement value (N = {fmtInt(tc.n_excl_top)}) leaves the associate degree estimate essentially unchanged (+{tc.m3_aa_excl_top_hp.toFixed(2)}%).
           </p>
         </Collapsible>
         <Collapsible title="5-fold cross-validation summary (M1–M3)">

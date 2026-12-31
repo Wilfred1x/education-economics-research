@@ -1173,16 +1173,30 @@
     "p_sdr": 3.9773835724645846e-05,
     "p_sdr_fmt": "3.98e-05",
     "sensitivity_aa_vs_hs": {
-      "partial_r2": 0.001521,
-      "cohen_f": 0.03902,
-      "rv_q1": 0.03827,
-      "rv_pct": 3.83
+      "method": "conventional_wls_approximation",
+      "wls_t": 8.955,
+      "df_resid": 28487,
+      "partial_r2": 0.002807,
+      "cohen_f": 0.05306,
+      "rv_q1": 0.05167,
+      "rv_pct": 5.17,
+      "rv_q1_a05": 0.04059,
+      "rv_q1_a05_pct": 4.06,
+      "inference_note": "Conventional WLS sensitivity approximation (consistent WLS t and residual df from the same M3 model; ignores complex ACS survey design). Primary earnings inference uses official 80-replicate Census SDR.",
+      "wls_se": 0.018189
     },
     "sensitivity_aa_vs_sc": {
-      "partial_r2": 0.000664,
-      "cohen_f": 0.02577,
-      "rv_q1": 0.02544,
-      "rv_pct": 2.54
+      "method": "conventional_wls_approximation",
+      "wls_t": 4.9419,
+      "df_resid": 28487,
+      "partial_r2": 0.000857,
+      "cohen_f": 0.02928,
+      "rv_q1": 0.02885,
+      "rv_pct": 2.89,
+      "rv_q1_a05": 0.01751,
+      "rv_q1_a05_pct": 1.75,
+      "inference_note": "Conventional WLS sensitivity approximation (consistent WLS t and residual df from the same M3 model; ignores complex ACS survey design). Primary earnings inference uses official 80-replicate Census SDR.",
+      "wls_se": 0.019179
     }
   },
   "m3_ftfy_associate": {
@@ -1201,7 +1215,14 @@
     "official_source": "https://www2.census.gov/programs-surveys/acs/tech_docs/pums/top_coded_values/2024_pums_top_and_bottom_coded_values.csv",
     "n_at_max": 371,
     "pct_at_max": 1.301,
+    "max_real2024_wagp": 751285.0,
     "p99_real2024_wagp": 751285.0,
+    "p99_real2024_wagp_weighted": 751285.0,
+    "n_winsorized_99": 0,
+    "n_winsorized_99_weighted": 0,
+    "pct_at_max_weighted": 1.113,
+    "winsor99_provides_additional_evidence": false,
+    "winsor99_disclosure": "Because 1.301% of unweighted observations (371 records; 1.113% weighted) sit at the Census top-code replacement ($740,000 nominal / $751,285 real 2024 USD), both the unweighted and weighted 99th percentiles equal the maximum observed wage ($751,285). Clipping at the 99th percentile alters 0 observations and therefore provides no additional robustness evidence beyond the full-sample regression. The top-code exclusion check (N=28,137) remains active.",
     "by_edu_pct_topcoded": {
       "High School / GED": 0.262,
       "Less than High School": 0.255,

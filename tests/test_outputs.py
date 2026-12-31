@@ -219,3 +219,66 @@ def test_publication_pdfs_match_site():
         assert rendered == (REPO / "web-react" / "public" / filename).read_bytes()
         html = (REPO / "paper" / "publications" / (name + ".html")).read_text()
         assert "file:///" not in html
+
+
+def test_cinelli_hazlett_wls_consistency():
+    from scipy import stats
+
+    v3 = json.loads((PROC / "v3" / "platform_data_v3.json").read_text(encoding="utf-8"))
+    v3_web = json.loads((WEB_DATA / "platform_data_v3.json").read_text(encoding="utf-8"))
+    assert v3["m3_associate_vs_some_college"] == v3_web["m3_associate_vs_some_college"]
+    v4 = json.loads((PROC / "v4" / "platform_data_v4.json").read_text(encoding="utf-8"))
+    assert v4["econometrics_lab"]["sensitivity_wls_approx"] == {
+        k: v3["m3_associate_vs_some_college"]["sensitivity_" + k]
+        for k in ("aa_vs_hs", "aa_vs_sc")
+    }
+
+    src = (SCRIPTS / "09_replicate_weights_and_ne.py").read_text(encoding="utf-8")
+    assert "cinelli_hazlett_rv(b0[i_aa] / se_sdr[i_aa]" not in src
+    assert "cinelli_hazlett_rv(t_diff," not in src
+
+    for key in ("sensitivity_aa_vs_hs", "sensitivity_aa_vs_sc"):
+        s = v3["m3_associate_vs_some_college"][key]
+        assert s["method"] == "conventional_wls_approximation"
+        t_val = float(s["wls_t"])
+        df_r = int(s["df_resid"])
+        assert df_r == 28487
+        expected_r2 = (t_val ** 2) / (t_val ** 2 + df_r)
+        expected_f = abs(t_val) / math.sqrt(df_r)
+        expected_rv = 0.5 * (math.sqrt(expected_f ** 4 + 4 * expected_f ** 2) - expected_f ** 2)
+        f_crit = abs(float(stats.t.ppf(0.025, df_r - 1))) / math.sqrt(df_r - 1)
+        fqa = expected_f - f_crit
+        expected_rv_a05 = 0.0 if fqa <= 0 else 0.5 * (math.sqrt(fqa ** 4 + 4 * fqa ** 2) - fqa ** 2)
+        assert math.isclose(s["partial_r2"], expected_r2, abs_tol=1e-5)
+        assert math.isclose(s["rv_q1"], expected_rv, abs_tol=1e-4)
+        assert math.isclose(s["rv_q1_a05"], expected_rv_a05, abs_tol=1e-4)
+
+
+def test_winsor99_zero_affected_disclosure():
+    v3 = json.loads((PROC / "v3" / "platform_data_v3.json").read_text(encoding="utf-8"))
+    tc = v3["topcoding_audit"]
+    assert tc["max_real2024_wagp"] == 751285.0
+    assert tc["p99_real2024_wagp"] == tc["max_real2024_wagp"]
+    assert tc["p99_real2024_wagp_weighted"] == tc["max_real2024_wagp"]
+    assert tc["n_winsorized_99"] == 0
+    assert tc["n_winsorized_99_weighted"] == 0
+    assert tc["winsor99_provides_additional_evidence"] is False
+    assert tc["n_at_max"] == 371
+    assert tc["n_excl_top"] == 28137
+    assert "no additional robustness evidence" in tc["winsor99_disclosure"].lower()
+    assert "1.113% weighted" in tc["winsor99_disclosure"]
+    v4 = json.loads((PROC / "v4" / "platform_data_v4.json").read_text(encoding="utf-8"))
+    assert v4["econometrics_lab"]["topcoding_audit"] == tc
+
+
+def test_version_v524_metadata_synchronized():
+    assert "version: 5.2.4" in (REPO / "CITATION.cff").read_text(encoding="utf-8")
+    assert "date-released: 2026-12-31" in (REPO / "CITATION.cff").read_text(encoding="utf-8")
+    assert 'version = "5.2.4"' in (REPO / "pyproject.toml").read_text(encoding="utf-8")
+    pkg = json.loads((REPO / "web-react" / "package.json").read_text(encoding="utf-8"))
+    assert pkg["version"] == "5.2.4"
+    constants = (REPO / "web-react" / "src" / "constants.ts").read_text(encoding="utf-8")
+    assert "PLATFORM_VERSION = '5.2.4'" in constants
+    for name in ("executive_research_brief", "main_working_paper", "technical_appendix"):
+        html = (REPO / "paper" / "publications" / f"{name}.html").read_text(encoding="utf-8")
+        assert "Platform v5.2.4" in html
