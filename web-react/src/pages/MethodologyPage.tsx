@@ -35,7 +35,7 @@ export function MethodologyPage() {
             </thead>
             <tbody className="divide-y divide-[#252C38]">
               <tr>
-                <td className="p-3 font-medium text-[#E6E9EF]">2024 MA working adults aged 25–64 (wagp_real2024 ≥ $1,000)</td>
+                <td className="p-3 font-medium text-[#E6E9EF]">2024 MA employed adults aged 25–64 (known education, wagp_real2024 ≥ $1,000, WKHP &gt; 0, WKWN &gt; 0)</td>
                 <td className="p-3 text-right font-semibold">{fmtInt(v4.meta.sample_sizes.ma_2024_prime_workers_n)}</td>
                 <td className="p-3 text-[#A3B0C2]">Primary 2024 earnings regression sample</td>
               </tr>
@@ -88,7 +88,7 @@ export function MethodologyPage() {
         <Collapsible title="Halvorsen-Palmquist conversion, SDR standard errors, and the weeks-worked companion">
           <div className="space-y-3 text-[14px] text-[#D4DBE6]">
             <p className="leading-relaxed">
-              Wages are adjusted using the Census ADJINC factor 1,015,250. Standard errors for the primary Massachusetts models use official Census successive difference replication.
+              Wages are adjusted using the Census ADJINC factor 1,015,250. Standard errors for the primary Massachusetts models use official Census successive difference replication. Reported 95% intervals use the large-sample normal multiplier 1.96; primary and subgroup coefficient p-values use a conservative t reference with 80 degrees of freedom. Paired between-subgroup Wald tests use the normal reference.
             </p>
             <code className="block bg-[#14181F] border border-[#2D3543] rounded-lg p-3 text-[13px] font-mono break-words">
               SDR SE = sqrt((4 / 80) × sum_r=1..80 (θ_r − θ_0)²)

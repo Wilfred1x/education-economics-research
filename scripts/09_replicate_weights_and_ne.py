@@ -236,7 +236,13 @@ def cinelli_hazlett_rv(
     rv = 0.5 * (math.sqrt(fq ** 4 + 4 * fq ** 2) - fq ** 2)
     f_crit = abs(float(stats.t.ppf(alpha / 2.0, df_resid - 1))) / math.sqrt(df_resid - 1)
     fqa = fq - f_crit
-    rv_alpha = 0.0 if fqa <= 0 else 0.5 * (math.sqrt(fqa ** 4 + 4 * fqa ** 2) - fqa ** 2)
+    # sensemakr's non-binding (extreme) case, in addition to the binding case.
+    if fqa <= 0:
+        rv_alpha = 0.0
+    elif f_crit > 0 and fq > 1 / f_crit:
+        rv_alpha = (fq ** 2 - f_crit ** 2) / (1 + fq ** 2)
+    else:
+        rv_alpha = 0.5 * (math.sqrt(fqa ** 4 + 4 * fqa ** 2) - fqa ** 2)
     out = {
         "method": "conventional_wls_approximation",
         "wls_t": round(float(t_val), 4),
@@ -536,6 +542,7 @@ def main() -> None:
     top_val_nom = 740000.0  # Census 2024 MA T_WAG; threshold WAGTPCT = 485000
     n_top = int((df24["WAGP"] == top_val_nom).sum())
     pct_top = n_top / len(df24) * 100.0
+    pct_top_weighted = float(df24.loc[df24["WAGP"] == top_val_nom, "PWGTP"].sum() / df24["PWGTP"].sum() * 100.0)
     max_real_val = float(df24["wagp_real2024"].max())
     p99_val = float(df24["wagp_real2024"].quantile(0.99))
     p99_val_w = w_quantile(df24["wagp_real2024"].to_numpy(), w0, 0.99)
@@ -564,10 +571,10 @@ def main() -> None:
         "p99_real2024_wagp_weighted": round(p99_val_w, 2),
         "n_winsorized_99": n_win99,
         "n_winsorized_99_weighted": n_win99_w,
-        "pct_at_max_weighted": round(float(df24.loc[df24["WAGP"] == top_val_nom, "PWGTP"].sum() / df24["PWGTP"].sum() * 100.0), 3),
+        "pct_at_max_weighted": round(pct_top_weighted, 3),
         "winsor99_provides_additional_evidence": bool(n_win99 > 0),
         "winsor99_disclosure": (
-            f"Because {pct_top:.3f}% of unweighted observations ({n_top} records) sit at the Census top-code "
+            f"Because {pct_top:.3f}% of unweighted observations ({n_top} records; {pct_top_weighted:.3f}% weighted) sit at the Census top-code "
             f"replacement (${top_val_nom:,.0f} nominal / ${max_real_val:,.0f} real 2024 USD), both the unweighted "
             f"and weighted 99th percentiles equal the maximum observed wage (${p99_val:,.0f}). Clipping at the 99th "
             f"percentile alters {n_win99} observations and therefore provides no additional robustness evidence "

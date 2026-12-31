@@ -227,6 +227,11 @@ def test_cinelli_hazlett_wls_consistency():
     v3 = json.loads((PROC / "v3" / "platform_data_v3.json").read_text(encoding="utf-8"))
     v3_web = json.loads((WEB_DATA / "platform_data_v3.json").read_text(encoding="utf-8"))
     assert v3["m3_associate_vs_some_college"] == v3_web["m3_associate_vs_some_college"]
+    v4 = json.loads((PROC / "v4" / "platform_data_v4.json").read_text(encoding="utf-8"))
+    assert v4["econometrics_lab"]["sensitivity_wls_approx"] == {
+        k: v3["m3_associate_vs_some_college"]["sensitivity_" + k]
+        for k in ("aa_vs_hs", "aa_vs_sc")
+    }
 
     src = (SCRIPTS / "09_replicate_weights_and_ne.py").read_text(encoding="utf-8")
     assert "cinelli_hazlett_rv(b0[i_aa] / se_sdr[i_aa]" not in src
@@ -261,6 +266,9 @@ def test_winsor99_zero_affected_disclosure():
     assert tc["n_at_max"] == 371
     assert tc["n_excl_top"] == 28137
     assert "no additional robustness evidence" in tc["winsor99_disclosure"].lower()
+    assert "1.113% weighted" in tc["winsor99_disclosure"]
+    v4 = json.loads((PROC / "v4" / "platform_data_v4.json").read_text(encoding="utf-8"))
+    assert v4["econometrics_lab"]["topcoding_audit"] == tc
 
 
 def test_version_v524_metadata_synchronized():
