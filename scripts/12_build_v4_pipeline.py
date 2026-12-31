@@ -114,7 +114,7 @@ def map_ind_group(indp: pd.Series):
     return np.select(
         [
             ind.between(1070, 3990) | ind.between(770, 770),
-            ind.between(4070, 6390),
+            ind.between(4070, 6390) | ind.isin([570, 580, 590, 670, 680, 690]),
             ind.between(6470, 7790),
             ind.between(7860, 8470),
             ind.between(8560, 8690),
@@ -142,6 +142,14 @@ def w_quantile(x: np.ndarray, w: np.ndarray, q: float) -> float:
 
 def sdr_se(theta0: float, reps: np.ndarray) -> float:
     return float(np.sqrt((4.0 / 80.0) * np.sum((reps - theta0) ** 2)))
+
+
+def paired_sdr_contrast(b1: float, b2: float, reps1: np.ndarray, reps2: np.ndarray) -> tuple[float, float]:
+    """Contrast two domain estimates within the same 80 Census replicates."""
+    if reps1.shape != (80,) or reps2.shape != (80,):
+        raise ValueError("Expected two aligned arrays of 80 Census replicates")
+    delta = b1 - b2
+    return delta, sdr_se(delta, reps1 - reps2)
 
 
 def wls_solve(X: np.ndarray, y: np.ndarray, w: np.ndarray) -> np.ndarray:
@@ -209,7 +217,9 @@ def main() -> None:
     ma_raw["edu_tier"] = et
     ma_raw["edu_years"] = ey
     ma_raw["race_eth"] = map_race(ma_raw["RAC1P"], ma_raw["HISP"])
-    ma_raw["ma_region"] = ma_raw["PUMA"].astype(int).map(lut).fillna("Central & Western MA")
+    ma_raw["ma_region"] = ma_raw["PUMA"].astype(int).map(lut)
+    if ma_raw["ma_region"].isna().any():
+        raise ValueError("Unmapped Massachusetts PUMA in raw sample")
     ma_raw["occ_grp"] = map_occ_group(ma_raw["SOCP"])
     ma_raw["ind_grp"] = map_ind_group(ma_raw["INDP"])
     ma_raw["female"] = (ma_raw["SEX"] == 2).astype(int)
@@ -352,6 +362,7 @@ def main() -> None:
     # ------------------------------------------------------------------
     print("\n=== 2. 80-REPLICATE SDR SUBGROUP & REGIONAL ANALYSES ===")
     sdr_sub_rows = []
+    subgroup_replicates = {}
     def run_sdr_sub(dim: str, grp: str, sub: pd.DataFrame):
         d2 = sub[sub["edu_tier"].isin(["Some College, No Degree", "Associate Degree"])].copy()
         n_aa = int((d2["edu_tier"] == "Associate Degree").sum())
@@ -367,10 +378,11 @@ def main() -> None:
         w_s0 = d2["PWGTP"].to_numpy(float)
         W_s = d2[REP_COLS].to_numpy(float)
         try:
-            b, se, _ = wls_sdr(X, y, w_s0, W_s)
+            b, se, reps = wls_sdr(X, y, w_s0, W_s)
         except np.linalg.LinAlgError:
             return
         b_aa, se_aa = float(b[1]), float(se[1])
+        subgroup_replicates[(dim, grp)] = (b_aa, reps[:, 1].copy())
         t_val = b_aa / se_aa
         p_raw = float(2 * stats.t.sf(abs(t_val), df=80))
         sdr_sub_rows.append({
@@ -408,22 +420,29 @@ def main() -> None:
     for r, qv in zip(sdr_sub_rows, bh_qs):
         r["q_bh_fdr"] = round(qv, 6)
         r["q_bh_fmt"] = fmt_p(qv)
-        r["status"] = "Significant (FDR q<0.05)" if qv < 0.05 else "Inconclusive / Null"
+        if qv < 0.05:
+            r["status"] = "Significant (FDR q<0.05)"
+        elif r["p_raw"] < 0.05:
+            r["status"] = "Nominal only (p<0.05; FDR q>=0.05)"
+        else:
+            r["status"] = "Inconclusive / Null"
 
-    sig_cnt = sum(1 for r in sdr_sub_rows if r["q_bh_fdr"] < 0.05)
-    print(f"  Completed {len(sdr_sub_rows)} SDR subgroup tests: {sig_cnt} significant (BH-FDR q<0.05), {len(sdr_sub_rows)-sig_cnt} null/inconclusive")
+    sig_cnt = sum(1 for r in sdr_sub_rows if r["status"].startswith("Significant"))
+    print(f"  Completed {len(sdr_sub_rows)} SDR subgroup tests: {sig_cnt} significant (BH-FDR q<0.05), {len(sdr_sub_rows)-sig_cnt} not FDR-significant")
     for r in sdr_sub_rows:
         print(f"    [{r['dimension']:14s}] {r['subgroup']:32s} n={r['n_aa_sc']:4d} HP={r['hp_pct']:+6.2f}% [{r['hp_ci95_lo']:+6.2f},{r['hp_ci95_hi']:+6.2f}] SDR_SE={r['sdr_se']:.4f} q_BH={r['q_bh_fmt']}")
 
     # Formal Wald difference tests (Age 25-39 vs 40-64; Male vs Female)
     def wald_diff(dim, g1, g2):
-        r1 = next(x for x in sdr_sub_rows if x["dimension"] == dim and x["subgroup"] == g1)
-        r2 = next(x for x in sdr_sub_rows if x["dimension"] == dim and x["subgroup"] == g2)
-        db = r1["beta"] - r2["beta"]
-        dse = math.sqrt(r1["sdr_se"] ** 2 + r2["sdr_se"] ** 2)
+        b1, reps1 = subgroup_replicates[(dim, g1)]
+        b2, reps2 = subgroup_replicates[(dim, g2)]
+        # Each pair uses the SAME Census replicate index; retain cross-domain covariance.
+        db, dse = paired_sdr_contrast(b1, b2, reps1, reps2)
+        if not math.isfinite(dse) or dse <= 0:
+            raise ValueError(f"Invalid paired SDR contrast SE: {dim}, {g1}, {g2}")
         z = db / dse
         p = float(2 * stats.norm.sf(abs(z)))
-        return {"contrast": f"{g1} vs {g2}", "delta_beta": round(db, 5), "se_diff": round(dse, 5), "z": round(z, 3), "p_fmt": fmt_p(p), "significant_05": bool(p < 0.05)}
+        return {"contrast": f"{g1} vs {g2}", "delta_beta": round(db, 5), "se_diff": round(dse, 5), "z": round(z, 3), "p_fmt": fmt_p(p), "significant_05": bool(p < 0.05), "method": "paired_sdr_80", "p_value": p, "delta_ci95": [round(db - 1.96*dse, 5), round(db + 1.96*dse, 5)]}
 
     wald_tests = [
         wald_diff("Age Group", "25-39", "40-64"),
@@ -521,7 +540,7 @@ def main() -> None:
     p99 = float(df24["wagp_real2024"].quantile(0.99))
     df_win = df24.copy()
     df_win["ln_wage"] = np.log(df_win["wagp_real2024"].clip(upper=p99))
-    top_max = float(df24["WAGP"].max())
+    top_max = 740000.0  # Census 2024 MA replacement value, not threshold
     robust_matrix = [
         run_spec("R1", "Main M3 (WLS + 80-Rep SDR)", df24, f_with_reg, True, True),
         run_spec("R2", "Main M3 (WLS + HC3)", df24, f_with_reg, True, False),
@@ -529,7 +548,7 @@ def main() -> None:
         run_spec("R4", "Harmonized (No Region FE, SDR)", df24, f_no_reg, True, True),
         run_spec("R5", "FTFY Workers Only (SDR)", df24[df24["ftfy"] == 1], f_with_reg, True, True),
         run_spec("R6", "Hourly Wage DV (SDR)", df24, "ln_hourly ~ C(edu_cat) + pot_exp + pot_exp_sq + female + married + native_born + C(race_cat) + C(reg_cat)", True, True),
-        run_spec("R7", "Excl. $740k Top-Coded (HC3)", df24[df24["WAGP"] < top_max], f_with_reg, True, False),
+        run_spec("R7", "Excl. WAGP $740k replacement (HC3)", df24[df24["WAGP"] != top_max], f_with_reg, True, False),
         run_spec("R8", "Winsorized 99th Pct (HC3)", df_win, f_with_reg, True, False),
         run_spec("R9", "Core Age 25-54 Only (HC3)", df24[df24["AGEP"] <= 54], f_with_reg, True, False),
     ]

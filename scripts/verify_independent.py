@@ -17,6 +17,7 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
+from scipy import stats
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 RAW_MA = REPO_ROOT / "data" / "raw" / "pums_v3" / "psam_p25_2024_with_reps.csv.gz"
@@ -48,9 +49,10 @@ def main() -> None:
     ref = json.loads(V4_JSON.read_text(encoding="utf-8"))
 
     # --- CHECK 1 & 2: M3 WAGE REGRESSION (N = 28,508) ---
-    sub = d[(d["AGEP"].between(25, 64)) & (d["employed"] == 1) & (d["wagp_real"] >= 1000) & (d["edu_tier"] != "UNK")].copy()
+    sub = d[(d["AGEP"].between(25, 64)) & (d["employed"] == 1) & (d["wagp_real"] >= 1000) & (d["edu_tier"] != "UNK") & (d["WKHP"] > 0) & (d["WKWN"] > 0)].copy()
     sub["pot_exp"] = np.clip(sub["AGEP"].to_numpy(float) - sub["edu_years"].to_numpy(float) - 6.0, 0.0, None)
-    sub["ma_region"] = sub["PUMA"].astype(int).map(lut).fillna("Central & Western MA")
+    sub["ma_region"] = sub["PUMA"].astype(int).map(lut)
+    assert sub["ma_region"].notna().all(), "Unmapped Massachusetts PUMA"
     n = len(sub)
     assert n == 28508
     cols = [np.ones(n)] + [(sub["edu_tier"] == t).to_numpy(float) for t in ["LTHS", "SC", "AA", "BA", "GRAD"]]
@@ -109,6 +111,37 @@ def main() -> None:
         f"[PASS] M3+ln(WKWN) AA vs SC: diff={diff_w:.6f} (SDR SE={se_diff_w:.6f}, "
         f"HP=+{(math.exp(diff_w)-1)*100:.2f}%)"
     )
+
+    # Independent QR fits of the two disjoint domains, matched by replicate index.
+    def domain(group, sex_specific):
+        group = group[group["edu_tier"].isin(["AA", "SC"])]
+        pe = group["pot_exp"].to_numpy(float)
+        cols = [np.ones(len(group)), (group["edu_tier"] == "AA").to_numpy(float),
+                pe, pe**2, np.log(group["WKHP"].to_numpy(float))]
+        if not sex_specific:
+            cols.append((group["SEX"] == 2).to_numpy(float))
+        Xg = np.column_stack(cols)
+        yg = np.log(group["wagp_real"].to_numpy(float))
+        point = solve_wls_qr(Xg, yg, group["PWGTP"].to_numpy(float))[1]
+        replicates = np.array([solve_wls_qr(Xg, yg, group[f"PWGTP{i}"].to_numpy(float))[1]
+                               for i in range(1, 81)])
+        return point, replicates
+
+    for name, a, b, sex_specific in [
+        ("25-39 vs 40-64", sub[sub["AGEP"] < 40], sub[sub["AGEP"] >= 40], False),
+        ("Male vs Female", sub[sub["SEX"] == 1], sub[sub["SEX"] == 2], True),
+    ]:
+        x, xr = domain(a, sex_specific)
+        y_d, yr = domain(b, sex_specific)
+        delta = x - y_d
+        se = float(np.sqrt(4/80 * np.sum(((xr - yr) - delta)**2)))
+        p = float(2 * stats.norm.sf(abs(delta/se)))
+        w = next(r for r in ref["ma_sdr_subgroups"]["wald_difference_tests"] if r["contrast"] == name)
+        assert w["method"] == "paired_sdr_80"
+        assert abs(delta - w["delta_beta"]) < 5.1e-6
+        assert abs(se - w["se_diff"]) < 5.1e-6
+        assert abs(p - w["p_value"]) < 1e-8
+        print(f"[PASS] Paired SDR {name}: delta={delta:.6f}, SE={se:.6f}, p={p:.6f}")
 
     # --- CHECK 3: EMPLOYMENT LPM (N = 37,349) ---
     e25 = d[(d["AGEP"].between(25, 64)) & (d["edu_tier"] != "UNK")].copy()

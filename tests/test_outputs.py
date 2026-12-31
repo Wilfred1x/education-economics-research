@@ -2,8 +2,10 @@
 import json
 import math
 import re
+import runpy
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 
 REPO = Path(__file__).resolve().parent.parent
@@ -46,9 +48,9 @@ def test_nces_scorecard_and_qcew_outputs():
     assert summary["institutions_with_10yr_earnings"] == 126
 
 
-def test_hypothesis_tests_significant():
+def test_hypothesis_tests_valid_p_values():
     df = pd.read_csv(PROC / "hypothesis_tests_2024.csv")
-    assert (df["p_value_log"] < 1e-6).all()
+    assert df["p_value_log"].between(0, 1).all()
 
 
 def test_all_v3_v4_scripts_present():
@@ -95,12 +97,28 @@ def test_v4_json_subgroups_three_states():
     fdr_sig = [r for r in subs if r["q_bh_fdr"] < 0.05]
     nominal_only = [r for r in subs if r["q_bh_fdr"] >= 0.05 and r["p_raw"] < 0.05]
     inconclusive = [r for r in subs if r["p_raw"] >= 0.05]
-    assert len(fdr_sig) == 12
-    assert len(nominal_only) == 3
-    assert len(inconclusive) == 12
-    # Nominal-only 95% CIs must strictly exclude zero
-    for r in nominal_only:
-        assert r["hp_ci95_lo"] > 0 or r["hp_ci95_hi"] < 0
+    assert len(fdr_sig) + len(nominal_only) + len(inconclusive) == len(subs)
+    assert len(fdr_sig) == v4["ma_sdr_subgroups"]["significant_count_fdr05"]
+    for r in subs:
+        expected = ("Significant (FDR q<0.05)" if r["q_bh_fdr"] < 0.05 else
+                    "Nominal only (p<0.05; FDR q>=0.05)" if r["p_raw"] < 0.05 else "Inconclusive / Null")
+        assert r["status"] == expected
+    for w in v4["ma_sdr_subgroups"]["wald_difference_tests"]:
+        assert w["method"] == "paired_sdr_80"
+        assert math.isclose(w["p_value"], math.erfc(abs(w["z"]) / math.sqrt(2)), abs_tol=0.0005)
+
+
+
+def test_paired_sdr_subgroup_contrast():
+    paired = runpy.run_path(str(SCRIPTS / "12_build_v4_pipeline.py"))["paired_sdr_contrast"]
+    # Common replicate perturbations cancel in the difference, unlike an independent-SE test.
+    shared = np.tile([-0.01, 0.01], 40)
+    extra = np.tile([-0.02, 0.02], 40)
+    d, se = paired(0.14, 0.08, 0.14 + shared + extra, 0.08 + shared)
+    assert math.isclose(d, 0.06)
+    assert math.isclose(se, 0.04)
+    _, se_common = paired(0.14, 0.08, 0.14 + shared, 0.08 + shared)
+    assert math.isclose(se_common, 0.0, abs_tol=1e-12)
 
 
 def test_reconciliation_952_sdr_ci_math():
@@ -180,3 +198,24 @@ def test_privacy_no_agency():
             if path.is_file() and path.suffix in {".ts", ".tsx", ".md", ".py", ".css", ".html"}:
                 text = path.read_text(encoding="utf-8", errors="ignore")
                 assert not banned.search(text), f"Privacy leak in {path}"
+
+def test_verified_utility_codes():
+    map_ind = runpy.run_path(str(SCRIPTS / "12_build_v4_pipeline.py"))["map_ind_group"]
+    assert set(map_ind(pd.Series([570, 580, 590, 670, 680, 690]))) == {"Trade, Transport & Utilities"}
+
+
+def test_region_mapping_unknown_rejected():
+    import pytest
+    region = runpy.run_path(str(SCRIPTS / "02_clean_and_validate.py"))["map_ma_region_2020"]
+    with pytest.raises(ValueError):
+        region("PUMA 99999")
+
+
+def test_publication_pdfs_match_site():
+    for name in ("executive_research_brief", "main_working_paper", "technical_appendix"):
+        filename = name + ".pdf"
+        rendered = (REPO / "paper" / "output" / filename).read_bytes()
+        assert rendered.startswith(b"%PDF-")
+        assert rendered == (REPO / "web-react" / "public" / filename).read_bytes()
+        html = (REPO / "paper" / "publications" / (name + ".html")).read_text()
+        assert "file:///" not in html

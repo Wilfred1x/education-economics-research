@@ -150,7 +150,9 @@ def map_ma_region_2020(puma_name: str) -> str:
         return "Norfolk & Plymouth / South Shore"
     if "bristol" in n or "barnstable" in n or "dukes" in n or "nantucket" in n or "new bedford" in n or "fall river" in n or "cape" in n:
         return "Bristol & Cape/Islands"
-    return "Central & Western MA"
+    if any(x in n for x in ("berkshire", "franklin", "hampshire", "hampden", "worcester")):
+        return "Central & Western MA"
+    raise ValueError(f"Unrecognized 2020 Massachusetts PUMA name: {puma_name}")
 
 
 def map_race_eth(rac1p: pd.Series, hisp: pd.Series) -> np.ndarray:
@@ -237,6 +239,9 @@ def main() -> None:
     for year in [2019, 2021, 2022, 2023, 2024]:
         p = RAW_DIR / "pums_ma" / f"psam_p25_{year}_selected.csv.gz"
         df = pd.read_csv(p, low_memory=False)
+        if "ACS_YEAR" in df and not df["ACS_YEAR"].eq(year).all():
+            raise ValueError(f"Unexpected survey year in {p.name}")
+        df["ACS_YEAR"] = year
         raw_n = len(df)
         dups = int(df.duplicated(subset=["SERIALNO", "SPORDER"]).sum())
         if dups > 0:

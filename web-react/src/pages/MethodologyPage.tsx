@@ -141,7 +141,7 @@ export function MethodologyPage() {
         </p>
         <Collapsible title="Top-coding and outlier audit">
           <p className="text-[14px] text-[#C0CAD8] leading-relaxed tabular-nums">
-            In the 2024 Massachusetts regression sample, <strong>{fmtInt(tc.n_at_max)} observations ({tc.pct_at_max.toFixed(2)}%)</strong> sit at the nominal Census wage cap of <strong>{fmtUsd(tc.max_nominal_wagp_2024)}</strong>. Excluding top-coded observations leaves the associate degree estimate essentially unchanged (+{tc.m3_aa_excl_top_hp.toFixed(2)}% vs. +{tc.m3_aa_full_hp.toFixed(2)}% full sample; 99th-percentile winsorizing also yields +{tc.m3_aa_winsor99_hp.toFixed(2)}%).
+            In the 2024 Massachusetts regression sample, <strong>{fmtInt(tc.n_at_max)} observations ({tc.pct_at_max.toFixed(2)}%)</strong> report the official nominal WAGP replacement value of <strong>{fmtUsd(tc.official_replacement_nominal)}</strong>. The official threshold was {fmtUsd(tc.official_threshold_nominal)}. Excluding records at the replacement value leaves the associate degree estimate essentially unchanged (+{tc.m3_aa_excl_top_hp.toFixed(2)}% vs. +{tc.m3_aa_full_hp.toFixed(2)}% full sample; 99th-percentile winsorizing also yields +{tc.m3_aa_winsor99_hp.toFixed(2)}%).
           </p>
         </Collapsible>
         <Collapsible title="5-fold cross-validation summary (M1–M3)">
